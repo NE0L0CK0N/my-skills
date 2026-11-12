@@ -28,11 +28,12 @@
         :key="tab.id"
         class="dash-tab"
         :class="{ 'is-active': tab.id === activeTab }"
+        :title="tab.label"
         @click="activeTab = tab.id"
       >
         <span class="dash-tab__icon" :style="{ '--tab-icon': `url('${tabIcons[tab.icon] || tabIcons.globe}')` }" />
-        <span>{{ tab.label }}</span>
-        <span class="dash-tab__close" @click.stop="closeTab(tab.id)" />
+        <span v-if="!tab.iconOnly">{{ tab.label }}</span>
+        <span v-if="!tab.iconOnly" class="dash-tab__close" @click.stop="closeTab(tab.id)" />
       </div>
     </div>
 
@@ -69,9 +70,9 @@ defineProps({
   userName: { type: String, default: '用户名' }
 })
 
-// 页面标签：首页固定 house，其余按页面含义取图标，无对应含义时回退 globe
+// 页面标签：首页固定 house 且为纯图标标签（无文字、无关闭按钮）；其余按页面含义取图标，无对应含义时回退 globe
 const pageTabs = ref([
-  { id: 'home', label: '首页', icon: 'house' },
+  { id: 'home', label: '首页', icon: 'house', iconOnly: true },
   { id: 'overview', label: '运行总览', icon: 'activity' },
   { id: 'forecast', label: '源荷预测', icon: 'chart-column' },
   { id: 'interconnect', label: '互联互供', icon: 'globe' }
@@ -80,7 +81,8 @@ const activeTab = ref('home')
 
 const closeTab = (id) => {
   const i = pageTabs.value.findIndex((t) => t.id === id)
-  if (i < 0) return
+  // 首页为纯图标标签，不可关闭
+  if (i < 0 || pageTabs.value[i].iconOnly) return
   pageTabs.value.splice(i, 1)
   if (activeTab.value === id) {
     activeTab.value = pageTabs.value.length ? pageTabs.value[Math.max(0, i - 1)].id : ''
