@@ -21,8 +21,22 @@
       </nav>
     </header>
 
+    <!-- 页面标签组：首页固定在 (28, 114)，标签间隔 16px -->
+    <div class="dash-tabs">
+      <div
+        v-for="tab in pageTabs"
+        :key="tab.id"
+        class="dash-tab"
+        :class="{ 'is-active': tab.id === activeTab }"
+        @click="activeTab = tab.id"
+      >
+        <span class="dash-tab__icon" :style="{ '--tab-icon': `url('${tabIcons[tab.icon] || tabIcons.globe}')` }" />
+        <span>{{ tab.label }}</span>
+        <span class="dash-tab__close" @click.stop="closeTab(tab.id)" />
+      </div>
+    </div>
+
     <div class="dash-toolbar">
-      <div class="dash-chip">{{ pageName }}</div>
       <div class="dash-toolbar__right">
         <span>{{ clock }}</span>
         <span class="dash-toolbar__user"><i class="dash-avatar" />{{ userName }}</span>
@@ -41,6 +55,12 @@ import navWave from './assets/icons/nav-wave.svg'
 import bandActive from './assets/icons/menu-band-active.svg'
 import bandHover from './assets/icons/menu-band-hover.svg'
 
+// Lucide 图标以静态资源方式引用，通过 CSS mask 跟随文字颜色（不引图标组件库）
+const iconModules = import.meta.glob('./assets/icons/lucide/*.svg', { eager: true, query: '?url', import: 'default' })
+const tabIcons = Object.fromEntries(
+  Object.entries(iconModules).map(([p, url]) => [p.split('/').pop().replace('.svg', ''), url])
+)
+
 defineProps({
   title: { type: String, default: '10kV 部五路长距离互联微电网群' },
   nav: { type: Array, default: () => ['运行总览', '源荷预测', '日前优化', '互联互供'] },
@@ -48,6 +68,24 @@ defineProps({
   pageName: { type: String, default: '' },
   userName: { type: String, default: '用户名' }
 })
+
+// 页面标签：首页固定 house，其余按页面含义取图标，无对应含义时回退 globe
+const pageTabs = ref([
+  { id: 'home', label: '首页', icon: 'house' },
+  { id: 'overview', label: '运行总览', icon: 'activity' },
+  { id: 'forecast', label: '源荷预测', icon: 'chart-column' },
+  { id: 'interconnect', label: '互联互供', icon: 'globe' }
+])
+const activeTab = ref('home')
+
+const closeTab = (id) => {
+  const i = pageTabs.value.findIndex((t) => t.id === id)
+  if (i < 0) return
+  pageTabs.value.splice(i, 1)
+  if (activeTab.value === id) {
+    activeTab.value = pageTabs.value.length ? pageTabs.value[Math.max(0, i - 1)].id : ''
+  }
+}
 
 const clock = ref('')
 let timer = null
@@ -67,6 +105,7 @@ onBeforeUnmount(() => clearInterval(timer))
 
 <style>
 .dash-app {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100vh;

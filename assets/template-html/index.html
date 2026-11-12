@@ -110,7 +110,7 @@
     background-color: var(--dash-bg-deep);
   }
 
-  .dash-app { display: flex; flex-direction: column; height: 100vh; min-width: 1440px; overflow: hidden; }
+  .dash-app { position: relative; display: flex; flex-direction: column; height: 100vh; min-width: 1440px; overflow: hidden; }
 
   .dash-header {
     position: relative; height: 96px; flex: 0 0 96px;
@@ -165,6 +165,46 @@
     color: var(--dash-text-1); font-size: 14px;
     background: rgba(104, 160, 248, .08);
   }
+  /* 页面标签 tab：矩形填充 + 1.5px 内部描边 + 全圆角；高 40px，左右内边距 24px，宽度随内容 */
+  .dash-tabs {
+    position: absolute; left: 28px; top: 114px;
+    display: flex; align-items: center; gap: 16px; z-index: 2;
+  }
+  .dash-tab {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 40px; padding: 0 24px; border-radius: 9999px;
+    background: rgba(5, 14, 26, .15);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35);
+    color: rgba(255, 255, 255, .35);
+    font-size: 14px; line-height: 1; white-space: nowrap; cursor: pointer;
+    transition: color .2s, background-color .2s, box-shadow .2s;
+  }
+  .dash-tab:hover {
+    background: rgba(40, 61, 89, .15);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7);
+    color: #fff;
+  }
+  .dash-tab.is-active {
+    background: rgba(5, 14, 26, .15);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6);
+    color: #fff;
+  }
+  .dash-tab__icon {
+    width: 16px; height: 16px; flex: 0 0 16px;
+    background-color: currentColor;
+    -webkit-mask: var(--tab-icon) center / contain no-repeat;
+    mask: var(--tab-icon) center / contain no-repeat;
+  }
+  .dash-tab__close {
+    width: 16px; height: 16px; flex: 0 0 16px; margin-left: 4px;
+    background-color: rgba(255, 255, 255, .35);
+    -webkit-mask: url('icons/lucide/x.svg') center / contain no-repeat;
+    mask: url('icons/lucide/x.svg') center / contain no-repeat;
+    cursor: pointer;
+    transition: background-color .2s;
+  }
+  .dash-tab__close:hover { background-color: rgba(255, 255, 255, .7); }
+
   .dash-toolbar__right { margin-left: auto; display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--dash-text-3); }
   .dash-toolbar__user { display: flex; align-items: center; gap: 8px; color: var(--dash-text-2); }
   .dash-avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .85); }
@@ -270,8 +310,21 @@
       </nav>
     </header>
 
+    <!-- 页面标签组：首页固定在 (28, 114)，标签间隔 16px -->
+    <div class="dash-tabs">
+      <div
+        v-for="tab in tabs"
+        :key="tab.id"
+        class="dash-tab"
+        :class="{ 'is-active': tab.id === activeTab }"
+        @click="activeTab = tab.id">
+        <span class="dash-tab__icon" :style="`--tab-icon: url('icons/lucide/${tab.icon}.svg')`"></span>
+        <span>{{ tab.label }}</span>
+        <span class="dash-tab__close" @click.stop="closeTab(tab.id)"></span>
+      </div>
+    </div>
+
     <div class="dash-toolbar">
-      <div class="dash-chip">并网经济运行</div>
       <div class="dash-toolbar__right">
         <span>2026-07-15 15:30:05</span>
         <span class="dash-toolbar__user"><i class="dash-avatar"></i>用户名</span>
@@ -464,6 +517,14 @@
   const app = createApp({
     data() {
       return {
+        // 页面标签：首页固定 house，其余按页面含义取 Lucide 图标，无对应含义时回退 globe
+        tabs: [
+          { id: 'home', label: '首页', icon: 'house' },
+          { id: 'overview', label: '运行总览', icon: 'activity' },
+          { id: 'forecast', label: '源荷预测', icon: 'chart-column' },
+          { id: 'interconnect', label: '互联互供', icon: 'globe' }
+        ],
+        activeTab: 'home',
         resources: [
           { name: '分布式光伏', count: 1, capacity: '200kVA' },
           { name: '储能', count: 1, capacity: '50kVA' },
@@ -476,6 +537,14 @@
           { time: '2026-07-15 08:00:00', content: '光伏纵向调节' }
         ]
       };
+    },
+    methods: {
+      closeTab(id) {
+        const i = this.tabs.findIndex(t => t.id === id);
+        if (i < 0) return;
+        this.tabs.splice(i, 1);
+        if (this.activeTab === id) this.activeTab = this.tabs.length ? this.tabs[Math.max(0, i - 1)].id : '';
+      }
     },
     mounted() {
       const hours = Array.from({ length: 25 }, (_, i) => i);

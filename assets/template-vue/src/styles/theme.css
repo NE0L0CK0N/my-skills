@@ -158,6 +158,63 @@ body {
 .dash-panel__body--scroll { overflow-y: auto; }
 
 /* 指标条：metric-base.svg 底座伴随重要指标使用 */
+/* 页面标签 tab：矩形填充 + 1.5px 内部描边 + 全圆角；高 40px，左右内边距 24px，宽度随内容 */
+.dash-tabs {
+  position: absolute;
+  left: 28px;
+  top: 114px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 2;
+}
+.dash-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  background: rgba(5, 14, 26, .15);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35);
+  color: rgba(255, 255, 255, .35);
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s, background-color .2s, box-shadow .2s;
+}
+.dash-tab:hover {
+  background: rgba(40, 61, 89, .15);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7);
+  color: #fff;
+}
+.dash-tab.is-active {
+  background: rgba(5, 14, 26, .15);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6);
+  color: #fff;
+}
+.dash-tab__icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--tab-icon) center / contain no-repeat;
+  mask: var(--tab-icon) center / contain no-repeat;
+}
+.dash-tab__close {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-left: 4px;
+  background-color: rgba(255, 255, 255, .35);
+  -webkit-mask: url('../assets/icons/lucide/x.svg') center / contain no-repeat;
+  mask: url('../assets/icons/lucide/x.svg') center / contain no-repeat;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.dash-tab__close:hover { background-color: rgba(255, 255, 255, .7); }
+
 .dash-metric { display: flex; align-items: center; gap: 12px; }
 .dash-metric__base { width: 60px; height: 60px; flex: 0 0 60px; }
 .dash-metric__label { font-size: 12px; color: var(--dash-text-3); margin-bottom: 4px; }
