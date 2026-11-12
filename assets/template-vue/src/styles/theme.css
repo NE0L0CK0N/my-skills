@@ -9,6 +9,27 @@
   font-display: swap;
 }
 
+/* D-DIN：界面数字默认字体（src/assets/fonts/，SIL OFL 1.1），仅 Regular 400 / Bold 700 两档 */
+@font-face {
+  font-family: "D-DIN";
+  src: url('../assets/fonts/D-DIN.woff2') format('woff2'),
+       url('../assets/fonts/D-DIN.woff') format('woff'),
+       url('../assets/fonts/D-DIN.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "D-DIN";
+  src: url('../assets/fonts/D-DIN-Bold.woff2') format('woff2'),
+       url('../assets/fonts/D-DIN-Bold.woff') format('woff'),
+       url('../assets/fonts/D-DIN-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --dash-bg-deep: #001026;
   --dash-bg-base: #041B3C;
@@ -71,6 +92,8 @@
 
   --el-font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --dash-font-display: "优设标题黑", "YouSheBiaoTiHei", "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* 数字字体：D-DIN（数字专用，中文字符自动回退系统字体） */
+  --dash-font-numeric: "D-DIN", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --el-font-size-base: 14px;
   --el-font-size-small: 13px;
   --el-font-size-extra-small: 12px;
@@ -222,6 +245,14 @@ body {
 .dash-metric__label { font-size: 12px; color: var(--dash-text-3); margin-bottom: 4px; }
 .dash-metric__value { font-size: 20px; font-weight: 500; color: var(--dash-text-1); font-variant-numeric: tabular-nums; }
 .dash-metric__value span { font-size: 12px; color: var(--dash-text-3); margin-left: 2px; }
+
+/* 数字字体：指标值、顶部时钟、分页、时间列统一使用 D-DIN */
+.dash-metric__value,
+.dash-clock,
+.el-pagination,
+.col-time {
+  font-family: var(--dash-font-numeric);
+}
 
 .dash-tag {
   display: inline-flex;

@@ -92,6 +92,7 @@ body {
 |---|---|
 | `--el-font-family` | `"PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif` |
 | `--dash-font-display` | `"优设标题黑", "YouSheBiaoTiHei", "PingFang SC", "Microsoft YaHei", sans-serif`（仅用于系统名称与一级菜单，字重 bold） |
+| `--dash-font-numeric` | `"D-DIN", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif`（**数字专用**，D-DIN 无中文字形，中文自动回退） |
 | 数字等宽 | `font-variant-numeric: tabular-nums`（全项目统一开启，避免数值跳动） |
 
 字号阶梯（1920 基准，实测）：
@@ -110,7 +111,18 @@ body {
 
 例外：`--dash-font-display`（系统名称、一级菜单）按用户要求使用「优设标题黑」+ `font-weight: 700`。
 
-字体文件随规范分发：`assets/fonts/YouSheBiaoTiHei.ttf`（HTML 模板与工程 `src/assets/fonts/` 各带一份副本），通过 `@font-face` 声明 `font-family: "优设标题黑"`，`font-weight: 400 700` 区间直接命中、不做合成加粗；`src` 顺序 `local()` 优先，本机已安装时不重复下载。
+字体文件随规范分发（`assets/fonts/`，HTML 模板 `fonts/`、工程 `src/assets/fonts/` 各带副本）：
+
+| 文件 | 声明 | 用途 |
+|---|---|---|
+| `YouSheBiaoTiHei.ttf` | `font-family: "优设标题黑"`，`font-weight: 400 700` | 展示字体：系统名称、一级菜单；`src` 用 `local()` 优先，本机已装则不下载 |
+| `D-DIN.woff2` / `.woff` / `.ttf` | `font-family: "D-DIN"`，`font-weight: 400` | 数字常规档 |
+| `D-DIN-Bold.woff2` / `.woff` / `.ttf` | `font-family: "D-DIN"`，`font-weight: 700` | 数字加粗档（`src` 按 woff2 → woff → ttf 回退） |
+| `D-DIN-COPYING.txt` | — | SIL OFL 1.1 授权（Copyright © 2017 Datto Inc.，保留字体名 “D-DIN”） |
+
+数字字体的生效范围由选择器白名单控制，**不在 `body` 上全局启用**：`.dash-metric__value`（指标数值）、`.dash-clock`（顶栏时钟）、`.el-pagination`（分页器）、`.col-time`（表格时间列单元格，表格列需加 `class-name="col-time"`）。这些结构以外的文字仍走 `--el-font-family`。
+
+D-DIN 只提供 400 / 700 两档，组件内若声明 `font-weight: 500`（如指标值）会匹配到 400 档，不产生合成加粗。
 
 ## 7. 间距与圆角
 
