@@ -123,12 +123,10 @@ body {
 | 文件 | 用途 |
 |---|---|
 | `YouSheBiaoTiHei.ttf` | 展示字体：系统名称（36px）、一级菜单（28px），`@font-face` 声明 `font-weight: 400 700`，不做合成加粗 |
-| `AlimamaFangYuanTiVF-Thin.woff2` / `.ttf` | 界面默认字体（可变字体），`@font-face` 声明 `font-weight: 200 700`，`src` 按 woff2 → ttf 回退 |
+| `AlimamaFangYuanTiVF-Thin.woff2` / `.woff` / `.ttf` | 界面默认字体（可变字体），`@font-face` 声明 `font-weight: 200 700`，`src` 按 woff2 → woff → ttf 回退 |
 | `AlimamaFangYuanTiVF-LICENSE.txt` | 阿里妈妈方圆体授权声明（免费商用，不得二次修改/转让） |
 
 「优设标题黑」的 `src` 顺序为 `local()` 优先，本机已安装时不重复下载。
-
-**字体兼容性处理（重要）**：阿里妈妈方圆体官方 VF 文件的 `STAT` 表声明 8 个设计轴，而 `fvar` 仅 2 个轴（`wght`、`BEVL`），Chromium 的 OTS 校验会因此拒绝整个字体（控制台报 `OTS parsing error: Unable to instantiate font face from font data`，字体静默回退）。分发副本已剔除 `STAT` 表并重建校验和，`fvar`/`gvar` 保留、可变轴正常。**重新下载官方字体后必须做同样处理**，否则页面会退回系统字体。
 
 ## 7. 间距与圆角
 
