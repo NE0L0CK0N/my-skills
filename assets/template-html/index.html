@@ -238,9 +238,17 @@
   }
   .dash-tab__close:hover { background-color: rgba(255, 255, 255, .7); }
 
-  .dash-toolbar__right { margin-left: auto; display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--dash-text-3); }
+  /* 右上角信息组（时间 + 用户）与页面标签垂直居中对齐：
+     页面标签 Y 114–154（中心 134），工具条 Y 96–152（中心 124），故整体下移 10px */
+  .dash-toolbar__right {
+    margin-left: auto; display: flex; align-items: center; gap: 24px;
+    font-size: 14px; color: var(--dash-text-3);
+    transform: translateY(10px);
+  }
   .dash-toolbar__user { display: flex; align-items: center; gap: 8px; color: var(--dash-text-2); }
   .dash-avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .85); }
+  /* 右上角时间：20px，按秒刷新（tablular-nums 由 body 继承，避免秒位跳动） */
+  .dash-clock { font-size: 20px; }
 
   .dash-main {
     position: relative; z-index: 1;
@@ -368,7 +376,7 @@
 
     <div class="dash-toolbar">
       <div class="dash-toolbar__right">
-        <span class="dash-clock">2026-07-15 15:30:05</span>
+        <span class="dash-clock">{{ now }}</span>
         <span class="dash-toolbar__user"><i class="dash-avatar"></i>用户名</span>
       </div>
     </div>
@@ -559,6 +567,8 @@
   const app = createApp({
     data() {
       return {
+        // 右上角时间：挂载后按秒刷新
+        now: '2026-07-15 15:30:05',
         // 页面标签：首页固定 home 且为纯图标标签（无文字、无关闭按钮）；其余按页面含义取 Heroicons Solid 图标，无对应含义时回退 globe-alt
         tabs: [
           { id: 'home', label: '首页', icon: 'home', iconOnly: true },
@@ -587,9 +597,18 @@
         if (i < 0 || this.tabs[i].iconOnly) return;
         this.tabs.splice(i, 1);
         if (this.activeTab === id) this.activeTab = this.tabs.length ? this.tabs[Math.max(0, i - 1)].id : '';
+      },
+      // 右上角时间按秒刷新
+      tickClock() {
+        const d = new Date();
+        const p = (n) => String(n).padStart(2, '0');
+        this.now = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
       }
     },
     mounted() {
+      this.tickClock();
+      this.clockTimer = setInterval(this.tickClock, 1000);
+
       const hours = Array.from({ length: 25 }, (_, i) => i);
       const wave = (base, amp, phase) =>
         hours.map(h => Math.round(base + amp * Math.sin((h + phase) / 24 * Math.PI * 2)));
@@ -641,6 +660,9 @@
           if (inst) inst.resize();
         });
       });
+    },
+    beforeUnmount() {
+      clearInterval(this.clockTimer);
     }
   });
   app.use(ElementPlus);

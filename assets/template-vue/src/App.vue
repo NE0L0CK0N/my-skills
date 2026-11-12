@@ -39,7 +39,7 @@
 
     <div class="dash-toolbar">
       <div class="dash-toolbar__right">
-        <span>{{ clock }}</span>
+        <span class="dash-clock">{{ clock }}</span>
         <span class="dash-toolbar__user"><i class="dash-avatar" />{{ userName }}</span>
       </div>
     </div>
@@ -217,6 +217,8 @@ onBeforeUnmount(() => clearInterval(timer))
   font-size: 14px;
   background: rgba(104, 160, 248, .08);
 }
+/* 右上角信息组（时间 + 用户）与页面标签垂直居中对齐：
+   页面标签 Y 114–154（中心 134），工具条 Y 96–152（中心 124），故整体下移 10px */
 .dash-toolbar__right {
   margin-left: auto;
   display: flex;
@@ -224,6 +226,11 @@ onBeforeUnmount(() => clearInterval(timer))
   gap: 24px;
   font-size: 14px;
   color: var(--dash-text-3);
+  transform: translateY(10px);
+}
+/* 右上角时间：20px，按秒刷新（tablular-nums 由 body 继承，避免秒位跳动） */
+.dash-clock {
+  font-size: 20px;
 }
 .dash-toolbar__user {
   display: flex;
