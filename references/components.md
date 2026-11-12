@@ -159,7 +159,7 @@
 | `nav-wave.svg` | 系统导航光带 | 1920×200（源帧） | 界面左上角 `(0, 0)`，**横向拉伸铺满视口宽度**（根节点已加 `preserveAspectRatio="none"`，高度恒 200px），伴随系统标题，置于内容层之下。斜线分割带位于视口宽度 29%–40%：左侧 0–29% 为系统名称分散对齐区（左缘 ≥48px，36px，折行均衡），右侧 40%–100% 为一级菜单均匀分布区（右缘 ≥48px，28px），见 layout-rules.md 第 7 节 | 无状态变化 |
 | `menu-band-active.svg` | 一级菜单光带（选中） | 189×68 | 与选中一级菜单水平居中，`top: 44px`（界面坐标系） | 选中态 |
 | `menu-band-hover.svg` | 一级菜单光带（悬浮） | 189×68 | 与悬浮一级菜单水平居中，`top: 44px`（界面坐标系） | 悬浮态 |
-| `lucide/*.svg` | 页面标签图标（Lucide 静态资源） | 24×24 源帧，使用时 16×16 | 页面标签内左侧图标位；经 CSS `mask` 引用，颜色随标签文字色。已下载：`house`（首页固定）、`bell`、`cpu`、`chart-column`、`activity`、`globe`（兜底）、`x`（关闭） | 随标签状态变色 |
+| `heroicons/*.svg` | 页面标签图标（Heroicons Solid 静态资源） | viewBox 24×24，图标盒 24×24（关闭按钮 16×16） | 页面标签内左侧图标位；经 CSS `mask` 引用，颜色随标签文字色。已下载：`home`（首页固定）、`bell`、`cpu-chip`、`chart-bar`、`presentation-chart-line`、`arrow-trending-up`、`globe-alt`（兜底）、`x-mark`（关闭）。字形实占 viewBox 81%–88%，故 24px 盒子下可视内容约 20px | 随标签状态变色 |
 
 引用规则：
 
@@ -180,12 +180,12 @@
 | 宽度 | 随内容自适应，左右内边距各 24px |
 | 圆角 | 拉到最大（胶囊形，`border-radius: 9999px`） |
 | 描边 | **内部描边**，线宽 1.5px（`box-shadow: inset 0 0 0 1.5px …`，不占布局） |
-| 图标 | Lucide 图标，16px；首页固定 `house`，其余按页面含义取样；无对应含义时统一回退 `globe` |
+| 图标 | **Heroicons Solid（面性风格）**，图标盒子 24px，字形实占 viewBox 的 81%–88%，**可视内容约 20px**；首页固定 `home`，其余按页面含义取样（`bell` 告警、`cpu-chip` 设备、`chart-bar` 统计、`presentation-chart-line` 总览、`arrow-trending-up` 预测）；无对应含义时统一回退 `globe-alt` |
 | 图标与文字间距 | 8px |
-| 字号 | 14px |
-| 关闭按钮 | Lucide `x`，16px，与文字间距 4px |
+| 字号 | 16px |
+| 关闭按钮 | Heroicons Solid `x-mark`，16px（图标尺寸调整不含关闭按钮），与文字间距 4px |
 
-**首页标签为纯图标标签**，单独处理：只有 `house` 图标，**不渲染文字内容、不渲染关闭按钮**，不可关闭；左右内边距仍为 24px，宽度 = 24 + 16 + 24 = 64px。鼠标悬停时显示 `title="首页"` 提示以保留语义（不占布局）。
+**首页标签为纯图标标签**，单独处理：只有 `home` 图标，**不渲染文字内容、不渲染关闭按钮**，不可关闭；左右内边距仍为 24px，宽度 = 24 + 24 + 24 = 72px。鼠标悬停时显示 `title="首页"` 提示以保留语义（不占布局）。
 
 状态：
 

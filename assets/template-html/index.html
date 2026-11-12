@@ -176,7 +176,7 @@
     background: rgba(5, 14, 26, .15);
     box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35);
     color: rgba(255, 255, 255, .35);
-    font-size: 14px; line-height: 1; white-space: nowrap; cursor: pointer;
+    font-size: 16px; line-height: 1; white-space: nowrap; cursor: pointer;
     transition: color .2s, background-color .2s, box-shadow .2s;
   }
   .dash-tab:hover {
@@ -189,8 +189,9 @@
     box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6);
     color: #fff;
   }
+  /* Heroicons Solid 字形约占 viewBox 81%–88%，盒子 24px → 可视内容约 20px */
   .dash-tab__icon {
-    width: 16px; height: 16px; flex: 0 0 16px;
+    width: 24px; height: 24px; flex: 0 0 24px;
     background-color: currentColor;
     -webkit-mask: var(--tab-icon) center / contain no-repeat;
     mask: var(--tab-icon) center / contain no-repeat;
@@ -198,8 +199,8 @@
   .dash-tab__close {
     width: 16px; height: 16px; flex: 0 0 16px; margin-left: 4px;
     background-color: rgba(255, 255, 255, .35);
-    -webkit-mask: url('icons/lucide/x.svg') center / contain no-repeat;
-    mask: url('icons/lucide/x.svg') center / contain no-repeat;
+    -webkit-mask: url('icons/heroicons/x-mark.svg') center / contain no-repeat;
+    mask: url('icons/heroicons/x-mark.svg') center / contain no-repeat;
     cursor: pointer;
     transition: background-color .2s;
   }
@@ -319,7 +320,7 @@
         :class="{ 'is-active': tab.id === activeTab }"
         :title="tab.label"
         @click="activeTab = tab.id">
-        <span class="dash-tab__icon" :style="`--tab-icon: url('icons/lucide/${tab.icon}.svg')`"></span>
+        <span class="dash-tab__icon" :style="`--tab-icon: url('icons/heroicons/${tab.icon}.svg')`"></span>
         <span v-if="!tab.iconOnly">{{ tab.label }}</span>
         <span v-if="!tab.iconOnly" class="dash-tab__close" @click.stop="closeTab(tab.id)"></span>
       </div>
@@ -518,12 +519,12 @@
   const app = createApp({
     data() {
       return {
-        // 页面标签：首页固定 house 且为纯图标标签（无文字、无关闭按钮）；其余按页面含义取 Lucide 图标，无对应含义时回退 globe
+        // 页面标签：首页固定 home 且为纯图标标签（无文字、无关闭按钮）；其余按页面含义取 Heroicons Solid 图标，无对应含义时回退 globe-alt
         tabs: [
-          { id: 'home', label: '首页', icon: 'house', iconOnly: true },
-          { id: 'overview', label: '运行总览', icon: 'activity' },
-          { id: 'forecast', label: '源荷预测', icon: 'chart-column' },
-          { id: 'interconnect', label: '互联互供', icon: 'globe' }
+          { id: 'home', label: '首页', icon: 'home', iconOnly: true },
+          { id: 'overview', label: '运行总览', icon: 'presentation-chart-line' },
+          { id: 'forecast', label: '源荷预测', icon: 'arrow-trending-up' },
+          { id: 'interconnect', label: '互联互供', icon: 'globe-alt' }
         ],
         activeTab: 'home',
         resources: [

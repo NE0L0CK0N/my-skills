@@ -31,7 +31,7 @@
         :title="tab.label"
         @click="activeTab = tab.id"
       >
-        <span class="dash-tab__icon" :style="{ '--tab-icon': `url('${tabIcons[tab.icon] || tabIcons.globe}')` }" />
+        <span class="dash-tab__icon" :style="{ '--tab-icon': `url('${tabIcons[tab.icon] || tabIcons['globe-alt']}')` }" />
         <span v-if="!tab.iconOnly">{{ tab.label }}</span>
         <span v-if="!tab.iconOnly" class="dash-tab__close" @click.stop="closeTab(tab.id)" />
       </div>
@@ -56,8 +56,8 @@ import navWave from './assets/icons/nav-wave.svg'
 import bandActive from './assets/icons/menu-band-active.svg'
 import bandHover from './assets/icons/menu-band-hover.svg'
 
-// Lucide 图标以静态资源方式引用，通过 CSS mask 跟随文字颜色（不引图标组件库）
-const iconModules = import.meta.glob('./assets/icons/lucide/*.svg', { eager: true, query: '?url', import: 'default' })
+// Heroicons Solid 图标以静态资源方式引用，通过 CSS mask 跟随文字颜色（不引图标组件库）
+const iconModules = import.meta.glob('./assets/icons/heroicons/*.svg', { eager: true, query: '?url', import: 'default' })
 const tabIcons = Object.fromEntries(
   Object.entries(iconModules).map(([p, url]) => [p.split('/').pop().replace('.svg', ''), url])
 )
@@ -70,12 +70,12 @@ defineProps({
   userName: { type: String, default: '用户名' }
 })
 
-// 页面标签：首页固定 house 且为纯图标标签（无文字、无关闭按钮）；其余按页面含义取图标，无对应含义时回退 globe
+// 页面标签：首页固定 home 且为纯图标标签（无文字、无关闭按钮）；其余按页面含义取 Heroicons Solid 图标，无对应含义时回退 globe-alt
 const pageTabs = ref([
-  { id: 'home', label: '首页', icon: 'house', iconOnly: true },
-  { id: 'overview', label: '运行总览', icon: 'activity' },
-  { id: 'forecast', label: '源荷预测', icon: 'chart-column' },
-  { id: 'interconnect', label: '互联互供', icon: 'globe' }
+  { id: 'home', label: '首页', icon: 'home', iconOnly: true },
+  { id: 'overview', label: '运行总览', icon: 'presentation-chart-line' },
+  { id: 'forecast', label: '源荷预测', icon: 'arrow-trending-up' },
+  { id: 'interconnect', label: '互联互供', icon: 'globe-alt' }
 ])
 const activeTab = ref('home')
 
