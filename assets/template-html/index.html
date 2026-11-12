@@ -13,11 +13,11 @@
     font-display: swap;
   }
   /* 阿里妈妈方圆体 VF：界面默认字体。含 wght(200–700) 与 BEVL(1=方形/100=圆角) 两轴，
-     默认字重取 SemiBold-Square 预设 = wght 600 + BEVL 1 */
+     默认字重取 SemiBold-Square 预设 = wght 600 + BEVL 1。
+     注意：原版字体已剔除 STAT 表（其 STAT 声明 8 个设计轴而 fvar 仅 2 轴，Chromium/OTS 会拒绝整个字体） */
   @font-face {
     font-family: "阿里妈妈方圆体 VF";
     src: url("fonts/AlimamaFangYuanTiVF-Thin.woff2") format("woff2"),
-         url("fonts/AlimamaFangYuanTiVF-Thin.woff") format("woff"),
          url("fonts/AlimamaFangYuanTiVF-Thin.ttf") format("truetype");
     font-weight: 200 700;
     font-display: swap;
