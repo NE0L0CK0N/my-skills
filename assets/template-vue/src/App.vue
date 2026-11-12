@@ -91,20 +91,22 @@ onBeforeUnmount(() => clearInterval(timer))
   pointer-events: none;
   z-index: 0;
 }
-/* 标题区 0–30%，左缘至少 48px；系统名称按名称长短分散对齐，均匀铺满区域。
-   行高 44px + 纵向整体居中：单行观感不变；折行时行距收紧、首行自动抬高，文字保持在头部高度内、位于光带光晕之上 */
+/* 标题区 0–29%，左缘至少 48px；系统名称按名称长短分散对齐，均匀铺满区域。
+   行高 32px + 纵向整体居中：折行时行距收紧、首行自动抬高，文字保持在头部高度内、位于光带光晕之上；
+   text-wrap: balance 使折行时上下行字量均衡，不出现末行只有两三个字的情况 */
 .dash-header__title {
   position: absolute;
   left: 48px;
   top: 0;
-  width: calc(30% - 48px);
+  width: calc(29% - 48px);
   height: 96px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  line-height: 44px;
+  line-height: 32px;
   text-align: justify;
   text-align-last: justify;
+  text-wrap: balance;
   z-index: 1;
   font-family: var(--dash-font-display);
   font-weight: 700;
