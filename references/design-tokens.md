@@ -90,10 +90,12 @@ body {
 
 | Token | 值 |
 |---|---|
-| `--el-font-family` | `"PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif` |
+| `--el-font-family` | `"Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif`（**界面默认字体：思源黑体**） |
 | `--dash-font-display` | `"优设标题黑", "YouSheBiaoTiHei", "PingFang SC", "Microsoft YaHei", sans-serif`（仅用于系统名称与一级菜单，字重 bold） |
-| `--dash-font-numeric` | `"D-DIN Exp", "D-DIN", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif`（**数字专用**，宽体优先；D-DIN 无中文字形，中文自动回退） |
+| `--dash-font-numeric` | `"Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif`（数字与默认字体一致，独立 Token 便于日后单独替换） |
 | 数字等宽 | `font-variant-numeric: tabular-nums`（全项目统一开启，避免数值跳动） |
+
+界面默认字体为**思源黑体（Noto Sans SC，与 Source Han Sans SC 同源同形）**，覆盖正文、数字；仅两处例外：系统名称与一级菜单（`--dash-font-display`，优设标题黑）。引入方式为 fontsource 分片包（`noto-sans-sc.css` + `files/*.woff2`，字重 400/500/700），按 `unicode-range` 分片、浏览器只加载页面实际用到的片段（约 303 个分片，页面通常只命中十几个）。
 
 字号阶梯（1920 基准，实测）：
 
@@ -111,21 +113,17 @@ body {
 
 例外：`--dash-font-display`（系统名称、一级菜单）按用户要求使用「优设标题黑」+ `font-weight: 700`。
 
-字体文件随规范分发（`assets/fonts/`，HTML 模板 `fonts/`、工程 `src/assets/fonts/` 各带副本）：
+字体文件随规范分发，目录按字族分（`assets/fonts/`，HTML 模板 `fonts/`、工程 `src/assets/fonts/` 各带副本）。注意 `.gitignore` 已配置**字体二进制不入库**（`assets/fonts/**` 下的 woff2/woff/ttf/otf），仓库只跟踪 `*.css` 与 LICENSE/COPYING，二进制由本地/网盘单独分发：
 
-| 文件 | 声明 | 用途 |
-|---|---|---|
-| `YouSheBiaoTiHei.ttf` | `font-family: "优设标题黑"`，`font-weight: 400 700` | 展示字体：系统名称、一级菜单；`src` 用 `local()` 优先，本机已装则不下载 |
-| `D-DINExp.woff2` / `.ttf` / `.otf` | `font-family: "D-DIN Exp"`，`font-weight: 400` | **数字默认档（宽体）**；`src` 按 woff2 → ttf → otf 回退 |
-| `D-DIN.woff2` / `.woff` / `.ttf` | `font-family: "D-DIN"`，`font-weight: 400` | 数字常规档（Exp 加载失败时的兜底） |
-| `D-DIN-Bold.woff2` / `.woff` / `.ttf` | `font-family: "D-DIN"`，`font-weight: 700` | 数字加粗档（`src` 按 woff2 → woff → ttf 回退） |
-| `D-DIN-COPYING.txt` | — | SIL OFL 1.1 授权（Copyright © 2017 Datto Inc.，保留字体名 “D-DIN”/“D-DIN Expanded”） |
+| 目录 | 内容 | 声明 | 用途 |
+|---|---|---|---|
+| `noto-sans-sc/` | `noto-sans-sc.css` + `files/*.woff2`（分片）+ `OFL-LICENSE.txt` | `font-family: 'Noto Sans SC'`，400/500/700 | **界面默认字体**（含数字）；HTML/Vue 模板经 `<link>` / `@import` 引入分片 css |
+| `youshe-biaotihei/` | `YouSheBiaoTiHei.ttf` | `font-family: "优设标题黑"`，`font-weight: 400 700` | 展示字体：系统名称、一级菜单；`src` 用 `local()` 优先，本机已装则不下载 |
+| `d-din/` | D-DIN 全家族（Regular/Bold/Condensed/Exp/Exp-Bold/Italic 各格式）+ COPYING | `font-family: "D-DIN"` / `"D-DIN Condensed"` / `"D-DIN Exp"` | **当前未被引用**（数字已改用思源黑体），留作备用数字字体 |
 
-数字字体的生效范围由选择器白名单控制，**不在 `body` 上全局启用**：`.dash-metric__value`（指标数值）、`.dash-clock`（顶栏时钟）、`.el-pagination`（分页器）、`.col-time`（表格时间列单元格，表格列需加 `class-name="col-time"`）。这些结构以外的文字仍走 `--el-font-family`。
+数字字体的生效范围由选择器白名单控制：`.dash-metric__value`（指标数值）、`.dash-clock`（顶栏时钟）、`.el-pagination`（分页器）、`.col-time`（表格时间列单元格，表格列需加 `class-name="col-time"`）。当前该 Token 与默认字体相同，规则仅起"数字可单独换字体"的预留作用。
 
-D-DIN Exp 只提供 400 一档，组件内若声明 `font-weight: 500`（如指标值）会匹配到 400 档，不产生合成加粗；若显式要求 700 会被浏览器合成加粗（字形走形），需要粗体数字时应改用 `D-DIN` 的 Bold 档而非 Exp。
-
-官方只发行 `D-DINExp` 的 `.otf` / `.ttf`，分发包里的 `D-DINExp.woff2` 是用 wawoff2 从 ttf 转出的（43.7KB → 18.0KB）；重新导入官方文件时需重复该转换。
+思源黑体字重覆盖 400/500/700，与字重阶梯（400/500）完全对应，无需合成加粗。
 
 ## 7. 间距与圆角
 

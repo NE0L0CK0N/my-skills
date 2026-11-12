@@ -1,0 +1,91 @@
+/* ============================================================
+   D-DIN — Datto Inc. 免费商用（SIL OFL 1.1）
+   引入方式：<link rel="stylesheet" href="d-din/d-din.css">
+   使用：font-family: 'D-DIN'; / 'D-DIN Condensed'; / 'D-DIN Exp';
+   ============================================================ */
+
+/* D-DIN Regular 400 */
+@font-face {
+  font-family: 'D-DIN';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./D-DIN.woff2') format('woff2'),
+       url('./D-DIN.woff') format('woff'),
+       url('./D-DIN.ttf') format('truetype');
+}
+
+/* D-DIN Bold 700 */
+@font-face {
+  font-family: 'D-DIN';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./D-DIN-Bold.woff2') format('woff2'),
+       url('./D-DIN-Bold.woff') format('woff'),
+       url('./D-DIN-Bold.ttf') format('truetype');
+}
+
+/* D-DIN Italic 400 */
+@font-face {
+  font-family: 'D-DIN';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./D-DIN-Italic.woff2') format('woff2'),
+       url('./D-DIN-Italic.woff') format('woff');
+}
+
+/* D-DIN Condensed Regular 400 — 窄体，适合数据列表/数值列 */
+@font-face {
+  font-family: 'D-DIN Condensed';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./D-DINCondensed.woff2') format('woff2'),
+       url('./D-DINCondensed.woff') format('woff'),
+       url('./D-DINCondensed.ttf') format('truetype');
+}
+
+/* D-DIN Condensed Bold 700 — 大屏 KPI 大数字推荐 */
+@font-face {
+  font-family: 'D-DIN Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./D-DINCondensed-Bold.woff2') format('woff2'),
+       url('./D-DINCondensed-Bold.woff') format('woff'),
+       url('./D-DINCondensed-Bold.ttf') format('truetype');
+}
+
+/* D-DIN Expanded Regular 400 — 宽体，适合标题/标签 */
+@font-face {
+  font-family: 'D-DIN Exp';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./D-DINExp.woff2') format('woff2'),
+       url('./D-DINExp.woff') format('woff'),
+       url('./D-DINExp.ttf') format('truetype');
+}
+
+/* D-DIN Expanded Bold 700 */
+@font-face {
+  font-family: 'D-DIN Exp';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./D-DINExp-Bold.woff2') format('woff2'),
+       url('./D-DINExp-Bold.woff') format('woff'),
+       url('./D-DINExp-Bold.ttf') format('truetype');
+}
+
+/* D-DIN Expanded Italic 400 */
+@font-face {
+  font-family: 'D-DIN Exp';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./D-DINExp-Italic.woff2') format('woff2'),
+       url('./D-DINExp-Italic.woff') format('woff');
+}

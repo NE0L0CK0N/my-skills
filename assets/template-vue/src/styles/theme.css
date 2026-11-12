@@ -1,6 +1,9 @@
 /* deep-dash-ui 主题变量层
    唯一允许覆盖 Element Plus 变量的位置。新增覆盖必须同步 references/element-plus-mapping.md */
 
+/* 思源黑体（Noto Sans SC）：界面默认字体，fontsource 按 unicode-range 分片，仅加载用到的片段 */
+@import '../assets/fonts/noto-sans-sc/noto-sans-sc.css';
+
 /* 优设标题黑：随项目分发的展示字体（src/assets/fonts/），400–700 区间直接命中，不做合成加粗 */
 @font-face {
   font-family: "优设标题黑";
@@ -101,10 +104,11 @@
   --el-fill-color-light: rgba(104, 160, 248, .05);
   --el-fill-color-blank: transparent;
 
-  --el-font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  /* 界面默认字体：思源黑体（标题区系统名称、菜单区一级菜单仍用 --dash-font-display） */
+  --el-font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --dash-font-display: "优设标题黑", "YouSheBiaoTiHei", "PingFang SC", "Microsoft YaHei", sans-serif;
-  /* 数字字体：D-DIN Exp 宽体优先，D-DIN 兜底（中文字符自动回退系统字体） */
-  --dash-font-numeric: "D-DIN Exp", "D-DIN", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  /* 数字字体：与默认字体一致（思源黑体），独立 Token 便于日后单独替换数字字体 */
+  --dash-font-numeric: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --el-font-size-base: 14px;
   --el-font-size-small: 13px;
   --el-font-size-extra-small: 12px;
@@ -257,7 +261,7 @@ body {
 .dash-metric__value { font-size: 20px; font-weight: 500; color: var(--dash-text-1); font-variant-numeric: tabular-nums; }
 .dash-metric__value span { font-size: 12px; color: var(--dash-text-3); margin-left: 2px; }
 
-/* 数字字体：指标值、顶部时钟、分页、时间列统一使用 D-DIN Exp */
+/* 数字字体：指标值、顶部时钟、分页、时间列统一使用思源黑体 */
 .dash-metric__value,
 .dash-clock,
 .el-pagination,
