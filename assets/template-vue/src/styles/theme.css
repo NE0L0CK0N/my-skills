@@ -1,6 +1,14 @@
 /* deep-dash-ui 主题变量层
    唯一允许覆盖 Element Plus 变量的位置。新增覆盖必须同步 references/element-plus-mapping.md */
 
+/* 优设标题黑：随项目分发的展示字体（src/assets/fonts/），400–700 区间直接命中，不做合成加粗 */
+@font-face {
+  font-family: "优设标题黑";
+  src: local("优设标题黑"), local("YouSheBiaoTiHei"), url('../assets/fonts/YouSheBiaoTiHei.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --dash-bg-deep: #001026;
   --dash-bg-base: #041B3C;

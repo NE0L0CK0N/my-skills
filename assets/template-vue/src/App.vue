@@ -91,28 +91,28 @@ onBeforeUnmount(() => clearInterval(timer))
   pointer-events: none;
   z-index: 0;
 }
+/* 标题区 0–31%，左缘至少 48px；系统名称按名称长短分散对齐，均匀铺满区域 */
 .dash-header__title {
   position: absolute;
-  left: 0;
+  left: 48px;
   top: 0;
-  bottom: 0;
-  width: 37%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: calc(31% - 48px);
+  height: 96px;
+  line-height: 96px;
+  text-align: justify;
+  text-align-last: justify;
   z-index: 1;
   font-family: var(--dash-font-display);
   font-weight: 700;
   font-size: 30px;
   color: #fff;
-  letter-spacing: 1px;
-  white-space: nowrap;
+  white-space: normal;
 }
-/* nav-wave.svg 斜线分割带位于视口 37%–49%：标题居左区居中，菜单居右区均匀分布 */
+/* nav-wave.svg 斜线分割带位于视口 31%–39%：菜单区 39% 起，右缘至少 48px，space-evenly 均匀分布 */
 .dash-header__nav {
   position: absolute;
-  left: 49%;
-  right: 0;
+  left: 39%;
+  right: 48px;
   top: 0;
   bottom: 0;
   display: flex;

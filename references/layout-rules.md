@@ -99,12 +99,12 @@
 
 ## 7. 导航
 
-头部以 `nav-wave.svg` 的斜线分割带为界分为两个横向区域。分割带实测位置为**视口宽度 37%–49%**（SVG `viewBox 0 0 1920 200` 中光带左缘约 x=715 → 935，根节点 `preserveAspectRatio="none"`，随视口等比缩放）：
+头部以 `nav-wave.svg` 的斜线分割带为界分为两个横向区域。分割带位置按用户指定为**视口宽度 31%–39%**（SVG `viewBox 0 0 1920 200`，根节点 `preserveAspectRatio="none"`，随视口等比缩放）：
 
 | 元素 | 规格 |
 |---|---|
-| 系统名称 `dash-header__title` | 字体 `--dash-font-display`（优设标题黑）+ bold，30px；绝对定位占左侧区域 `0 – 37%`，区内水平垂直居中 |
-| 一级菜单 `dash-header__nav` | 字体 `--dash-font-display`（优设标题黑）+ bold，20px；绝对定位占右侧区域 `49% – 100%`，`justify-content: space-evenly` 均匀布置 |
+| 系统名称 `dash-header__title` | 字体 `--dash-font-display`（优设标题黑）+ bold，30px；占左侧区域 `0 – 31%`，**左缘至少 48px**（`left: 48px; width: calc(31% - 48px)`）；名称按长短**分散对齐**（`text-align: justify; text-align-last: justify`）均匀铺满该区域 |
+| 一级菜单 `dash-header__nav` | 字体 `--dash-font-display`（优设标题黑）+ bold，20px；占右侧区域 `39% – 100%`，**右缘至少 48px**（`right: 48px`），`justify-content: space-evenly` 均匀布置 |
 | 主导航项颜色 | 未选中 `#8090A0`，选中 `#FFFFFF` |
 | 选中态 | 引用 `assets/icons/menu-band-active.svg`（189×68），与菜单项水平居中，`top: 44px`（界面坐标系） |
 | 悬浮态 | 引用 `assets/icons/menu-band-hover.svg`，同位替换，仅 opacity 过渡 |

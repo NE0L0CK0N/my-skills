@@ -110,6 +110,8 @@ body {
 
 例外：`--dash-font-display`（系统名称、一级菜单）按用户要求使用「优设标题黑」+ `font-weight: 700`。
 
+字体文件随规范分发：`assets/fonts/YouSheBiaoTiHei.ttf`（HTML 模板与工程 `src/assets/fonts/` 各带一份副本），通过 `@font-face` 声明 `font-family: "优设标题黑"`，`font-weight: 400 700` 区间直接命中、不做合成加粗；`src` 顺序 `local()` 优先，本机已安装时不重复下载。
+
 ## 7. 间距与圆角
 
 | Token | 值 | 用途 |
