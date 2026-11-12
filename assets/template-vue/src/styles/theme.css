@@ -203,11 +203,11 @@ body {
   -webkit-mask: var(--tab-icon) center / contain no-repeat;
   mask: var(--tab-icon) center / contain no-repeat;
 }
-/* x-mark 为描边式（24 网格内 stroke-width 2.4）：盒子 20px → 字形跨度 10px、实际线宽 2px */
+/* x-mark 字形约占 viewBox 57%，盒子 17.6px → 可视内容约 10px */
 .dash-tab__close {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
+  width: 17.6px;
+  height: 17.6px;
+  flex: 0 0 17.6px;
   margin-left: 4px;
   background-color: rgba(255, 255, 255, .35);
   -webkit-mask: url('../assets/icons/heroicons/x-mark.svg') center / contain no-repeat;

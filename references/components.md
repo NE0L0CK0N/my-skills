@@ -159,7 +159,7 @@
 | `nav-wave.svg` | 系统导航光带 | 1920×200（源帧） | 界面左上角 `(0, 0)`，**横向拉伸铺满视口宽度**（根节点已加 `preserveAspectRatio="none"`，高度恒 200px），伴随系统标题，置于内容层之下。斜线分割带位于视口宽度 29%–40%：左侧 0–29% 为系统名称分散对齐区（左缘 ≥48px，36px，折行均衡），右侧 40%–100% 为一级菜单均匀分布区（右缘 ≥48px，28px），见 layout-rules.md 第 7 节 | 无状态变化 |
 | `menu-band-active.svg` | 一级菜单光带（选中） | 189×68 | 与选中一级菜单水平居中，`top: 44px`（界面坐标系） | 选中态 |
 | `menu-band-hover.svg` | 一级菜单光带（悬浮） | 189×68 | 与悬浮一级菜单水平居中，`top: 44px`（界面坐标系） | 悬浮态 |
-| `heroicons/*.svg` | 页面标签图标（Heroicons Solid 静态资源 + 定制关闭图标） | viewBox 24×24，图标盒 24×24（关闭按钮 20×20） | 页面标签内左侧图标位；经 CSS `mask` 引用，颜色随标签文字色。已下载：`home`（首页固定）、`bell`、`cpu-chip`、`chart-bar`、`presentation-chart-line`、`arrow-trending-up`、`globe-alt`（兜底）。字形实占 viewBox 81%–88%，故 24px 盒子下可视内容约 20px。`x-mark` 为**基于 Heroicons Outline 定制的描边式关闭图标**（`stroke-width: 2.4`，`stroke: currentColor`，路径 `M6 18 18 6M6 6l12 12`），20px 盒子下字形跨度约 10px、线宽 2px | 随标签状态变色 |
+| `heroicons/*.svg` | 页面标签图标（Heroicons Solid 静态资源） | viewBox 24×24，图标盒 24×24（关闭按钮 17.6×17.6） | 页面标签内左侧图标位；经 CSS `mask` 引用，颜色随标签文字色。已下载：`home`（首页固定）、`bell`、`cpu-chip`、`chart-bar`、`presentation-chart-line`、`arrow-trending-up`、`globe-alt`（兜底）、`x-mark`（关闭）。字形实占 viewBox 81%–88%，故 24px 盒子下可视内容约 20px；`x-mark` 为**描边版**，`stroke-width` 按盒子缩放补偿取 2.05（24 格），屏幕实际线宽 1.5px、可视内容约 10px | 随标签状态变色 |
 
 引用规则：
 
@@ -183,7 +183,7 @@
 | 图标 | **Heroicons Solid（面性风格）**，图标盒子 24px，字形实占 viewBox 的 81%–88%，**可视内容约 20px**；首页固定 `home`，其余按页面含义取样（`bell` 告警、`cpu-chip` 设备、`chart-bar` 统计、`presentation-chart-line` 总览、`arrow-trending-up` 预测）；无对应含义时统一回退 `globe-alt` |
 | 图标与文字间距 | 8px |
 | 字号 | 16px |
-| 关闭按钮 | `x-mark`（描边式），图标盒 20px，**字形跨度约 10px，线宽 2px**（24 网格内 `stroke-width: 2.4`，20/24 × 2.4 = 2px），与文字间距 4px |
+| 关闭按钮 | Heroicons **Outline** `x-mark`（描边式，便于控制线宽），图标盒 17.6px（**可视内容约 10px**），**屏幕实际线宽 1.5px**，与文字间距 4px |
 
 **首页标签为纯图标标签**，单独处理：只有 `home` 图标，**不渲染文字内容、不渲染关闭按钮**，不可关闭；左右内边距仍为 24px，宽度 = 24 + 24 + 24 = 72px。鼠标悬停时显示 `title="首页"` 提示以保留语义（不占布局）。
 

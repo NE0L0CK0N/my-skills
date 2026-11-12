@@ -1,3 +1,4 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.4" stroke="currentColor" aria-hidden="true" data-slot="icon">
+﻿<!-- Heroicons Outline x-mark；线宽按 17.6px 盒子缩放补偿：1.5 / (17.6 / 24) ≈ 2.05，屏幕实际线宽 1.5px -->
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.05" stroke="currentColor" aria-hidden="true" data-slot="icon">
   <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
 </svg>
