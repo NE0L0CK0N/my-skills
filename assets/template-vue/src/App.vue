@@ -1,0 +1,189 @@
+<template>
+  <div class="dash-app">
+    <header class="dash-header">
+      <img class="dash-header__wave" :src="navWave" alt="" />
+      <div class="dash-header__title">{{ title }}</div>
+      <nav class="dash-header__nav">
+        <div
+          v-for="item in nav"
+          :key="item"
+          class="dash-nav__item"
+          :class="{ 'is-active': item === activeNav }"
+        >
+          <img
+            class="dash-nav__band"
+            :class="item === activeNav ? 'dash-nav__band--active' : 'dash-nav__band--hover'"
+            :src="item === activeNav ? bandActive : bandHover"
+            alt=""
+          />
+          <span>{{ item }}</span>
+        </div>
+      </nav>
+    </header>
+
+    <div class="dash-toolbar">
+      <div class="dash-chip">{{ pageName }}</div>
+      <div class="dash-toolbar__right">
+        <span>{{ clock }}</span>
+        <span class="dash-toolbar__user"><i class="dash-avatar" />{{ userName }}</span>
+      </div>
+    </div>
+
+    <main class="dash-main">
+      <slot />
+    </main>
+  </div>
+</template>
+
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import navWave from './assets/icons/nav-wave.svg'
+import bandActive from './assets/icons/menu-band-active.svg'
+import bandHover from './assets/icons/menu-band-hover.svg'
+
+defineProps({
+  title: { type: String, default: '10kV 部五路长距离互联微电网群' },
+  nav: { type: Array, default: () => ['运行总览', '源荷预测', '日前优化', '互联互供'] },
+  activeNav: { type: String, default: '运行总览' },
+  pageName: { type: String, default: '' },
+  userName: { type: String, default: '用户名' }
+})
+
+const clock = ref('')
+let timer = null
+
+const tick = () => {
+  const d = new Date()
+  const p = (n) => String(n).padStart(2, '0')
+  clock.value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`
+}
+
+onMounted(() => {
+  tick()
+  timer = setInterval(tick, 1000)
+})
+onBeforeUnmount(() => clearInterval(timer))
+</script>
+
+<style>
+.dash-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 1440px;
+  overflow: hidden;
+}
+.dash-header {
+  position: relative;
+  height: 96px;
+  flex: 0 0 96px;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  /* 不设 overflow: hidden —— 光带与菜单光晕需向下溢出呈现 */
+}
+.dash-header__wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 200px;
+  pointer-events: none;
+  z-index: 0;
+}
+.dash-header__title {
+  position: relative;
+  z-index: 1;
+  font-size: 30px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.dash-header__nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 56px;
+  margin-left: auto;
+  margin-right: 40px;
+}
+.dash-nav__item {
+  position: relative;
+  height: 96px;
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  color: var(--dash-text-3);
+  cursor: pointer;
+  transition: color .2s;
+}
+.dash-nav__item:hover { color: var(--dash-text-1); }
+.dash-nav__item.is-active { color: #fff; }
+.dash-nav__band {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 189px;
+  height: 68px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.dash-nav__item.is-active .dash-nav__band--active { opacity: 1; }
+.dash-nav__item:not(.is-active):hover .dash-nav__band--hover { opacity: 1; }
+.dash-toolbar {
+  position: relative;
+  z-index: 1;
+  height: 56px;
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  gap: 16px;
+}
+.dash-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--dash-panel-border-hover);
+  border-radius: 16px;
+  color: var(--dash-text-1);
+  font-size: 14px;
+  background: rgba(104, 160, 248, .08);
+}
+.dash-toolbar__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--dash-text-3);
+}
+.dash-toolbar__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dash-text-2);
+}
+.dash-avatar {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+}
+.dash-main {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 32px 32px;
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: 16px;
+}
+</style>

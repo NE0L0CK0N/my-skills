@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>微电网群监控 · 页面骨架模板</title>
+<link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css" />
+<style>
+  :root {
+    --dash-bg-deep: #001026;
+    --dash-bg-base: #041B3C;
+    --dash-bg-mid: #05214A;
+    --dash-glow-center: #0C2F63;
+
+    --dash-panel-bg: linear-gradient(180deg, rgba(21, 58, 116, .55) 0%, rgba(10, 34, 68, .55) 100%);
+    --dash-panel-border: rgba(104, 160, 248, .16);
+    --dash-panel-border-hover: rgba(104, 160, 248, .34);
+    --dash-panel-divider: rgba(104, 160, 248, .12);
+
+    --dash-primary: #68A0F8;
+    --dash-primary-deep: #4070B8;
+    --dash-primary-darker: #284F88;
+
+    --chart-1: #68A0F8;
+    --chart-2: #76D7CF;
+    --chart-3: #79F0D3;
+    --chart-4: #6C7DED;
+
+    --dash-text-1: #FFFFFF;
+    --dash-text-2: #C0C8D0;
+    --dash-text-3: #8090A0;
+    --dash-text-4: #5C6B82;
+
+    --dash-radius-sm: 4px;
+    --dash-radius-md: 8px;
+
+    --dash-shadow-panel: 0 2px 12px rgba(0, 12, 32, .45);
+
+    --el-color-primary: #68A0F8;
+    --el-color-primary-light-3: #8DB8FA;
+    --el-color-primary-light-5: #A8C9FB;
+    --el-color-primary-light-7: #C6DCFD;
+    --el-color-primary-light-8: #D8E7FE;
+    --el-color-primary-light-9: #EBF2FE;
+    --el-color-primary-dark-2: #4A80D8;
+    --el-color-success: #4ED9A5;
+    --el-color-warning: #F0B24A;
+    --el-color-danger: #F0566B;
+    --el-color-info: #68A0F8;
+
+    --el-text-color-primary: #FFFFFF;
+    --el-text-color-regular: #C0C8D0;
+    --el-text-color-secondary: #8090A0;
+    --el-text-color-placeholder: #5C6B82;
+    --el-text-color-disabled: #5C6B82;
+
+    --el-bg-color: transparent;
+    --el-bg-color-page: #041B3C;
+    --el-bg-color-overlay: #0B2344;
+    --el-border-color: rgba(104, 160, 248, .16);
+    --el-border-color-light: rgba(104, 160, 248, .12);
+    --el-border-color-lighter: rgba(104, 160, 248, .08);
+    --el-fill-color: rgba(104, 160, 248, .08);
+    --el-fill-color-light: rgba(104, 160, 248, .05);
+    --el-fill-color-blank: transparent;
+
+    --el-font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --el-font-size-base: 14px;
+    --el-font-size-small: 13px;
+    --el-font-size-extra-small: 12px;
+
+    --el-border-radius-base: 4px;
+    --el-border-radius-small: 4px;
+
+    --el-card-bg-color: transparent;
+    --el-card-border-color: rgba(104, 160, 248, .16);
+    --el-card-border-radius: 8px;
+    --el-card-padding: 24px;
+
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: rgba(104, 160, 248, .08);
+    --el-table-border-color: rgba(104, 160, 248, .12);
+    --el-table-row-hover-bg-color: rgba(104, 160, 248, .12);
+    --el-table-text-color: #C0C8D0;
+    --el-table-header-text-color: #8090A0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    color: var(--dash-text-2);
+    font-family: var(--el-font-family);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    background:
+      radial-gradient(1200px 700px at 50% 35%, rgba(12, 47, 99, .85) 0%, rgba(12, 47, 99, 0) 70%),
+      linear-gradient(180deg, #041B3C 0%, #05214A 50%, #041B3C 100%);
+    background-color: var(--dash-bg-deep);
+  }
+
+  .dash-app { display: flex; flex-direction: column; height: 100vh; min-width: 1440px; overflow: hidden; }
+
+  .dash-header {
+    position: relative; height: 96px; flex: 0 0 96px;
+    display: flex; align-items: center; padding: 0 32px;
+    /* 不设 overflow: hidden —— 光带与菜单光晕需向下溢出呈现 */
+  }
+  .dash-header__wave {
+    position: absolute; left: 0; top: 0; width: 100%; height: 200px;
+    pointer-events: none; z-index: 0;
+  }
+  .dash-header__title {
+    position: relative; z-index: 1; font-size: 30px; font-weight: 500; color: #fff;
+    letter-spacing: 1px; white-space: nowrap;
+  }
+  .dash-header__nav { position: relative; display: flex; gap: 56px; margin-left: auto; margin-right: 40px; z-index: 1; }
+  .dash-nav__item {
+    position: relative; height: 96px; padding-top: 22px;
+    display: flex; align-items: center;
+    font-size: 20px; color: var(--dash-text-3); cursor: pointer;
+    transition: color .2s;
+  }
+  .dash-nav__item:hover { color: var(--dash-text-1); }
+  .dash-nav__item.is-active { color: #fff; }
+  .dash-nav__band {
+    position: absolute; top: 44px; left: 50%; transform: translateX(-50%);
+    width: 189px; height: 68px; pointer-events: none; opacity: 0;
+    transition: opacity .2s;
+  }
+  .dash-nav__item.is-active .dash-nav__band--active { opacity: 1; }
+  .dash-nav__item:not(.is-active):hover .dash-nav__band--hover { opacity: 1; }
+
+  .dash-toolbar {
+    position: relative; z-index: 1;
+    height: 56px; flex: 0 0 56px; display: flex; align-items: center;
+    padding: 0 32px; gap: 16px;
+  }
+  .dash-chip {
+    display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px;
+    border: 1px solid var(--dash-panel-border-hover); border-radius: 16px;
+    color: var(--dash-text-1); font-size: 14px;
+    background: rgba(104, 160, 248, .08);
+  }
+  .dash-toolbar__right { margin-left: auto; display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--dash-text-3); }
+  .dash-toolbar__user { display: flex; align-items: center; gap: 8px; color: var(--dash-text-2); }
+  .dash-avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .85); }
+
+  .dash-main {
+    position: relative; z-index: 1;
+    flex: 1 1 auto; min-height: 0;
+    padding: 0 32px 32px;
+    display: grid; grid-template-columns: 7fr 3fr; gap: 16px;
+  }
+  .dash-col { display: grid; gap: 16px; min-height: 0; }
+  .dash-col--left { grid-template-rows: 1fr 1fr .9fr; }
+  .dash-col--right { grid-template-rows: auto 1fr 1fr; }
+
+  .dash-panel {
+    display: flex; flex-direction: column; min-height: 0;
+    background: var(--dash-panel-bg);
+    border: 1px solid var(--dash-panel-border);
+    border-radius: var(--dash-radius-md);
+    box-shadow: var(--dash-shadow-panel);
+    transition: border-color .2s;
+  }
+  .dash-panel:hover { border-color: var(--dash-panel-border-hover); }
+  .dash-panel__header {
+    position: relative; height: 64px; flex: 0 0 64px;
+    display: flex; align-items: center; padding: 0 24px;
+  }
+  .dash-panel__ring {
+    position: absolute; left: 7px; top: 12px;
+    width: 40px; height: 40px; pointer-events: none;
+  }
+  .dash-panel__title { position: relative; margin-left: 24px; font-size: 16px; font-weight: 500; color: #fff; }
+  .dash-panel__extra { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--dash-text-3); }
+  .dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 0 24px 20px; overflow: hidden; }
+  .dash-panel__body--scroll { overflow-y: auto; }
+
+  .dash-legend { display: flex; align-items: center; gap: 6px; }
+  .dash-legend__swatch { width: 8px; height: 8px; border-radius: 2px; }
+
+  .dash-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .dash-metric { display: flex; align-items: center; gap: 12px; }
+  .dash-metric__base { width: 60px; height: 60px; flex: 0 0 60px; }
+  .dash-metric__label { font-size: 12px; color: var(--dash-text-3); margin-bottom: 4px; }
+  .dash-metric__value { font-size: 20px; font-weight: 500; color: #fff; }
+  .dash-metric__value span { font-size: 12px; color: var(--dash-text-3); margin-left: 2px; }
+
+  .dash-kv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 16px; }
+  .dash-kv__item { font-size: 12px; color: var(--dash-text-3); }
+  .dash-kv__item b { display: block; font-size: 14px; font-weight: 500; color: var(--dash-text-2); margin-top: 4px; }
+
+  .dash-donuts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 100%; }
+  .dash-donut { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .dash-donut__chart { width: 130px; height: 130px; flex: 0 0 130px; }
+  .dash-donut__legend { display: grid; gap: 8px; font-size: 12px; color: var(--dash-text-3); }
+  .dash-donut__legend div { display: flex; align-items: center; gap: 6px; }
+  .dash-donut__legend b { color: var(--dash-text-2); font-weight: 400; margin-left: auto; }
+
+  .chart { width: 100%; height: 100%; min-height: 0; }
+
+  .dash-panel .el-table { background: transparent; font-size: 13px; }
+  .dash-panel .el-table th.el-table__cell {
+    background: var(--el-table-header-bg-color); color: var(--dash-text-3);
+    font-weight: 500; font-size: 13px; height: 40px; border-bottom: 1px solid var(--dash-panel-divider);
+  }
+  .dash-panel .el-table td.el-table__cell { height: 40px; border-bottom: 1px solid var(--dash-panel-divider); }
+  .dash-panel .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+    background: var(--el-table-row-hover-bg-color);
+  }
+  .dash-panel .el-table::before { display: none; }
+
+  .dash-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--dash-radius-sm); font-size: 12px; }
+  .dash-tag--success { color: #4ED9A5; background: rgba(78, 217, 165, .08); border: 1px solid rgba(78, 217, 165, .3); }
+  .dash-tag--primary { color: #68A0F8; background: rgba(104, 160, 248, .08); border: 1px solid rgba(104, 160, 248, .3); }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-thumb { background: rgba(104, 160, 248, .35); border-radius: 2px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="dash-app">
+    <header class="dash-header">
+      <img class="dash-header__wave" src="icons/nav-wave.svg" alt="" />
+      <div class="dash-header__title">10kV 部五路长距离互联微电网群</div>
+      <nav class="dash-header__nav">
+        <div class="dash-nav__item is-active">
+          <img class="dash-nav__band dash-nav__band--active" src="icons/menu-band-active.svg" alt="" />
+          <span>运行总览</span>
+        </div>
+        <div class="dash-nav__item">
+          <img class="dash-nav__band dash-nav__band--hover" src="icons/menu-band-hover.svg" alt="" />
+          <span>源荷预测</span>
+        </div>
+        <div class="dash-nav__item">
+          <img class="dash-nav__band dash-nav__band--hover" src="icons/menu-band-hover.svg" alt="" />
+          <span>日前优化</span>
+        </div>
+        <div class="dash-nav__item">
+          <img class="dash-nav__band dash-nav__band--hover" src="icons/menu-band-hover.svg" alt="" />
+          <span>互联互供</span>
+        </div>
+      </nav>
+    </header>
+
+    <div class="dash-toolbar">
+      <div class="dash-chip">并网经济运行</div>
+      <div class="dash-toolbar__right">
+        <span>2026-07-15 15:30:05</span>
+        <span class="dash-toolbar__user"><i class="dash-avatar"></i>用户名</span>
+      </div>
+    </div>
+
+    <main class="dash-main">
+      <section class="dash-col dash-col--left">
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">预测曲线</span>
+            <div class="dash-panel__extra">
+              <span class="dash-legend"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>发电预测</span>
+              <span class="dash-legend"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>负荷预测</span>
+            </div>
+          </div>
+          <div class="dash-panel__body"><div class="chart" id="chart-forecast"></div></div>
+        </div>
+
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">计划曲线</span>
+            <div class="dash-panel__extra">
+              <span class="dash-legend"><i class="dash-legend__swatch" style="background: var(--chart-3)"></i>储能计划</span>
+              <span class="dash-legend"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>发电计划</span>
+              <span class="dash-legend"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>用电计划</span>
+            </div>
+          </div>
+          <div class="dash-panel__body"><div class="chart" id="chart-plan"></div></div>
+        </div>
+
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">能量占比</span>
+          </div>
+          <div class="dash-panel__body">
+            <div class="dash-donuts">
+              <div class="dash-donut">
+                <div class="dash-donut__chart" id="donut-supply"></div>
+                <div class="dash-donut__legend">
+                  <div><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>电网供电<b>20%</b></div>
+                  <div><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>光伏发电<b>20%</b></div>
+                  <div><i class="dash-legend__swatch" style="background: var(--chart-3)"></i>储能放电<b>20%</b></div>
+                  <div><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>水电发电<b>40%</b></div>
+                </div>
+              </div>
+              <div class="dash-donut">
+                <div class="dash-donut__chart" id="donut-load"></div>
+                <div class="dash-donut__legend">
+                  <div><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>台区负荷<b>20%</b></div>
+                  <div><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>充电桩充电<b>40%</b></div>
+                  <div><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>储能充电<b>40%</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="dash-col dash-col--right">
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">关键数据</span>
+          </div>
+          <div class="dash-panel__body">
+            <div class="dash-metrics" style="grid-template-columns: repeat(2, 1fr); row-gap: 16px;">
+              <div class="dash-metric">
+                <img class="dash-metric__base" src="icons/metric-base.svg" alt="" />
+                <div>
+                  <div class="dash-metric__label">微网群自平衡率</div>
+                  <div class="dash-metric__value">97<span>%</span></div>
+                </div>
+              </div>
+              <div class="dash-metric">
+                <img class="dash-metric__base" src="icons/metric-base.svg" alt="" />
+                <div>
+                  <div class="dash-metric__label">最大互济功率</div>
+                  <div class="dash-metric__value">98<span>%</span></div>
+                </div>
+              </div>
+              <div class="dash-metric">
+                <img class="dash-metric__base" src="icons/metric-base.svg" alt="" />
+                <div>
+                  <div class="dash-metric__label">光伏消纳率</div>
+                  <div class="dash-metric__value">99<span>%</span></div>
+                </div>
+              </div>
+              <div class="dash-metric">
+                <img class="dash-metric__base" src="icons/metric-base.svg" alt="" />
+                <div>
+                  <div class="dash-metric__label">光伏弃电率</div>
+                  <div class="dash-metric__value">2<span>%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">资源列表</span>
+          </div>
+          <div class="dash-panel__body dash-panel__body--scroll">
+            <el-table :data="resources" size="small" :show-overflow-tooltip="true">
+              <el-table-column prop="name" label="种类" />
+              <el-table-column prop="count" label="数量" width="70" align="right" />
+              <el-table-column prop="capacity" label="容量" width="100" align="right" />
+            </el-table>
+          </div>
+        </div>
+
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">调控策略</span>
+          </div>
+          <div class="dash-panel__body dash-panel__body--scroll">
+            <el-table :data="strategies" size="small" :show-overflow-tooltip="true">
+              <el-table-column prop="time" label="执行时间" width="150" />
+              <el-table-column prop="content" label="策略内容" />
+              <el-table-column label="执行结果" width="90" align="center">
+                <template #default>
+                  <span class="dash-tag dash-tag--success">成功</span>
+                </template>
+              </el-table-column>
+            </el-table>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/element-plus/dist/index.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script>
+  const AXIS_LINE = 'rgba(104,160,248,.12)';
+  const AXIS_TEXT = '#5C6B82';
+
+  function baseOption(categories, series) {
+    return {
+      grid: { left: 40, right: 16, top: 16, bottom: 28 },
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: '#0B2344',
+        borderColor: 'rgba(104,160,248,.3)',
+        textStyle: { color: '#C0C8D0', fontSize: 12 }
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: categories,
+        axisLine: { lineStyle: { color: AXIS_LINE } },
+        axisTick: { show: false },
+        axisLabel: { color: AXIS_TEXT, fontSize: 12 }
+      },
+      yAxis: {
+        type: 'value',
+        splitLine: { lineStyle: { color: AXIS_LINE, type: 'dashed' } },
+        axisLabel: { color: AXIS_TEXT, fontSize: 12 }
+      },
+      series: series
+    };
+  }
+
+  function areaSeries(name, color, data) {
+    return {
+      name: name,
+      type: 'line',
+      smooth: true,
+      symbol: 'none',
+      lineStyle: { width: 2, color: color },
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: color + '59' },
+          { offset: 1, color: color + '05' }
+        ])
+      },
+      data: data
+    };
+  }
+
+  const { createApp } = Vue;
+  const app = createApp({
+    data() {
+      return {
+        resources: [
+          { name: '分布式光伏', count: 1, capacity: '200kVA' },
+          { name: '储能', count: 1, capacity: '50kVA' },
+          { name: '充电桩', count: 1, capacity: '60kVA' },
+          { name: '小水电', count: 2, capacity: '120kVA' }
+        ],
+        strategies: [
+          { time: '2026-07-15 08:00:00', content: '台区重载调节' },
+          { time: '2026-07-15 08:00:00', content: '光伏限功率调节中' },
+          { time: '2026-07-15 08:00:00', content: '光伏纵向调节' }
+        ]
+      };
+    },
+    mounted() {
+      const hours = Array.from({ length: 25 }, (_, i) => i);
+      const wave = (base, amp, phase) =>
+        hours.map(h => Math.round(base + amp * Math.sin((h + phase) / 24 * Math.PI * 2)));
+
+      echarts.init(document.getElementById('chart-forecast')).setOption(
+        baseOption(hours, [
+          areaSeries('发电预测', '#76D7CF', wave(40, 22, 2)),
+          areaSeries('负荷预测', '#68A0F8', wave(58, 26, -3))
+        ])
+      );
+
+      echarts.init(document.getElementById('chart-plan')).setOption(
+        baseOption(hours, [
+          areaSeries('储能计划', '#79F0D3', wave(30, 16, 4)),
+          areaSeries('发电计划', '#68A0F8', wave(55, 24, 0)),
+          areaSeries('用电计划', '#6C7DED', wave(45, 20, 6))
+        ])
+      );
+
+      const donut = (id, data) => {
+        echarts.init(document.getElementById(id)).setOption({
+          series: [{
+            type: 'pie',
+            radius: ['62%', '82%'],
+            center: ['50%', '50%'],
+            avoidLabelOverlap: false,
+            itemStyle: { borderColor: 'transparent', borderWidth: 2 },
+            label: { show: false },
+            data: data
+          }]
+        });
+      };
+
+      donut('donut-supply', [
+        { value: 20, itemStyle: { color: '#68A0F8' } },
+        { value: 20, itemStyle: { color: '#76D7CF' } },
+        { value: 20, itemStyle: { color: '#79F0D3' } },
+        { value: 40, itemStyle: { color: '#6C7DED' } }
+      ]);
+      donut('donut-load', [
+        { value: 20, itemStyle: { color: '#76D7CF' } },
+        { value: 40, itemStyle: { color: '#68A0F8' } },
+        { value: 40, itemStyle: { color: '#6C7DED' } }
+      ]);
+
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('.chart, .dash-donut__chart').forEach(el => {
+          const inst = echarts.getInstanceByDom(el);
+          if (inst) inst.resize();
+        });
+      });
+    }
+  });
+  app.use(ElementPlus);
+  app.mount('#app');
+</script>
+</body>
+</html>

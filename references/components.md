@@ -1,0 +1,178 @@
+# 组件规范
+
+组件一律由 Element Plus 原语组合，本文件只规定**视觉参数与状态表现**，不规定交互行为。
+
+## 1. 面板 card
+
+```html
+<el-card shadow="never" class="dash-panel">
+  <template #header>
+    <span class="dash-panel__title">预测曲线</span>
+  </template>
+  ...
+</el-card>
+```
+
+| 项 | 值 |
+|---|---|
+| 变量覆盖 | `--el-card-bg-color: transparent`、`--el-card-border-color: rgba(104,160,248,.16)`、`--el-card-border-radius: 8px`、`--el-card-padding: 24px` |
+| 背景 | 使用 `--dash-panel-bg` 渐变，不用纯色 |
+| 标题图标 | 必须引用 `assets/icons/panel-ring.svg`（40×40 帧），绝对定位于面板左上角 `(7, 12)`；禁止用 CSS 画圆替代 |
+| 标题区高度 | 64px（由图标帧 12 + 40 + 12 推得） |
+| 标题 | 16px / 500 / `#FFFFFF`，左缘距面板 48px（紧跟图标帧之后），垂直居中于标题区 |
+| 标题右侧 | 图例或轻量操作，12px / `#8090A0` |
+
+状态：
+
+| 状态 | 表现 |
+|---|---|
+| default | 1px 描边 `rgba(104,160,248,.16)`，阴影 `--dash-shadow-panel` |
+| hover | 描边提升到 `rgba(104,160,248,.34)`，**不加位移、不加缩放** |
+| selected | 描边主色 + 内阴影 `inset 0 0 0 1px rgba(104,160,248,.25)` |
+| disabled | 整体 `opacity: .55`，不改变色相 |
+
+## 2. 指标条 indicator
+
+```html
+<div class="dash-metrics">
+  <div class="dash-metric">
+    <div class="dash-metric__icon"><i class="el-icon">…</i></div>
+    <div>
+      <div class="dash-metric__label">微网群自平衡率</div>
+      <div class="dash-metric__value">97<span>%</span></div>
+    </div>
+  </div>
+</div>
+```
+
+| 项 | 值 |
+|---|---|
+| 布局 | 4 列等宽，间距 16px |
+| 图标底座 | 引用 `assets/icons/metric-base.svg`，60×60，禁止 CSS 重绘；**仅用于「重要指标」**，重要指标清单待补充，新底座图标待补充 |
+| 标签 | 12px `#8090A0` |
+| 数值 | 20px / 500 / `#FFFFFF`，单位 12px 同基线 |
+| 数值变化 | 上升用 `--el-color-danger`，下降用 `--el-color-success`（电力行业惯例：涨红跌绿），带 12px 箭头 |
+
+## 3. 状态徽标 tag
+
+统一使用 `el-tag`，`effect="plain"`，只改颜色。
+
+| 语义 | 颜色 | 场景 |
+|---|---|---|
+| 正常 / 达标 / 成功 / 已执行 | `--el-color-success` | 运行正常、达标、执行成功 |
+| 待启动 / 未解锁 / 已结束 | `#8090A0` | 中性态 |
+| 故障 / 越限 / 告警 | `--el-color-danger` | 异常态 |
+| 进行中 / 已启动 | `--el-color-primary` | 过程态 |
+
+规格：高 22px，字号 12px，内边距 0 8px，圆角 4px，底色同色 8%、描边同色 30%、文字同色。
+
+## 4. 表格 table
+
+| 项 | 值 / 变量 |
+|---|---|
+| 表头底 | `--el-table-header-bg-color: rgba(104,160,248,.08)` |
+| 表头文字 | 13px / `#8090A0` / 500 |
+| 行背景 | 透明（继承面板渐变） |
+| 行 hover | `--el-table-row-hover-bg-color: rgba(104,160,248,.12)` |
+| 行高 | 40px |
+| 分隔线 | `--el-table-border-color: rgba(104,160,248,.12)`，只保留横线 |
+| 斑马纹 | 关闭 |
+| 排序图标 | 12px `#5C6B82` |
+| 操作列 | 文字按钮，主色，字号 13px |
+| 空态 | 居中 12px `#5C6B82` |
+
+表头不居中、列宽按内容分配；数值列右对齐并开启 `tabular-nums`。
+
+## 5. 表单控件
+
+| 控件 | 变量 / 规格 |
+|---|---|
+| `el-input` | `--el-input-bg-color: rgba(8,28,60,.6)`、`--el-input-border-color: rgba(104,160,248,.2)`、`--el-input-text-color: #C0C8D0`、`--el-input-placeholder-color: #5C6B82`；高 32px；圆角 4px |
+| `el-select` | 同上；下拉面板用 `--el-bg-color-overlay: #0B2344`，描边同面板 |
+| `el-date-picker` | 同上；快捷选项文字 12px |
+| `el-form` 行内 | label 12px `#8090A0`，label 与控件间距 8px，行间距 12px |
+| 悬浮/聚焦 | 描边提升到 `rgba(104,160,248,.6)`，不加外发光 |
+| disabled | 底 `rgba(255,255,255,.03)`，文字 `#5C6B82`，描边 `rgba(104,160,248,.08)` |
+
+## 6. 按钮 button
+
+| 类型 | 表现 |
+|---|---|
+| primary | 主色实心，文字 `#04122B`（深底反色，保证对比度），高 32px |
+| primary hover | `--el-color-primary-light-3` |
+| plain / 次要 | 透明底 + 主色 40% 描边 + 主色文字 |
+| danger | 危险色实心，文字深色 |
+| text | 主色文字，无边框，用于表格操作列 |
+| disabled | `opacity: .45`，禁止点击 |
+
+按钮不用渐变、不用投影、不做圆角胶囊（圆角固定 8px）。
+
+## 7. 环形进度 / 占比
+
+| 项 | 值 |
+|---|---|
+| 组件 | `el-progress type="dashboard"` 或 `type="circle"` |
+| 线宽 | 10px |
+| 底色环 | `rgba(104,160,248,.12)` |
+| 进度色 | 按序列色取用，单个环形内不超过 4 段 |
+| 中心文字 | 数值 20px / 500 / `#FFFFFF`，标签 12px / `#8090A0` |
+| 渐变 | 允许 0°→360° 双色渐变（`--chart-1` → `--chart-2`） |
+
+## 8. 步骤条 steps
+
+| 状态 | 表现 |
+|---|---|
+| 已完成 | 序号圆点主色实心 + 文字 `#FFFFFF` + 底部标签「已执行」成功色 |
+| 进行中 | 圆点主色描边 2px + 呼吸动画（1.6s，仅透明度） |
+| 未解锁 | 圆点灰色描边 + 文字 `#5C6B82` + 标签「未解锁」 |
+
+连接线：1px，已完成段用主色，未完成段 `rgba(104,160,248,.16)`。
+
+## 9. 树 / 导航列表
+
+| 项 | 值 |
+|---|---|
+| 节点高度 | 32px |
+| 选中 | 主色 12% 底 + 左侧 2px 主色条 + 文字 `#FFFFFF` |
+| hover | 主色 6% 底 |
+| 层级缩进 | 16px |
+| 折叠图标 | 12px，`#8090A0` |
+| 数字角标 | 12px，胶囊，主色 16% 底 |
+
+## 10. 图表容器
+
+- 统一用 ECharts，容器 `height: 100%`，`background: transparent`
+- 坐标轴线 `rgba(104,160,248,.12)`，刻度文字 12px `#5C6B82`
+- 网格线只保留横向，虚线 `4 4`
+- 图例置右上，色块 8×8，文字 12px
+- 面积图渐变：`rgba(色, .35) → rgba(色, .02)`
+- Tooltip：底 `#0B2344`，描边 `rgba(104,160,248,.3)`，文字 12px
+
+## 11. 定制静态资源（assets/icons/）
+
+项目定制图形一律使用以下 SVG 资源，按登记的位置规格引用，**禁止用 CSS/代码重绘近似形状**。
+
+| 文件 | 内容 | 尺寸 | 位置规则 | 状态 |
+|---|---|---|---|---|
+| `metric-base.svg` | 指标底座图标 | 60×60 | 指标条左侧，布局见「指标条」；伴随重要指标使用 | 无状态变化 |
+| `panel-ring.svg` | 面板标题圆环 | 40×40 | 面板左上角 `(7, 12)`，面板坐标系 | 无状态变化 |
+| `nav-wave.svg` | 系统导航光带 | 1920×200（源帧） | 界面左上角 `(0, 0)`，**横向拉伸铺满视口宽度**（根节点已加 `preserveAspectRatio="none"`，高度恒 200px），伴随系统标题，置于内容层之下 | 无状态变化 |
+| `menu-band-active.svg` | 一级菜单光带（选中） | 189×68 | 与选中一级菜单水平居中，`top: 44px`（界面坐标系） | 选中态 |
+| `menu-band-hover.svg` | 一级菜单光带（悬浮） | 189×68 | 与悬浮一级菜单水平居中，`top: 44px`（界面坐标系） | 悬浮态 |
+
+引用规则：
+
+1. HTML 模板用 `<img src="icons/xxx.svg">`，模板目录自带 `icons/` 副本；Vue 工程经 `import` 后绑定 `:src`。
+2. 选中/悬浮两个光带通过 `opacity` 切换，不做位移或缩放动画。
+3. 需要跟随主题换色的图形才改造为 `currentColor` 内联版本；当前 5 个资源均固定色，直接文件引用。
+4. 新增定制图形时，必须在此表登记文件名、尺寸、位置与状态，并同步补充到两个模板。
+5. **头部容器禁止 `overflow: hidden`**：系统导航光带（200px 高）与菜单光带（`top:44 + 68px`）的光晕均向下溢出 96px 头部，必须在工具条与内容区上设 `position: relative; z-index: 1` 保证内容在光晕之上，而光晕在背景之上正常可见。
+6. 已知限制：菜单光带资源帧（189×68）边缘裁掉了部分光晕墨迹（MasterGo 导出帧偏小）。若需完整光晕，需在 MasterGo 加大导出帧后重新导出并更新本表尺寸，同时重新标定 `top` 偏移。
+
+## 12. 禁止
+
+- 不用 `el-alert` 做常驻提示，改用面板内文本行
+- 不用 `el-divider` 做区块分隔，用间距
+- 不用 `el-descriptions` 默认样式，键值对用自定义两列网格
+- 不给表格加 `border` 外框
+- 不用图标库替换面板标题圆环
