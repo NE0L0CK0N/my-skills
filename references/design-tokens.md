@@ -90,15 +90,9 @@ body {
 
 | Token | 值 |
 |---|---|
-| `--dash-font-body` | `"阿里妈妈方圆体 VF", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif`（**界面默认字体**） |
-| `--el-font-family` | 引用 `var(--dash-font-body)` |
+| `--el-font-family` | `"PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif` |
 | `--dash-font-display` | `"优设标题黑", "YouSheBiaoTiHei", "PingFang SC", "Microsoft YaHei", sans-serif`（仅用于系统名称与一级菜单，字重 bold） |
-| `--dash-font-numeric` | `"PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif`（**数字专用**，数字不随默认字体变化） |
 | 数字等宽 | `font-variant-numeric: tabular-nums`（全项目统一开启，避免数值跳动） |
-
-界面默认字体为**阿里妈妈方圆体**（可变字体，`wght` 200–700 + `BEVL` 1–100 两轴）。默认字重取预设 **SemiBold-Square = `wght` 600 + `BEVL` 1**，实现方式：`body` 上声明 `font-weight: 600` 与 `font-variation-settings: 'BEVL' 1`（`wght` 由 `font-weight` 驱动）。
-
-默认字体不作用于三处：系统名称与一级菜单（`--dash-font-display`）、数字（`--dash-font-numeric`）。数字字体作用于 `.dash-metric__value`、`.dash-toolbar__right`（时间）、`.el-pagination`、`.col-time`（时间列单元格，表格列需加 `class-name="col-time"`）。
 
 字号阶梯（1920 基准，实测）：
 
@@ -114,19 +108,9 @@ body {
 
 字重只用 400 / 500。标题 500，正文 400，**不使用 600 及以上**。
 
-例外一：`--dash-font-display`（系统名称、一级菜单）按用户要求使用「优设标题黑」+ `font-weight: 700`。
+例外：`--dash-font-display`（系统名称、一级菜单）按用户要求使用「优设标题黑」+ `font-weight: 700`。
 
-例外二：界面默认字体「阿里妈妈方圆体」按用户要求默认取 **SemiBold-Square**（`wght` 600 / `BEVL` 1），即全局默认字重 600；组件内仍按字号阶梯的 400/500 声明可覆盖该默认值。
-
-字体文件随规范分发（`assets/fonts/`，HTML 模板 `fonts/`、工程 `src/assets/fonts/` 各带副本）：
-
-| 文件 | 用途 |
-|---|---|
-| `YouSheBiaoTiHei.ttf` | 展示字体：系统名称（36px）、一级菜单（28px），`@font-face` 声明 `font-weight: 400 700`，不做合成加粗 |
-| `AlimamaFangYuanTiVF-Thin.woff2` / `.woff` / `.ttf` | 界面默认字体（可变字体），`@font-face` 声明 `font-weight: 200 700`，`src` 按 woff2 → woff → ttf 回退 |
-| `AlimamaFangYuanTiVF-LICENSE.txt` | 阿里妈妈方圆体授权声明（免费商用，不得二次修改/转让） |
-
-「优设标题黑」的 `src` 顺序为 `local()` 优先，本机已安装时不重复下载。
+字体文件随规范分发：`assets/fonts/YouSheBiaoTiHei.ttf`（HTML 模板与工程 `src/assets/fonts/` 各带一份副本），通过 `@font-face` 声明 `font-family: "优设标题黑"`，`font-weight: 400 700` 区间直接命中、不做合成加粗；`src` 顺序 `local()` 优先，本机已安装时不重复下载。
 
 ## 7. 间距与圆角
 
