@@ -91,14 +91,18 @@ onBeforeUnmount(() => clearInterval(timer))
   pointer-events: none;
   z-index: 0;
 }
-/* 标题区 0–30%，左缘至少 48px；系统名称按名称长短分散对齐，均匀铺满区域 */
+/* 标题区 0–30%，左缘至少 48px；系统名称按名称长短分散对齐，均匀铺满区域。
+   行高 44px + 纵向整体居中：单行观感不变；折行时行距收紧、首行自动抬高，文字保持在头部高度内、位于光带光晕之上 */
 .dash-header__title {
   position: absolute;
   left: 48px;
   top: 0;
   width: calc(30% - 48px);
   height: 96px;
-  line-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 44px;
   text-align: justify;
   text-align-last: justify;
   z-index: 1;
