@@ -9,6 +9,17 @@
   font-display: swap;
 }
 
+/* 阿里妈妈方圆体 VF：界面默认字体。含 wght(200–700) 与 BEVL(1=方形/100=圆角) 两轴，
+   默认字重取 SemiBold-Square 预设 = wght 600 + BEVL 1 */
+@font-face {
+  font-family: "阿里妈妈方圆体 VF";
+  src: url('../assets/fonts/AlimamaFangYuanTiVF-Thin.woff2') format('woff2'),
+       url('../assets/fonts/AlimamaFangYuanTiVF-Thin.woff') format('woff'),
+       url('../assets/fonts/AlimamaFangYuanTiVF-Thin.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+}
+
 :root {
   --dash-bg-deep: #001026;
   --dash-bg-base: #041B3C;
@@ -69,7 +80,11 @@
   --el-fill-color-light: rgba(104, 160, 248, .05);
   --el-fill-color-blank: transparent;
 
-  --el-font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  /* 界面默认字体：阿里妈妈方圆体（系统名称、一级菜单仍用 --dash-font-display） */
+  --dash-font-body: "阿里妈妈方圆体 VF", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  /* 数字字体：数字不随界面默认字体变化，保持原字体栈 */
+  --dash-font-numeric: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --el-font-family: var(--dash-font-body);
   --dash-font-display: "优设标题黑", "YouSheBiaoTiHei", "PingFang SC", "Microsoft YaHei", sans-serif;
   --el-font-size-base: 14px;
   --el-font-size-small: 13px;
@@ -104,6 +119,9 @@ body {
   color: var(--dash-text-2);
   font-family: var(--el-font-family);
   font-size: 14px;
+  /* 阿里妈妈方圆体默认字重：SemiBold-Square（wght 600 + BEVL 1） */
+  font-weight: 600;
+  font-variation-settings: 'BEVL' 1;
   font-variant-numeric: tabular-nums;
   background:
     radial-gradient(1200px 700px at 50% 35%, rgba(12, 47, 99, .85) 0%, rgba(12, 47, 99, 0) 70%),
@@ -222,6 +240,15 @@ body {
 .dash-metric__label { font-size: 12px; color: var(--dash-text-3); margin-bottom: 4px; }
 .dash-metric__value { font-size: 20px; font-weight: 500; color: var(--dash-text-1); font-variant-numeric: tabular-nums; }
 .dash-metric__value span { font-size: 12px; color: var(--dash-text-3); margin-left: 2px; }
+
+/* 数字字体：指标值、时间、分页、时间列等数字内容不随界面默认字体变化 */
+.dash-metric__value,
+.dash-toolbar__right,
+.el-pagination,
+.col-time {
+  font-family: var(--dash-font-numeric);
+  font-weight: 500;
+}
 
 .dash-tag {
   display: inline-flex;
