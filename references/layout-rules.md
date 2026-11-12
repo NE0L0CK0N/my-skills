@@ -99,9 +99,13 @@
 
 ## 7. 导航
 
+头部以 `nav-wave.svg` 的斜线分割带为界分为两个横向区域。分割带实测位置为**视口宽度 37%–49%**（SVG `viewBox 0 0 1920 200` 中光带左缘约 x=715 → 935，根节点 `preserveAspectRatio="none"`，随视口等比缩放）：
+
 | 元素 | 规格 |
 |---|---|
-| 主导航项 | 字号 20px，未选中 `#8090A0`，选中 `#FFFFFF` |
+| 系统名称 `dash-header__title` | 字体 `--dash-font-display`（优设标题黑）+ bold，30px；绝对定位占左侧区域 `0 – 37%`，区内水平垂直居中 |
+| 一级菜单 `dash-header__nav` | 字体 `--dash-font-display`（优设标题黑）+ bold，20px；绝对定位占右侧区域 `49% – 100%`，`justify-content: space-evenly` 均匀布置 |
+| 主导航项颜色 | 未选中 `#8090A0`，选中 `#FFFFFF` |
 | 选中态 | 引用 `assets/icons/menu-band-active.svg`（189×68），与菜单项水平居中，`top: 44px`（界面坐标系） |
 | 悬浮态 | 引用 `assets/icons/menu-band-hover.svg`，同位替换，仅 opacity 过渡 |
 | 顶部装饰 | 引用 `assets/icons/nav-wave.svg`（1920×200），定位界面 `(0, 0)`，仅装饰不承载信息 |

@@ -92,21 +92,33 @@ onBeforeUnmount(() => clearInterval(timer))
   z-index: 0;
 }
 .dash-header__title {
-  position: relative;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 37%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   z-index: 1;
+  font-family: var(--dash-font-display);
+  font-weight: 700;
   font-size: 30px;
-  font-weight: 500;
   color: #fff;
   letter-spacing: 1px;
   white-space: nowrap;
 }
+/* nav-wave.svg 斜线分割带位于视口 37%–49%：标题居左区居中，菜单居右区均匀分布 */
 .dash-header__nav {
-  position: relative;
-  z-index: 1;
+  position: absolute;
+  left: 49%;
+  right: 0;
+  top: 0;
+  bottom: 0;
   display: flex;
-  gap: 56px;
-  margin-left: auto;
-  margin-right: 40px;
+  justify-content: space-evenly;
+  align-items: stretch;
+  z-index: 1;
 }
 .dash-nav__item {
   position: relative;
@@ -114,6 +126,9 @@ onBeforeUnmount(() => clearInterval(timer))
   padding-top: 22px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  font-family: var(--dash-font-display);
+  font-weight: 700;
   font-size: 20px;
   color: var(--dash-text-3);
   cursor: pointer;

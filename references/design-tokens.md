@@ -91,6 +91,7 @@ body {
 | Token | 值 |
 |---|---|
 | `--el-font-family` | `"PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif` |
+| `--dash-font-display` | `"优设标题黑", "YouSheBiaoTiHei", "PingFang SC", "Microsoft YaHei", sans-serif`（仅用于系统名称与一级菜单，字重 bold） |
 | 数字等宽 | `font-variant-numeric: tabular-nums`（全项目统一开启，避免数值跳动） |
 
 字号阶梯（1920 基准，实测）：
@@ -106,6 +107,8 @@ body {
 | `--dash-font-xs` | 12px / 行高 18px | 辅助说明、图例 |
 
 字重只用 400 / 500。标题 500，正文 400，**不使用 600 及以上**。
+
+例外：`--dash-font-display`（系统名称、一级菜单）按用户要求使用「优设标题黑」+ `font-weight: 700`。
 
 ## 7. 间距与圆角
 
