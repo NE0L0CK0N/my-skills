@@ -91,12 +91,12 @@ onBeforeUnmount(() => clearInterval(timer))
   pointer-events: none;
   z-index: 0;
 }
-/* 标题区 0–31%，左缘至少 48px；系统名称按名称长短分散对齐，均匀铺满区域 */
+/* 标题区 0–30%，左缘至少 48px；系统名称按名称长短分散对齐，均匀铺满区域 */
 .dash-header__title {
   position: absolute;
   left: 48px;
   top: 0;
-  width: calc(31% - 48px);
+  width: calc(30% - 48px);
   height: 96px;
   line-height: 96px;
   text-align: justify;
@@ -104,14 +104,14 @@ onBeforeUnmount(() => clearInterval(timer))
   z-index: 1;
   font-family: var(--dash-font-display);
   font-weight: 700;
-  font-size: 30px;
+  font-size: 36px;
   color: #fff;
   white-space: normal;
 }
-/* nav-wave.svg 斜线分割带位于视口 31%–39%：菜单区 39% 起，右缘至少 48px，space-evenly 均匀分布 */
+/* nav-wave.svg 斜线分割带位于视口 30%–40%：菜单区 40% 起，右缘至少 48px，space-evenly 均匀分布 */
 .dash-header__nav {
   position: absolute;
-  left: 39%;
+  left: 40%;
   right: 48px;
   top: 0;
   bottom: 0;
@@ -129,7 +129,7 @@ onBeforeUnmount(() => clearInterval(timer))
   justify-content: center;
   font-family: var(--dash-font-display);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 28px;
   color: var(--dash-text-3);
   cursor: pointer;
   transition: color .2s;
