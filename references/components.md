@@ -28,8 +28,8 @@
 
 | 状态 | 表现 |
 |---|---|
-| default | 1px 描边 `rgba(104,160,248,.16)`，阴影 `--dash-shadow-panel`（4px 4px 40px #C8D2FA@1%），背景模糊 `blur(25px)` |
-| hover | 描边提升到 `rgba(104,160,248,.34)`，**不加位移、不加缩放** |
+| default | **描边已取消（`border: none`）**，阴影 `--dash-shadow-panel`（4px 4px 40px #C8D2FA@1%），背景模糊 `blur(25px)` |
+| hover | 无描边变化（描边已取消），**不加位移、不加缩放** |
 | selected | 描边主色 + 内阴影 `inset 0 0 0 1px rgba(104,160,248,.25)` |
 | disabled | 整体 `opacity: .55`，不改变色相 |
 

@@ -155,14 +155,13 @@ body {
   flex-direction: column;
   min-height: 0;
   background: var(--dash-panel-bg);
-  border: 1px solid var(--dash-panel-border);
+  border: none;
   border-radius: var(--dash-radius-md);
   box-shadow: var(--dash-shadow-panel);
   /* 背景模糊特效（毛玻璃）：模糊 = 25 */
   backdrop-filter: blur(25px);
   transition: border-color .2s;
 }
-.dash-panel:hover { border-color: var(--dash-panel-border-hover); }
 .dash-panel__header {
   position: relative;
   height: 64px;
