@@ -143,9 +143,8 @@ body {
   font-family: var(--el-font-family);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
-  background:
-    radial-gradient(1200px 700px at 50% 35%, rgba(12, 47, 99, .85) 0%, rgba(12, 47, 99, 0) 70%),
-    linear-gradient(180deg, #041B3C 0%, #05214A 50%, #041B3C 100%);
+  /* 界面背景：静态资源 bg/interface-bg.svg（1920×1080 径向渐变底图），cover 铺满视口 */
+  background: url('../assets/bg/interface-bg.svg') center / cover no-repeat;
   background-color: var(--dash-bg-deep);
 }
 
