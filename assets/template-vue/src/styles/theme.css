@@ -199,7 +199,7 @@ body {
 /* 页面标签 tab：矩形填充 + 1.5px 内部描边 + 全圆角；高 40px，左右内边距 24px，宽度随内容 */
 .dash-tabs {
   position: absolute;
-  left: 28px;
+  left: 48px;
   top: 114px;
   display: flex;
   align-items: center;

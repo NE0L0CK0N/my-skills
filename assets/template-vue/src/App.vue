@@ -205,7 +205,7 @@ onBeforeUnmount(() => clearInterval(timer))
   flex: 0 0 56px;
   display: flex;
   align-items: center;
-  padding: 0 32px;
+  padding: 0 48px 0 32px;
   gap: 16px;
 }
 .dash-chip {
