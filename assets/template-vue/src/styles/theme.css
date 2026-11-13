@@ -203,7 +203,7 @@ body {
   top: 114px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   z-index: 2;
 }
 .dash-tab {
