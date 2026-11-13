@@ -2,7 +2,7 @@
 
 组件一律由 Element Plus 原语组合，本文件只规定**视觉参数与状态表现**，不规定交互行为。
 
-## 1. 面板 card
+## 1. 模块卡片 card
 
 ```html
 <el-card shadow="never" class="dash-panel">
@@ -16,7 +16,9 @@
 | 项 | 值 |
 |---|---|
 | 变量覆盖 | `--el-card-bg-color: transparent`、`--el-card-border-color: rgba(104,160,248,.16)`、`--el-card-border-radius: 8px`、`--el-card-padding: 24px` |
-| 背景 | 使用 `--dash-panel-bg` 渐变，不用纯色 |
+| 背景 | `--dash-panel-bg: rgba(5, 14, 26, .18)`（#050E1A、不透明度 18%）；**背景模糊特效 `backdrop-filter: blur(25px)`** |
+| 外阴影 | `--dash-shadow-panel: 4px 4px 40px rgba(200, 210, 250, .01)`（#C8D2FA、1% 不透明度，X=4、Y=4、模糊=40） |
+| 编组布局 | 卡片编组自适应界面：距界面上缘 184px、左右及下各 28px（`.dash-main` 内边距 `32px 28px 28px`，上 32px 补足 96+56=152 的头部+工具条）；卡片间距上下左右均 16px（`.dash-main` 与 `.dash-col` 的 `gap: 16px`） |
 | 标题图标 | 必须引用 `assets/icons/panel-ring.svg`（40×40 帧），绝对定位于面板左上角 `(7, 12)`；禁止用 CSS 画圆替代 |
 | 标题区高度 | 64px（由图标帧 12 + 40 + 12 推得） |
 | 标题 | 16px / 500 / `#FFFFFF`，左缘距面板 48px（紧跟图标帧之后），垂直居中于标题区 |
@@ -26,7 +28,7 @@
 
 | 状态 | 表现 |
 |---|---|
-| default | 1px 描边 `rgba(104,160,248,.16)`，阴影 `--dash-shadow-panel` |
+| default | 1px 描边 `rgba(104,160,248,.16)`，阴影 `--dash-shadow-panel`（4px 4px 40px #C8D2FA@1%），背景模糊 `blur(25px)` |
 | hover | 描边提升到 `rgba(104,160,248,.34)`，**不加位移、不加缩放** |
 | selected | 描边主色 + 内阴影 `inset 0 0 0 1px rgba(104,160,248,.25)` |
 | disabled | 整体 `opacity: .55`，不改变色相 |

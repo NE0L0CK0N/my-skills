@@ -49,7 +49,8 @@
   --dash-bg-base: #041B3C;
   --dash-bg-mid: #05214A;
 
-  --dash-panel-bg: linear-gradient(180deg, rgba(21, 58, 116, .55) 0%, rgba(10, 34, 68, .55) 100%);
+  /* 模块卡片填充：#050E1A、不透明度 18% */
+  --dash-panel-bg: rgba(5, 14, 26, .18);
   --dash-panel-border: rgba(104, 160, 248, .16);
   --dash-panel-border-hover: rgba(104, 160, 248, .34);
   --dash-panel-divider: rgba(104, 160, 248, .12);
@@ -74,7 +75,8 @@
   --dash-space-4: 16px;
   --dash-space-5: 24px;
   --dash-space-6: 32px;
-  --dash-shadow-panel: 0 2px 12px rgba(0, 12, 32, .45);
+  /* 模块卡片外阴影：#C8D2FA、1% 不透明度，X=4 Y=4 模糊=40 */
+  --dash-shadow-panel: 4px 4px 40px rgba(200, 210, 250, .01);
 
   --el-color-primary: #68A0F8;
   --el-color-primary-light-3: #8DB8FA;
@@ -156,6 +158,8 @@ body {
   border: 1px solid var(--dash-panel-border);
   border-radius: var(--dash-radius-md);
   box-shadow: var(--dash-shadow-panel);
+  /* 背景模糊特效（毛玻璃）：模糊 = 25 */
+  backdrop-filter: blur(25px);
   transition: border-color .2s;
 }
 .dash-panel:hover { border-color: var(--dash-panel-border-hover); }
