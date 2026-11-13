@@ -2,7 +2,7 @@
   <div class="dash-app">
     <header class="dash-header">
       <img class="dash-header__wave" :src="navWave" alt="" />
-      <div class="dash-header__title">{{ title }}</div>
+      <div class="dash-header__title" :class="{ 'is-long': title.length >= 14 }">{{ title }}</div>
       <nav class="dash-header__nav">
         <div
           v-for="item in nav"
@@ -153,9 +153,13 @@ onBeforeUnmount(() => clearInterval(timer))
   z-index: 1;
   font-family: var(--dash-font-display);
   font-weight: 700;
-  font-size: 36px;
+  font-size: 40px;
   color: #fff;
   white-space: normal;
+}
+/* 系统名 ≥14 字时降为 36px，避免撑出标题区（按字数动态挂载 is-long） */
+.dash-header__title.is-long {
+  font-size: 36px;
 }
 /* nav-wave.svg 斜线分割带位于视口 30%–40%：菜单区 40% 起，右缘至少 48px，space-evenly 均匀分布 */
 .dash-header__nav {
