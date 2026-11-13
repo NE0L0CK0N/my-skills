@@ -183,7 +183,7 @@
 | 高度 | 40px |
 | 宽度 | 随内容自适应，左右内边距各 24px |
 | 圆角 | 拉到最大（胶囊形，`border-radius: 9999px`） |
-| 描边 | **内部描边**，线宽 1.5px（`box-shadow: inset 0 0 0 1.5px …`，不占布局） |
+| 描边 | **内部描边**，线宽 1.5px、**不透明度统一 15%**（`box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.15)`，default/active/hover 三态同值，不占布局） |
 | 图标 | **Heroicons Solid（面性风格）**，图标盒子 24px，字形实占 viewBox 的 81%–88%，**可视内容约 20px**；首页固定 `home`，其余按页面含义取样（`bell` 告警、`cpu-chip` 设备、`chart-bar` 统计、`presentation-chart-line` 总览、`bolt` 预测）；无对应含义时统一回退 `globe-alt` |
 | 图标与文字间距 | 8px |
 | 字号 | 18px |
