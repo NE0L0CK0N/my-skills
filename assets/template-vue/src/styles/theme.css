@@ -196,7 +196,8 @@ body {
   font-size: 12px;
   color: var(--dash-text-3);
 }
-.dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 0 24px 20px; overflow: hidden; }
+/* body 与卡片间距：上 60 / 左右 20 / 下 16 */
+.dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 60px 20px 16px; overflow: hidden; }
 .dash-panel__body--scroll { overflow-y: auto; }
 
 /* 指标条：metric-base.svg 底座伴随重要指标使用 */
