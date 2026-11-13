@@ -185,11 +185,9 @@
     position: relative; height: 96px; padding-top: 22px;
     display: flex; align-items: center; justify-content: center;
     font-family: var(--dash-font-display); font-weight: 700;
-    font-size: 28px; color: var(--dash-text-3); cursor: pointer;
-    transition: color .2s;
+    font-size: 28px; color: #FFFFFF; cursor: pointer;
+    /* 一级菜单文字全部状态纯白 100%，不同状态仅靠下方光带（active/hover）识别 */
   }
-  .dash-nav__item:hover { color: var(--dash-text-1); }
-  .dash-nav__item.is-active { color: #fff; }
   .dash-nav__band {
     position: absolute; top: 44px; left: 50%; transform: translateX(-50%);
     width: 189px; height: 68px; pointer-events: none; opacity: 0;

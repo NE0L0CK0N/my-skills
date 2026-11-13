@@ -211,12 +211,10 @@ onBeforeUnmount(() => {
   font-family: var(--dash-font-display);
   font-weight: 700;
   font-size: 28px;
-  color: var(--dash-text-3);
+  color: #FFFFFF;
   cursor: pointer;
-  transition: color .2s;
+  /* 一级菜单文字全部状态纯白 100%，不同状态仅靠下方光带（active/hover）识别 */
 }
-.dash-nav__item:hover { color: var(--dash-text-1); }
-.dash-nav__item.is-active { color: #fff; }
 .dash-nav__band {
   position: absolute;
   top: 44px;
