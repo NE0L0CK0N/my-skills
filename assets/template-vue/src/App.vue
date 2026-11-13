@@ -74,7 +74,7 @@ defineProps({
 const pageTabs = ref([
   { id: 'home', label: '首页', icon: 'home', iconOnly: true },
   { id: 'overview', label: '运行总览', icon: 'presentation-chart-line' },
-  { id: 'forecast', label: '源荷预测', icon: 'arrow-trending-up' },
+  { id: 'forecast', label: '源荷预测', icon: 'bolt' },
   { id: 'interconnect', label: '互联互供', icon: 'globe-alt' }
 ])
 const activeTab = ref('home')
