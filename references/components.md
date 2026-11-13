@@ -160,6 +160,7 @@
 | `menu-band-active.svg` | 一级菜单光带（选中） | 189×68 | 与选中一级菜单水平居中，`top: 44px`（界面坐标系） | 选中态 |
 | `menu-band-hover.svg` | 一级菜单光带（悬浮） | 189×68 | 与悬浮一级菜单水平居中，`top: 44px`（界面坐标系） | 悬浮态 |
 | `heroicons/*.svg` | 页面标签图标（Heroicons Solid 静态资源） | viewBox 24×24，图标盒 24×24（关闭按钮 17.6×17.6） | 页面标签内左侧图标位；经 CSS `mask` 引用，颜色随标签文字色。已下载：`home`（首页固定）、`bell`、`cpu-chip`、`chart-bar`、`presentation-chart-line`、`bolt`（预测页签）、`globe-alt`（兜底）、`x-mark`（关闭）、`arrow-trending-up`（已由 `bolt` 替代，保留备用）。字形实占 viewBox 81%–88%，故 24px 盒子下可视内容约 20px；`x-mark` 为**描边版**，`stroke-width` 按盒子缩放补偿取 2.05（24 格），屏幕实际线宽 1.5px、可视内容约 10px | 随标签状态变色 |
+| `avatar-base.svg` | 用户头像底图 | 32×32 | 工具条右侧 `.dash-avatar` 背景（缩放至 28px）：渐变圆底（#808AFF→#3388FF→#309BBF）+ 白色内描边环。姓氏首字由 HTML 叠加 `.dash-avatar__letter`：16px / `font-weight: 700` / 白色，flex 居中，`translateY(-1px)` 补偿思源黑体度量偏下 | 固定色 |
 
 引用规则：
 

@@ -40,7 +40,7 @@
     <div class="dash-toolbar">
       <div class="dash-toolbar__right">
         <span class="dash-clock">{{ clock }}</span>
-        <span class="dash-toolbar__user"><i class="dash-avatar" />{{ userName }}</span>
+        <span class="dash-toolbar__user"><span class="dash-avatar"><span class="dash-avatar__letter">{{ userName.charAt(0) }}</span></span>{{ userName }}</span>
       </div>
     </div>
 
@@ -228,22 +228,35 @@ onBeforeUnmount(() => clearInterval(timer))
   color: var(--dash-text-3);
   transform: translateY(10px);
 }
-/* 右上角时间：20px，按秒刷新（tablular-nums 由 body 继承，避免秒位跳动） */
+/* 右上角时间：20px、白色，按秒刷新（tablular-nums 由 body 继承，避免秒位跳动） */
 .dash-clock {
   font-size: 20px;
+  color: #FFFFFF;
 }
 .dash-toolbar__user {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--dash-text-2);
+  font-size: 18px;
+  color: #FFFFFF;
 }
 .dash-avatar {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .85);
+  flex: 0 0 28px;
+  background: url('../assets/icons/avatar-base.svg') center / contain no-repeat;
+}
+/* 头像首字母：用户姓氏首字，16px 粗体白色，居中于底图（上移 1px 补偿思源黑体度量偏下） */
+.dash-avatar__letter {
+  font-size: 16px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  color: #FFFFFF;
+  transform: translateY(-1px);
 }
 .dash-main {
   position: relative;
