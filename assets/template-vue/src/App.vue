@@ -40,7 +40,8 @@
     <div class="dash-toolbar">
       <div class="dash-toolbar__right">
         <span class="dash-clock">{{ clock }}</span>
-        <span class="dash-toolbar__user"><span class="dash-avatar"><span class="dash-avatar__letter">{{ userName.charAt(0) }}</span></span>{{ userName }}</span>
+        <span class="dash-toolbar__divider"></span>
+        <span class="dash-toolbar__user"><span class="dash-avatar"><span class="dash-avatar__letter">{{ avatarText }}</span></span>{{ userName }}</span>
       </div>
     </div>
 
@@ -67,7 +68,8 @@ defineProps({
   nav: { type: Array, default: () => ['运行总览', '源荷预测', '日前优化', '互联互供'] },
   activeNav: { type: String, default: '运行总览' },
   pageName: { type: String, default: '' },
-  userName: { type: String, default: '用户名' }
+  userName: { type: String, default: '用户名' },
+  avatarText: { type: String, default: 'XJ' }
 })
 
 // 页面标签：首页固定 home 且为纯图标标签（无文字、无关闭按钮）；其余按页面含义取 Heroicons Solid 图标，无对应含义时回退 globe-alt
@@ -230,13 +232,13 @@ onBeforeUnmount(() => clearInterval(timer))
 }
 /* 右上角时间：20px、白色，按秒刷新（tablular-nums 由 body 继承，避免秒位跳动） */
 .dash-clock {
-  font-size: 20px;
+  font-size: 18px;
   color: #FFFFFF;
 }
 .dash-toolbar__user {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
   font-size: 18px;
   color: #FFFFFF;
 }
@@ -244,12 +246,12 @@ onBeforeUnmount(() => clearInterval(timer))
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   background: url('../assets/icons/avatar-base.svg') center / contain no-repeat;
 }
-/* 头像首字母：用户姓氏首字，16px 粗体白色，居中于底图（上移 1px 补偿思源黑体度量偏下） */
+/* 头像首字母：16px 粗体白色，居中于底图（上移 1px 补偿思源黑体度量偏下） */
 .dash-avatar__letter {
   font-size: 16px;
   font-weight: 700;
@@ -257,6 +259,15 @@ onBeforeUnmount(() => clearInterval(timer))
   line-height: 1;
   color: #FFFFFF;
   transform: translateY(-1px);
+}
+/* 分隔线：位于头像与时间之间，组内 gap 24px 使其距头像、时间各 24px；
+   高 20px、宽 2px，纯白 70% 不透明度 */
+.dash-toolbar__divider {
+  width: 2px;
+  height: 20px;
+  flex: 0 0 2px;
+  background: #FFFFFF;
+  opacity: .7;
 }
 .dash-main {
   position: relative;

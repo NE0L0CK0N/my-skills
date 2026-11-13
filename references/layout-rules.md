@@ -128,6 +128,7 @@
 | 标签间隔 | 16px |
 | 高度 | 40px（Y 114 → 154，横跨工具条下缘） |
 | 层级 | `z-index: 2`，位于头部光晕之上 |
-| 右上角信息组对齐 | 工具条内的「时间 + 头像/用户名」（`.dash-toolbar__right`）与标签组**垂直居中对齐**：标签中心 Y = 114 + 40 / 2 = **134px**，工具条中心 Y = 96 + 56 / 2 = 124px，故用 `transform: translateY(10px)` 整体下移 10px；对齐后时间、头像、用户名三者中心均落在 Y 134 |
+| 右上角信息组对齐 | 工具条内的「时间 + 分隔线 + 头像/用户名」（`.dash-toolbar__right`）与标签组**垂直居中对齐**：标签中心 Y = 114 + 40 / 2 = **134px**，工具条中心 Y = 96 + 56 / 2 = 124px，故用 `transform: translateY(10px)` 整体下移 10px；对齐后各元素中心均落在 Y 134 |
+| 右上角信息组横向间距 | 组内 `gap: 24px`，从左到右依次为：时间 —24px— 分隔线 —24px— 头像 —16px— 用户名。分隔线 `.dash-toolbar__divider`：高 20px、宽 2px，纯白（`opacity: .7`），垂直居中 |
 
-右上角时间为 **20px**、字体 `--dash-font-numeric`（D-DIN Exp），格式 `YYYY-MM-DD HH:mm:ss`，由 `setInterval` 每秒刷新；`tabular-nums` 继承自 `body`，秒位变化不会引起横向抖动。
+右上角时间为 **18px**、字体 `--dash-font-numeric`（思源黑体）、颜色 `#FFFFFF`，格式 `YYYY-MM-DD HH:mm:ss`，由 `setInterval` 每秒刷新；`tabular-nums` 继承自 `body`，秒位变化不会引起横向抖动。
