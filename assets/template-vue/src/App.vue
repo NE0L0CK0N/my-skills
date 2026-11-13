@@ -2,7 +2,7 @@
   <div class="dash-app">
     <header class="dash-header">
       <img class="dash-header__wave" :src="navWave" alt="" />
-      <div class="dash-header__title" :class="{ 'is-long': title.length >= 14 }">{{ title }}</div>
+      <div class="dash-header__title" :class="titleClass">{{ title }}</div>
       <nav class="dash-header__nav">
         <div
           v-for="item in nav"
@@ -52,7 +52,7 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, computed } from 'vue'
 import navWave from './assets/icons/nav-wave.svg'
 import bandActive from './assets/icons/menu-band-active.svg'
 import bandHover from './assets/icons/menu-band-hover.svg'
@@ -63,13 +63,29 @@ const tabIcons = Object.fromEntries(
   Object.entries(iconModules).map(([p, url]) => [p.split('/').pop().replace('.svg', ''), url])
 )
 
-defineProps({
+const props = defineProps({
   title: { type: String, default: '许继系统电网监控系统' },
   nav: { type: Array, default: () => ['运行总览', '源荷预测', '日前优化', '互联互供'] },
   activeNav: { type: String, default: '运行总览' },
   pageName: { type: String, default: '' },
   userName: { type: String, default: '用户名' },
   avatarText: { type: String, default: 'XJ' }
+})
+
+// 视口宽度（标题区宽度随视口变化，用于判断分散对齐字距是否超阈值）
+const viewportW = ref(window.innerWidth)
+const updateViewport = () => { viewportW.value = window.innerWidth }
+
+// 标题档位：≥14 字降 36px；分散对齐字距 > 14px 时锁死 14px 并居中
+const titleClass = computed(() => {
+  const n = props.title.length
+  const fs = n >= 14 ? 36 : 40
+  const w = 0.29 * viewportW.value - 48 // 标题区宽度 = 29% 视口 - 左缘 48px
+  const gap = n > 1 ? (w - n * fs) / (n - 1) : 0 // 分散对齐后的字间空白
+  return {
+    'is-long': n >= 14,
+    'is-locked': gap > 14
+  }
 })
 
 // 页面标签：首页固定 home 且为纯图标标签（无文字、无关闭按钮）；其余按页面含义取 Heroicons Solid 图标，无对应含义时回退 globe-alt
@@ -103,8 +119,12 @@ const tick = () => {
 onMounted(() => {
   tick()
   timer = setInterval(tick, 1000)
+  window.addEventListener('resize', updateViewport)
 })
-onBeforeUnmount(() => clearInterval(timer))
+onBeforeUnmount(() => {
+  clearInterval(timer)
+  window.removeEventListener('resize', updateViewport)
+})
 </script>
 
 <style>
@@ -160,6 +180,14 @@ onBeforeUnmount(() => clearInterval(timer))
 /* 系统名 ≥14 字时降为 36px，避免撑出标题区（按字数动态挂载 is-long） */
 .dash-header__title.is-long {
   font-size: 36px;
+}
+/* 字距锁死：标题过短（分散对齐字距将超 14px）时，字距固定 14px 并在区域内居中；
+   Chrome/Edge 不在末字符后附加字距（CSS 规范），无需补偿，勿加 text-indent
+   （实测 text-indent 会引入 indent/2 的额外偏移） */
+.dash-header__title.is-locked {
+  text-align: center;
+  text-align-last: center;
+  letter-spacing: 14px;
 }
 /* nav-wave.svg 斜线分割带位于视口 30%–40%：菜单区 40% 起，右缘至少 48px，space-evenly 均匀分布 */
 .dash-header__nav {

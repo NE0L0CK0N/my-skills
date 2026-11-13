@@ -103,7 +103,7 @@
 
 | 元素 | 规格 |
 |---|---|
-| 系统名称 `dash-header__title` | 字体 `--dash-font-display`（优设标题黑）+ bold，**默认 40px；系统名 ≥14 字时自动降为 36px**（`:class="{ 'is-long': title.length >= 14 }"`）；占左侧区域 `0 – 29%`，**左缘至少 48px**（`left: 48px; width: calc(29% - 48px)`）；名称按长短**分散对齐**（`text-align: justify; text-align-last: justify`）均匀铺满该区域；行高 32px 且纵向整体居中（flex column + center）——**折行时行距收紧、首行自动抬高**，全部文字保持在 96px 头部高度内、位于光带光晕之上；**`text-wrap: balance` 使折行时上下行字量均衡**，不出现末行只有两三个字的情况 |
+| 系统名称 `dash-header__title` | 字体 `--dash-font-display`（优设标题黑）+ bold，**默认 40px；系统名 ≥14 字时自动降为 36px**（`is-long`）；占左侧区域 `0 – 29%`，**左缘至少 48px**（`left: 48px; width: calc(29% - 48px)`）；名称按长短**分散对齐**（`text-align: justify; text-align-last: justify`）均匀铺满该区域；**当分散对齐字距将超 14px（标题过短，1920 宽下即 ≤9 字 @40px）时，锁死字距为 14px 并在区域内居中**（`is-locked`：`letter-spacing: 14px; text-indent: 14px`，indent 抵消末字符后的字距空隙实现光学居中），档位由 `titleClass` 计算属性按 `title.length` 与视口宽度动态判定；行高 32px 且纵向整体居中（flex column + center）——**折行时行距收紧、首行自动抬高**，全部文字保持在 96px 头部高度内、位于光带光晕之上；**`text-wrap: balance` 使折行时上下行字量均衡**，不出现末行只有两三个字的情况 |
 | 一级菜单 `dash-header__nav` | 字体 `--dash-font-display`（优设标题黑）+ bold，**28px**；占右侧区域 `40% – 100%`，**右缘至少 48px**（`right: 48px`），`justify-content: space-evenly` 均匀布置 |
 | 主导航项颜色 | 未选中 `#8090A0`，选中 `#FFFFFF` |
 | 选中态 | 引用 `assets/icons/menu-band-active.svg`（189×68），与菜单项水平居中，`top: 44px`（界面坐标系） |
