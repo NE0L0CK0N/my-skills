@@ -64,7 +64,7 @@ const tabIcons = Object.fromEntries(
 )
 
 defineProps({
-  title: { type: String, default: '10kV 部五路长距离互联微电网群' },
+  title: { type: String, default: '许继系统电网监控系统' },
   nav: { type: Array, default: () => ['运行总览', '源荷预测', '日前优化', '互联互供'] },
   activeNav: { type: String, default: '运行总览' },
   pageName: { type: String, default: '' },
