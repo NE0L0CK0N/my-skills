@@ -297,26 +297,26 @@
     backdrop-filter: blur(25px);
     transition: border-color .2s;
   }
+  /* 标题区高 60px：body 内容距卡片上缘 60px（标题区 60 + body padding-top 0） */
   .dash-panel__header {
-    position: relative; height: 64px; flex: 0 0 64px;
+    position: relative; height: 60px; flex: 0 0 60px;
     display: flex; align-items: center; padding: 0 24px;
   }
   .dash-panel__ring {
-    position: absolute; left: 7px; top: 12px;
+    position: absolute; left: 7px; top: 10px;
     width: 40px; height: 40px; pointer-events: none;
   }
-  /* 标题 20px；translateY(-1px) 补偿思源黑体度量偏下，使其视觉居中于左侧圆环图标（几何中心 32px） */
+  /* 标题 20px；translateY(-1px) 补偿思源黑体度量偏下，使其视觉居中于左侧圆环图标（几何中心 30px） */
   .dash-panel__title { position: relative; margin-left: 24px; font-size: 20px; font-weight: 500; color: #fff; transform: translateY(-1px); }
   .dash-panel__extra { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--dash-text-3); }
-  /* body 与卡片间距：上 60 / 左右 20 / 下 16 */
-  .dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 60px 20px 16px; overflow: hidden; }
+  /* body 与卡片边缘间距：上（经标题区）60px、下 16px、左右 20px */
+  .dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 0 20px 16px; overflow: hidden; }
   .dash-panel__body--scroll { overflow-y: auto; }
 
   .dash-legend { display: flex; align-items: center; gap: 6px; }
   .dash-legend__swatch { width: 8px; height: 8px; border-radius: 2px; }
 
-  /* 关键数据网格四周外边距 12px；格子间距仍 16px */
-  .dash-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 12px; }
+  .dash-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .dash-metric { display: flex; align-items: center; gap: 12px; }
   .dash-metric__base { width: 60px; height: 60px; flex: 0 0 60px; }
   .dash-metric__label { font-size: 12px; color: var(--dash-text-3); margin-bottom: 4px; }
@@ -476,7 +476,7 @@
             <span class="dash-panel__title">关键数据</span>
           </div>
           <div class="dash-panel__body">
-            <div class="dash-metrics" style="grid-template-columns: repeat(2, 1fr); row-gap: 16px;">
+            <div class="dash-metrics" style="grid-template-columns: repeat(2, 1fr); row-gap: 12px;">
               <div class="dash-metric">
                 <img class="dash-metric__base" src="icons/metric-base.svg" alt="" />
                 <div>

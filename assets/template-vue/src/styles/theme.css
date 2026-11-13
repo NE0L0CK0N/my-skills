@@ -162,10 +162,11 @@ body {
   backdrop-filter: blur(25px);
   transition: border-color .2s;
 }
+/* 标题区高 60px：body 内容距卡片上缘 60px（标题区 60 + body padding-top 0） */
 .dash-panel__header {
   position: relative;
-  height: 64px;
-  flex: 0 0 64px;
+  height: 60px;
+  flex: 0 0 60px;
   display: flex;
   align-items: center;
   padding: 0 24px;
@@ -173,13 +174,13 @@ body {
 .dash-panel__dot {
   position: absolute;
   left: 7px;
-  top: 12px;
+  top: 10px;
   width: 40px;
   height: 40px;
   background: url('../assets/icons/panel-ring.svg') no-repeat center / contain;
   pointer-events: none;
 }
-/* 标题 20px；translateY(-1px) 补偿思源黑体度量偏下，使其视觉居中于左侧圆环图标（几何中心 32px） */
+/* 标题 20px；translateY(-1px) 补偿思源黑体度量偏下，使其视觉居中于左侧圆环图标（几何中心 30px） */
 .dash-panel__title {
   position: relative;
   margin-left: 24px;
@@ -196,8 +197,8 @@ body {
   font-size: 12px;
   color: var(--dash-text-3);
 }
-/* body 与卡片间距：上 60 / 左右 20 / 下 16 */
-.dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 60px 20px 16px; overflow: hidden; }
+/* body 与卡片边缘间距：上（经标题区）60px、下 16px、左右 20px */
+.dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 0 20px 16px; overflow: hidden; }
 .dash-panel__body--scroll { overflow-y: auto; }
 
 /* 指标条：metric-base.svg 底座伴随重要指标使用 */
