@@ -32,7 +32,7 @@
         @click="activeTab = tab.id"
       >
         <span class="dash-tab__icon" :style="{ '--tab-icon': `url('${tabIcons[tab.icon] || tabIcons['globe-alt']}')` }" />
-        <span v-if="!tab.iconOnly">{{ tab.label }}</span>
+        <span v-if="!tab.iconOnly" class="dash-tab__text">{{ tab.label }}</span>
         <span v-if="!tab.iconOnly" class="dash-tab__close" @click.stop="closeTab(tab.id)" />
       </div>
     </div>
