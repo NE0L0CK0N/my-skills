@@ -179,12 +179,14 @@ body {
   background: url('../assets/icons/panel-ring.svg') no-repeat center / contain;
   pointer-events: none;
 }
+/* 标题 20px；translateY(-1px) 补偿思源黑体度量偏下，使其视觉居中于左侧圆环图标（几何中心 32px） */
 .dash-panel__title {
   position: relative;
   margin-left: 24px;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 500;
   color: var(--dash-text-1);
+  transform: translateY(-1px);
 }
 .dash-panel__extra {
   margin-left: auto;
