@@ -1,24 +1,4 @@
 node_modules/
 .DS_Store
 Thumbs.db
-
-# ------------------------------------------------------------
-# 字体二进制不入库
-# 原因：assets/fonts 下 woff2/ttf/otf 合计约 9MB+，属大文件，
-#       每次改动都会撑大仓库历史；改由本地/网盘单独分发。
-# 仍入库：*.css（@font-face 声明）、LICENSE / COPYING / FONTLOG（协议追溯）
-# ------------------------------------------------------------
-assets/fonts/**/*.woff2
-assets/fonts/**/*.woff
-assets/fonts/**/*.ttf
-assets/fonts/**/*.otf
-
-# 模板自带的字体副本同样只入库 css 与协议文件
-assets/template-html/fonts/**/*.woff2
-assets/template-html/fonts/**/*.woff
-assets/template-html/fonts/**/*.ttf
-assets/template-html/fonts/**/*.otf
-assets/template-vue/src/assets/fonts/**/*.woff2
-assets/template-vue/src/assets/fonts/**/*.woff
-assets/template-vue/src/assets/fonts/**/*.ttf
-assets/template-vue/src/assets/fonts/**/*.otf
+# 字体二进制随仓库分发（用户要求入库，约 9.8MB，含 css/@font-face 声明与协议文件）
