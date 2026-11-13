@@ -241,9 +241,9 @@ body {
   -webkit-mask: var(--tab-icon) center / contain no-repeat;
   mask: var(--tab-icon) center / contain no-repeat;
 }
-/* 标签文字：思源黑体 ascent/descent 不对称（21/5），18px 行盒内墨迹中心偏下 1px，上移校正 */
+/* 标签文字：思源黑体 ascent/descent 不对称（21/5）实测偏下 1px，另按设计要求再上移 1px */
 .dash-tab__text {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 /* x-mark 字形约占 viewBox 57%，盒子 17.6px → 可视内容约 10px */
