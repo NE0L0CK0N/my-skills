@@ -304,8 +304,8 @@ onBeforeUnmount(() => {
   z-index: 1;
   flex: 1 1 auto;
   min-height: 0;
-  /* 编组自适应界面：距上缘 184px（头部 96 + 工具条 56 + 本内边距 32），左右/下 28px */
-  padding: 32px 28px 28px;
+  /* 编组自适应界面：距上缘 178px（头部 96 + 工具条 56 + 本内边距 26），左右/下 28px */
+  padding: 26px 28px 28px;
   display: grid;
   grid-template-columns: 7fr 3fr;
   gap: 16px;

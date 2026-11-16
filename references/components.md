@@ -18,7 +18,7 @@
 | 变量覆盖 | `--el-card-bg-color: transparent`、`--el-card-border-color: rgba(104,160,248,.16)`、`--el-card-border-radius: 8px`、`--el-card-padding: 24px` |
 | 背景 | `--dash-panel-bg: rgba(5, 14, 26, .18)`（#050E1A、不透明度 18%）；**背景模糊特效 `backdrop-filter: blur(25px)`** |
 | 外阴影 | `--dash-shadow-panel: 4px 4px 40px rgba(200, 210, 250, .01)`（#C8D2FA、1% 不透明度，X=4、Y=4、模糊=40） |
-| 编组布局 | 卡片编组自适应界面：距界面上缘 184px、左右及下各 28px（`.dash-main` 内边距 `32px 28px 28px`，上 32px 补足 96+56=152 的头部+工具条）；卡片间距上下左右均 16px（`.dash-main` 与 `.dash-col` 的 `gap: 16px`） |
+| 编组布局 | 卡片编组自适应界面：距界面上缘 178px、左右及下各 28px（`.dash-main` 内边距 `26px 28px 28px`，上 26px 补足 96+56=152 的头部+工具条）；卡片间距上下左右均 16px（`.dash-main` 与 `.dash-col` 的 `gap: 16px`） |
 | body 与卡片边缘间距 | `.dash-panel__body { padding: 0 20px 16px }`——内容距卡片**上缘 60px**（标题区 60px + body 上内边距 0）、下 16px、左右 20px |
 | 标题图标 | 必须引用 `assets/icons/panel-ring.svg`（40×40 帧），绝对定位于面板左上角 `(7, 10)`（随标题区 60px 重新居中）；禁止用 CSS 画圆替代 |
 | 标题区高度 | 60px（由图标帧 10 + 40 + 10 推得）；标题区高 = body 内容距卡片上缘的距离（body `padding-top: 0`） |
