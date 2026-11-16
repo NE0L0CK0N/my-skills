@@ -34,6 +34,34 @@
 | selected | 描边主色 + 内阴影 `inset 0 0 0 1px rgba(104,160,248,.25)` |
 | disabled | 整体 `opacity: .55`，不改变色相 |
 
+### 变体：玻璃数据卡片 dash-metric-strip（单独显示数据指标的模块卡片）
+
+适用：顶排单行展示数据指标的模块卡片——**无标题区、无圆环图标**，卡片直接承载 `.dash-metrics` 指标内容。视觉参数与标准面板不同时，以本节为准。
+
+```css
+.dash-metric-strip {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  /* 填充走 padding-box、描边渐变走 border-box，实现渐变描边 + 圆角共存 */
+  background:
+    var(--dash-metric-bg) padding-box,
+    var(--dash-metric-border) border-box;
+  backdrop-filter: blur(200px);
+}
+```
+
+| 项 | 值 |
+|---|---|
+| 填充 | `--dash-metric-bg`：`#96C0FA` 横向渐变 4%→8%（左暗右亮） |
+| 描边 | `--dash-metric-border`：1px `#96C0FA` 纵向渐变，两端亮（15% / 25%）、中段全隐（0% @50.4%）；线粗恒为 1px |
+| 背景模糊 | `blur(200px)`（指标卡专用值，区别于标准面板的 25px） |
+| `.dash-panel__body` | `padding: 12px 0`——上下 12px、左右 0px |
+| `.dash-metrics` | 在 body 内**按卡片长度自适应分割相应数量**（等分：`flex: 1 1 auto` / `repeat(auto-fit, minmax(0, 1fr))`），放几个由可用长度决定，不固定列数 |
+| 指标内容 | 在 `.dash-metrics` 内**靠左对齐**布置；指标内容与 `.dash-metric` 左边距 **32px** |
+| 底座图标 | 指标内容**左侧**引用 `assets/icons/metric-base.svg`，**56×56**（玻璃数据卡片专用值，区别于指标条的 60×60），禁止 CSS 重绘 |
+| 指标过多 | 超出自适应容量时，改用 `el-carousel`（走马灯）分页轮播，每页容纳容量个指标 |
+| 交接分割线 | 相邻 `.dash-metrics` 交接处：宽 1px、高 36px、`rgba(255, 255, 255, .35)`（`--dash-metric-divider`），垂直居中 |
+
 ## 2. 指标条 indicator
 
 ```html

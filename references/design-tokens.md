@@ -38,6 +38,9 @@ body {
 | `--dash-panel-border-hover` | `rgba(104, 160, 248, 0.34)` | 悬浮/聚焦描边 |
 | `--dash-panel-header-bg` | `rgba(104, 160, 248, 0.06)` | 面板标题栏底（可选） |
 | `--dash-panel-divider` | `rgba(104, 160, 248, 0.12)` | 面板内分割线 |
+| `--dash-metric-bg` | `linear-gradient(90deg, rgba(150, 192, 250, 0.04) 0%, rgba(150, 192, 250, 0.08) 100%)` | 玻璃数据卡片（dash-metric-strip）填充：#96C0FA 横向渐变 4%→8% |
+| `--dash-metric-border` | `linear-gradient(180deg, rgba(150, 192, 250, 0.15) 0%, rgba(150, 192, 250, 0.10) 14.6%, rgba(150, 192, 250, 0) 50.4%, rgba(150, 192, 250, 0.10) 85.2%, rgba(150, 192, 250, 0.25) 100%)` | 玻璃数据卡片 1px 渐变描边：#96C0FA 纵向渐变，两端亮、中段隐 |
+| `--dash-metric-divider` | `rgba(255, 255, 255, 0.35)` | 玻璃数据卡片内相邻指标交接分割线（白 35%） |
 
 ## 3. 主色
 
