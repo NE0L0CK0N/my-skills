@@ -40,20 +40,30 @@
 
 ```css
 .dash-metric-strip {
+  position: relative;
   border-radius: 8px;
-  border: 1px solid transparent;
-  /* 填充走 padding-box、描边渐变走 border-box，实现渐变描边 + 圆角共存 */
-  background:
-    var(--dash-metric-bg) padding-box,
-    var(--dash-metric-border) border-box;
+  background: var(--dash-metric-bg);
   backdrop-filter: blur(200px);
+}
+/* 描边：伪元素 + mask 排除法绘制 1px 渐变环
+   （注意：不要用「透明 border + 双背景 padding-box/border-box」实现——该方案在 1px 边带上渲染不出可见描边，实测失效） */
+.dash-metric-strip::before {
+  content: ""; position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--dash-metric-border);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 ```
 
 | 项 | 值 |
 |---|---|
-| 填充 | `--dash-metric-bg`：`#96C0FA` 横向渐变 4%→8%（左暗右亮） |
-| 描边 | `--dash-metric-border`：1px `#96C0FA` 纵向渐变，两端亮（15% / 25%）、中段全隐（0% @50.4%）；线粗恒为 1px |
+| 填充 | `--dash-metric-bg`：`#96C0FA` 左上→右下对角线性渐变 4%→8%（CSS 135deg） |
+| 描边 | `--dash-metric-border`：1px `#96C0FA` 线性渐变——渐变线左上→右下、60° 倾斜并与图形居中（CSS 150deg），色标 0% 15% / 15% 10% / 50% 0% / 85% 10% / 100% 25%；线粗恒为 1px |
 | 背景模糊 | `blur(200px)`（指标卡专用值，区别于标准面板的 25px） |
 | `.dash-panel__body` | `padding: 12px 0`——上下 12px、左右 0px |
 | `.dash-metrics` | 在 body 内**按卡片长度自适应分割相应数量**（等分：`flex: 1 1 auto` / `repeat(auto-fit, minmax(0, 1fr))`），放几个由可用长度决定，不固定列数 |
