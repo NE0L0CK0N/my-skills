@@ -58,7 +58,7 @@ description: 为配电网监控系统（deep-dash 暗色监控风格）生成或
 | `references/element-plus-mapping.md` | Token → `--el-*` 变量映射与覆盖方式 |
 | `references/layout-rules.md` | 页面骨架、栅格、间距节奏、信息密度 |
 | `references/components.md` | 组件结构、状态样式矩阵、业务自定义组件 |
-| `assets/template-html/` | HTML + Element Plus CDN 单文件原型模板 |
+| `assets/template-html/` | HTML + Element Plus CDN 单文件原型模板（`index.html` 页面骨架、`home.html` 首页运行总览） |
 | `assets/template-vue/` | Vue 3 + Element Plus + Vite 工程模板 |
 | `assets/icons/` | 项目定制 SVG 静态资源（圆环/底座/光带），清单与位置规格见 `references/components.md` 第 11 节 |
 

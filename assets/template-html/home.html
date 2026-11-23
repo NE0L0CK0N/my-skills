@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>首页界面模板 · 供后续调整</title>
+<link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css" />
+<!-- 思源黑体（Noto Sans SC）：界面默认字体，fontsource 按 unicode-range 分片，仅加载用到的片段 -->
+<link rel="stylesheet" href="fonts/noto-sans-sc/noto-sans-sc.css" />
+<style>
+  /* 优设标题黑：随项目分发的展示字体（assets/fonts/），400–700 区间直接命中，不做合成加粗 */
+  @font-face {
+    font-family: "优设标题黑";
+    src: local("优设标题黑"), local("YouSheBiaoTiHei"), url("fonts/YouSheBiaoTiHei.ttf") format("truetype");
+    font-weight: 400 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "D-DIN";
+    src: url("fonts/D-DIN.woff2") format("woff2"), url("fonts/D-DIN.woff") format("woff"), url("fonts/D-DIN.ttf") format("truetype");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "D-DIN";
+    src: url("fonts/D-DIN-Bold.woff2") format("woff2"), url("fonts/D-DIN-Bold.woff") format("woff"), url("fonts/D-DIN-Bold.ttf") format("truetype");
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "D-DIN Exp";
+    src: url("fonts/D-DINExp.woff2") format("woff2"), url("fonts/D-DINExp.ttf") format("truetype"), url("fonts/D-DINExp.otf") format("opentype");
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --dash-bg-deep: #001026;
+    --dash-bg-base: #041B3C;
+    --dash-bg-mid: #05214A;
+    --dash-glow-center: #0C2F63;
+
+    /* 模块卡片填充：#050E1A、不透明度 18% */
+    --dash-panel-bg: rgba(5, 14, 26, .18);
+    --dash-panel-border: rgba(104, 160, 248, .16);
+    --dash-panel-border-hover: rgba(104, 160, 248, .34);
+    --dash-panel-divider: rgba(104, 160, 248, .12);
+
+    /* 玻璃数据卡片（dash-metric-strip）三个 Token */
+    --dash-metric-bg: linear-gradient(135deg, rgba(150, 192, 250, 0.04) 0%, rgba(150, 192, 250, 0.08) 100%);
+    --dash-metric-border: linear-gradient(150deg, rgba(150, 192, 250, 0.15) 0%, rgba(150, 192, 250, 0.10) 15%, rgba(150, 192, 250, 0) 50%, rgba(150, 192, 250, 0.10) 85%, rgba(150, 192, 250, 0.25) 100%);
+    --dash-metric-divider: rgba(255, 255, 255, 0.35);
+
+    --dash-primary: #68A0F8;
+    --dash-primary-deep: #4070B8;
+    --dash-primary-darker: #284F88;
+
+    --dash-font-display: "优设标题黑", "YouSheBiaoTiHei", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --dash-font-numeric: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+
+    --chart-1: #68A0F8;
+    --chart-2: #76D7CF;
+    --chart-3: #79F0D3;
+    --chart-4: #6C7DED;
+
+    --dash-text-1: #FFFFFF;
+    --dash-text-2: #C0C8D0;
+    --dash-text-3: #8090A0;
+    --dash-text-4: #5C6B82;
+
+    --dash-radius-sm: 4px;
+    --dash-radius-md: 8px;
+    --dash-shadow-panel: 4px 4px 40px rgba(200, 210, 250, .01);
+
+    --el-color-primary: #68A0F8;
+    --el-color-primary-light-3: #8DB8FA;
+    --el-color-primary-light-5: #A8C9FB;
+    --el-color-primary-light-7: #C6DCFD;
+    --el-color-primary-light-8: #D8E7FE;
+    --el-color-primary-light-9: #EBF2FE;
+    --el-color-primary-dark-2: #4A80D8;
+    --el-color-success: #4ED9A5;
+    --el-color-warning: #F0B24A;
+    --el-color-danger: #F0566B;
+    --el-color-info: #68A0F8;
+
+    --el-text-color-primary: #FFFFFF;
+    --el-text-color-regular: #C0C8D0;
+    --el-text-color-secondary: #8090A0;
+    --el-text-color-placeholder: #5C6B82;
+    --el-text-color-disabled: #5C6B82;
+
+    --el-bg-color: transparent;
+    --el-bg-color-page: #041B3C;
+    --el-bg-color-overlay: #0B2344;
+    --el-border-color: rgba(104, 160, 248, .16);
+    --el-border-color-light: rgba(104, 160, 248, .12);
+    --el-border-color-lighter: rgba(104, 160, 248, .08);
+    --el-fill-color: rgba(104, 160, 248, .08);
+    --el-fill-color-light: rgba(104, 160, 248, .05);
+    --el-fill-color-blank: transparent;
+
+    --el-font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    --el-font-size-base: 14px;
+    --el-font-size-small: 13px;
+    --el-font-size-extra-small: 12px;
+
+    --el-border-radius-base: 4px;
+    --el-border-radius-small: 4px;
+
+    --el-card-bg-color: transparent;
+    --el-card-border-color: rgba(104, 160, 248, .16);
+    --el-card-border-radius: 8px;
+    --el-card-padding: 24px;
+
+    --el-table-bg-color: transparent;
+    --el-table-tr-bg-color: transparent;
+    --el-table-header-bg-color: rgba(104, 160, 248, .08);
+    --el-table-border-color: rgba(104, 160, 248, .12);
+    --el-table-row-hover-bg-color: rgba(104, 160, 248, .12);
+    --el-table-text-color: #C0C8D0;
+    --el-table-header-text-color: #8090A0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0; height: 100%;
+    color: var(--dash-text-2);
+    font-family: var(--el-font-family);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    background: url('bg/interface-bg.svg') center / cover no-repeat;
+    background-color: var(--dash-bg-deep);
+  }
+
+  .dash-app { position: relative; display: flex; flex-direction: column; height: 100vh; min-width: 1440px; overflow: hidden; }
+
+  .dash-header {
+    position: relative; height: 96px; flex: 0 0 96px;
+    display: flex; align-items: center; padding: 0 32px;
+  }
+  .dash-header__wave { position: absolute; left: 0; top: 0; width: 100%; height: 200px; pointer-events: none; z-index: 0; }
+  .dash-header__title {
+    position: absolute; left: 48px; top: 0; width: calc(29% - 48px); height: 96px;
+    display: flex; flex-direction: column; justify-content: center;
+    line-height: 32px; text-align: justify; text-align-last: justify; text-wrap: balance;
+    z-index: 1; font-family: var(--dash-font-display); font-weight: 700;
+    font-size: 40px; color: #fff; white-space: normal;
+  }
+  .dash-header__title.is-long { font-size: 36px; }
+  .dash-header__title.is-locked { text-align: center; text-align-last: center; letter-spacing: 14px; }
+  .dash-header__nav {
+    position: absolute; left: 40%; right: 48px; top: 0; bottom: 0;
+    display: flex; justify-content: space-evenly; align-items: stretch; z-index: 1;
+  }
+  .dash-nav__item {
+    position: relative; height: 96px; padding-top: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--dash-font-display); font-weight: 700;
+    font-size: 28px; color: #FFFFFF; cursor: pointer;
+  }
+  .dash-nav__band {
+    position: absolute; top: 44px; left: 50%; transform: translateX(-50%);
+    width: 189px; height: 68px; pointer-events: none; opacity: 0; transition: opacity .2s;
+  }
+  .dash-nav__item.is-active .dash-nav__band--active { opacity: 1; }
+  .dash-nav__item:not(.is-active):hover .dash-nav__band--hover { opacity: 1; }
+
+  .dash-toolbar {
+    position: relative; z-index: 1;
+    height: 56px; flex: 0 0 56px; display: flex; align-items: center;
+    padding: 0 48px 0 32px; gap: 16px;
+  }
+  .dash-tabs {
+    position: absolute; left: 28px; top: 114px;
+    display: flex; align-items: center; gap: 12px; z-index: 2;
+  }
+  .dash-tab {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 40px; padding: 0 24px; border-radius: 9999px;
+    background: rgba(5, 14, 26, .15);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .25);
+    color: rgba(255, 255, 255, .35);
+    font-size: 18px; line-height: 1; white-space: nowrap; cursor: pointer;
+    transition: color .2s, background-color .2s, box-shadow .2s;
+  }
+  .dash-tab:hover { background: rgba(40, 61, 89, .15); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); color: #fff; }
+  .dash-tab.is-active { background: rgba(5, 14, 26, .15); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); color: #fff; }
+  .dash-tab__icon {
+    width: 24px; height: 24px; flex: 0 0 24px;
+    background-color: currentColor;
+    -webkit-mask: var(--tab-icon) center / contain no-repeat;
+    mask: var(--tab-icon) center / contain no-repeat;
+  }
+  .dash-tab__text { transform: translateY(-2px); }
+  .dash-tab__close {
+    width: 17.6px; height: 17.6px; flex: 0 0 17.6px; margin-left: 4px;
+    background-color: rgba(255, 255, 255, .35);
+    -webkit-mask: url('icons/heroicons/x-mark.svg') center / contain no-repeat;
+    mask: url('icons/heroicons/x-mark.svg') center / contain no-repeat;
+    cursor: pointer; transition: background-color .2s;
+  }
+  .dash-tab__close:hover { background-color: rgba(255, 255, 255, .7); }
+
+  .dash-toolbar__right {
+    margin-left: auto; display: flex; align-items: center; gap: 24px;
+    font-size: 14px; color: var(--dash-text-3);
+    transform: translateY(10px);
+  }
+  .dash-toolbar__user { display: flex; align-items: center; gap: 16px; font-size: 18px; color: #FFFFFF; }
+  .dash-avatar {
+    width: 32px; height: 32px; flex: 0 0 32px;
+    background: url('icons/avatar-base.svg') center / contain no-repeat;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .dash-avatar__letter { font-size: 16px; font-weight: 700; font-style: normal; line-height: 1; color: #FFFFFF; transform: translateY(-1px); }
+  .dash-toolbar__divider { width: 2px; height: 20px; flex: 0 0 2px; background: #FFFFFF; opacity: .7; }
+  .dash-clock { font-size: 18px; color: #FFFFFF; }
+
+  /* 首页编组：模块卡片组距界面上缘 178px（96 头部 + 56 工具条 + 26，Skill 规范），左右及下 28px；
+     三列 454px | 中列自适应 | 454px，卡片间距 16px，一屏无滚动 */
+  .dash-main {
+    position: relative; z-index: 1;
+    flex: 1 1 auto; min-height: 0;
+    padding: 26px 28px 28px;
+    display: grid;
+    grid-template-columns: 454px minmax(0, 1fr) 454px;
+    gap: 16px;
+  }
+  .home-col { display: grid; gap: 16px; min-height: 0; min-width: 0; }
+  /* 左右列：默认各三个模块卡片，上面两个自适应等分，最底下卡片定高 240px（视卡片内具体内容而定） */
+  .home-col--left { grid-column: 1; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 240px; }
+  .home-col--right { grid-column: 3; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 240px; }
+  /* 中列：上方玻璃数据卡片 80px（可有可无，视界面内容要求）→ 可视化内容区 → 底部卡片 240px；
+     底部卡片须为非指标类（指标类模块卡片不宜放中间下方区域），可与左右两侧同 Y 轴、同为 240px
+     的卡片合并为一个：合并时给该卡片加 grid-column: 1 / -1 并将三列改为外层统一行轨道
+     （80px 1fr 240px）布局 */
+  .home-col--mid { grid-column: 2; grid-template-rows: 80px minmax(0, 1fr) 240px; }
+  /* 首页可视化内容布局区域：暂空 */
+  .home-visual { min-height: 0; }
+
+  .dash-panel {
+    display: flex; flex-direction: column; min-height: 0;
+    background: var(--dash-panel-bg); border: none;
+    border-radius: var(--dash-radius-md);
+    box-shadow: var(--dash-shadow-panel);
+    backdrop-filter: blur(25px);
+    transition: border-color .2s;
+  }
+  .dash-panel__header {
+    position: relative; height: 60px; flex: 0 0 60px;
+    display: flex; align-items: center; padding: 0 24px;
+  }
+  .dash-panel__ring { position: absolute; left: 7px; top: 10px; width: 40px; height: 40px; pointer-events: none; }
+  .dash-panel__title { position: relative; margin-left: 24px; font-size: 20px; font-weight: 500; color: #fff; transform: translateY(-1px); white-space: nowrap; }
+  .dash-panel__extra { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--dash-text-3); white-space: nowrap; }
+  .dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 0 20px 16px; overflow: hidden; }
+  .dash-panel__body--scroll { overflow-y: auto; }
+
+  .dash-legend { display: flex; align-items: center; gap: 6px; }
+  .dash-legend__swatch { width: 8px; height: 8px; border-radius: 2px; }
+  /* 曲线图表图例：10×10 圆角 2px 色块 + 8px 间距 + 14px 白 70% 说明文字；
+     图例行靠右固定（距卡片右 20px、上 24px），图例间 24px */
+  .dash-legend--chart { gap: 8px; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  .dash-legend--chart .dash-legend__swatch { width: 10px; height: 10px; flex: 0 0 10px; }
+  .dash-panel__extra--legend { position: absolute; right: 20px; top: 24px; margin-left: 0; gap: 24px; }
+
+  /* 玻璃数据卡片 dash-metric-strip：无标题区，渐变填充 + 1px 渐变描边 + blur(200px)，
+     body 上下 12 / 左右 0，dash-metrics 按长度自适应等分、内容靠左（距 .dash-metric 左 32px）+ 左侧 56px 底座图标，
+     交接处 36px 高白 35% 分割线（指标过多时按规范改 el-carousel 轮播） */
+  .dash-metric-strip {
+    position: relative;
+    border-radius: var(--dash-radius-md);
+    background: var(--dash-metric-bg);
+    backdrop-filter: blur(200px);
+    min-width: 0; overflow: hidden;
+    /* 玻璃数据卡片与左右相邻模块卡片间距 36px（编组 gap 16px + 卡片两侧 20px） */
+    margin: 0 20px;
+  }
+  /* 描边：伪元素 + mask 排除法绘制 1px 渐变环（透明 border + 双背景方案在 1px 边带上渲染不出可见描边） */
+  .dash-metric-strip::before {
+    content: ""; position: absolute; inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--dash-metric-border);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .dash-metric-strip__body { display: flex; align-items: stretch; padding: 12px 0; }
+  .dash-metric-strip__body .dash-metrics {
+    flex: 1 1 0; min-width: 0;
+    display: flex; align-items: center; justify-content: flex-start;
+  }
+  .dash-metric-strip .dash-metric { display: flex; align-items: center; gap: 12px; padding-left: 32px; min-width: 0; }
+  .dash-metric-strip .dash-metric > img { width: 56px; height: 56px; flex: 0 0 56px; align-self: center; }
+  .dash-metric-strip .dash-metric__text {
+    min-width: 0; margin-right: 24px;
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .dash-metrics__divider { width: 1px; height: 36px; flex: 0 0 1px; align-self: center; background: var(--dash-metric-divider); }
+  .dash-metric-strip .dash-metric__label { font-size: 18px; line-height: 1; color: #FFFFFF; white-space: nowrap; margin-bottom: 0; }
+  .dash-metric-strip .dash-metric__value { font-size: 28px; line-height: 1; font-weight: 500; color: #8CBCFF; white-space: nowrap; }
+  .dash-metric-strip .dash-metric__value span { font-size: 16px; line-height: 1; color: rgba(255, 255, 255, .7); margin-left: 2px; font-weight: 400; }
+  .dash-metric-strip .dash-metric__label,
+  .dash-metric-strip .dash-metric__value { overflow: hidden; text-overflow: ellipsis; }
+
+  /* 指标条（标准面板内，60px 底座变体） */
+  .dash-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .dash-metric { display: flex; align-items: center; gap: 12px; }
+  .dash-metric__base { width: 60px; height: 60px; flex: 0 0 60px; }
+  .dash-metric__label { font-size: 12px; color: var(--dash-text-3); margin-bottom: 4px; }
+  .dash-metric__value { font-size: 20px; font-weight: 500; color: #fff; }
+  .dash-metric__value span { font-size: 12px; color: var(--dash-text-3); margin-left: 2px; }
+
+  .dash-metric__value, .dash-clock, .el-pagination, .col-time { font-family: var(--dash-font-numeric); }
+
+  /* 指标类模块卡片 · 模板一（区别于玻璃数据卡片）：
+     1. 底部图层 ::before 上下左右边距 0（inset: 0）、圆角 8px、填充 #96C0FA 5% 不透明度；
+     2. 单元长宽随 .dash-panel__body 自适应（grid 均分），单个高度控制在 44–80px；
+     3. 带底座图标随单元高度自适应（clamp 32–48px，高 = 单元高 − 上下边距×2），
+        默认上下边距 12px（自适应可在 8–16px 内调整），与单元左边距 16px；
+     4. 名称 16px #FFFFFF 100% / 数值 20px #8CBCFF 100% / 单位 16px #FFFFFF 70%；
+     5. 三行文字 line-height 收紧，目测总高与图标高度相当 */
+  .dash-metric-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(44px, 80px)); gap: 12px; height: 100%; min-height: 0; }
+  .dash-metric-card {
+    position: relative;
+    display: flex; align-items: center; gap: 12px;
+    padding-left: 16px; min-width: 0; min-height: 44px;
+  }
+  .dash-metric-card::before {
+    content: ""; position: absolute; inset: 0;
+    border-radius: var(--dash-radius-md);
+    background: rgba(150, 192, 250, .05);
+    pointer-events: none;
+  }
+  .dash-metric-card > img {
+    position: relative;
+    height: clamp(32px, calc(100% - 24px), 48px);
+    width: auto; flex: 0 0 auto; align-self: center;
+  }
+  .dash-metric-card__text {
+    position: relative; min-width: 0;
+    height: clamp(32px, calc(100% - 24px), 48px);
+    display: flex; flex-direction: column; justify-content: center;
+    /* 名称行与「数值+单位」行间距：随图标大小（=文字块高）自适应，上限 4px、下限 0px */
+    row-gap: clamp(0px, calc((100% - 36px) / 2), 4px);
+  }
+  .dash-metric-card__label { font-size: 16px; line-height: 1; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dash-metric-card__value { font-size: 20px; line-height: 1; font-weight: 500; color: #8CBCFF; font-family: var(--dash-font-numeric); white-space: nowrap; }
+  .dash-metric-card__unit { font-size: 16px; line-height: 1; color: rgba(255, 255, 255, .7); margin-left: 2px; }
+
+  .chart { width: 100%; height: 100%; min-height: 0; }
+
+  /* 状态徽标：同色 8% 底 + 30% 描边 */
+  .dash-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--dash-radius-sm); font-size: 12px; }
+  .dash-tag--success { color: #4ED9A5; background: rgba(78, 217, 165, .08); border: 1px solid rgba(78, 217, 165, .3); }
+  .dash-tag--primary { color: #68A0F8; background: rgba(104, 160, 248, .08); border: 1px solid rgba(104, 160, 248, .3); }
+  .dash-tag--warning { color: #F0B24A; background: rgba(240, 178, 74, .08); border: 1px solid rgba(240, 178, 74, .3); }
+  .dash-tag--danger  { color: #F0566B; background: rgba(240, 86, 107, .08); border: 1px solid rgba(240, 86, 107, .3); }
+  .dash-tag--info    { color: #8090A0; background: rgba(128, 144, 160, .08); border: 1px solid rgba(128, 144, 160, .3); }
+
+  .dash-panel .el-table { background: transparent; font-size: 13px; }
+  .dash-panel .el-table th.el-table__cell {
+    background: var(--el-table-header-bg-color); color: var(--dash-text-3);
+    font-weight: 500; font-size: 13px; height: 40px; border-bottom: 1px solid var(--dash-panel-divider);
+  }
+  .dash-panel .el-table td.el-table__cell { height: 40px; border-bottom: 1px solid var(--dash-panel-divider); }
+  .dash-panel .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell { background: var(--el-table-row-hover-bg-color); }
+  .dash-panel .el-table::before { display: none; }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-thumb { background: rgba(104, 160, 248, .35); border-radius: 2px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="dash-app">
+    <header class="dash-header">
+      <img class="dash-header__wave" src="icons/nav-wave.svg" alt="" />
+      <div class="dash-header__title" :class="titleClass">{{ title }}</div>
+      <nav class="dash-header__nav">
+        <div class="dash-nav__item is-active">
+          <img class="dash-nav__band dash-nav__band--active" src="icons/menu-band-active.svg" alt="" />
+          <span>运行总览</span>
+        </div>
+        <div class="dash-nav__item">
+          <img class="dash-nav__band dash-nav__band--hover" src="icons/menu-band-hover.svg" alt="" />
+          <span>设备巡视</span>
+        </div>
+        <div class="dash-nav__item">
+          <img class="dash-nav__band dash-nav__band--hover" src="icons/menu-band-hover.svg" alt="" />
+          <span>能耗分析</span>
+        </div>
+        <div class="dash-nav__item">
+          <img class="dash-nav__band dash-nav__band--hover" src="icons/menu-band-hover.svg" alt="" />
+          <span>运维管理</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 页面标签组：首页固定在 (28, 114)，标签间隔 16px -->
+    <div class="dash-tabs">
+      <div
+        v-for="tab in tabs"
+        :key="tab.id"
+        class="dash-tab"
+        :class="{ 'is-active': tab.id === activeTab }"
+        :title="tab.label"
+        @click="activeTab = tab.id">
+        <span class="dash-tab__icon" :style="`--tab-icon: url('icons/heroicons/${tab.icon}.svg')`"></span>
+        <span v-if="!tab.iconOnly" class="dash-tab__text">{{ tab.label }}</span>
+        <span v-if="!tab.iconOnly" class="dash-tab__close" @click.stop="closeTab(tab.id)"></span>
+      </div>
+    </div>
+
+    <div class="dash-toolbar">
+      <div class="dash-toolbar__right">
+        <span class="dash-clock">{{ now }}</span>
+        <span class="dash-toolbar__divider"></span>
+        <span class="dash-toolbar__user"><span class="dash-avatar"><span class="dash-avatar__letter">XY</span></span>运维员 · 王工</span>
+      </div>
+    </div>
+
+    <!-- 首页编组：三列 454 / 自适应 / 454，距上缘 184px、左右及下 28px、间距 16px -->
+    <main class="dash-main">
+      <!-- 左列：三个模块卡片（自适应 ×2 + 底部 240px） -->
+      <section class="home-col home-col--left">
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">负荷曲线样例</span>
+            <div class="dash-panel__extra dash-panel__extra--legend">
+              <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>今日</span>
+              <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>昨日</span>
+            </div>
+          </div>
+          <div class="dash-panel__body"><div class="dash-metrics" style="grid-template-columns: minmax(0, 1fr); height: 100%;"><div class="chart" id="chart-demo"></div></div></div>
+        </div>
+
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">告警列表样例</span>
+          </div>
+          <div class="dash-panel__body dash-panel__body--scroll">
+            <el-table :data="leftRows" size="small">
+              <el-table-column prop="item" label="对象"></el-table-column>
+              <el-table-column prop="status" label="状态" width="90" align="center">
+                <template #default="scope">
+                  <span class="dash-tag" :class="'dash-tag--' + scope.row.type">{{ scope.row.status }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column prop="time" label="时间" width="150" class-name="col-time"></el-table-column>
+            </el-table>
+          </div>
+        </div>
+
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">指标卡片模板一样例</span>
+          </div>
+          <div class="dash-panel__body">
+            <div class="dash-metric-cards">
+              <div class="dash-metric-card" v-for="m in panelMetrics" :key="m.label">
+                <img src="icons/metric-base.svg" alt="" />
+                <div class="dash-metric-card__text">
+                  <div class="dash-metric-card__label">{{ m.label }}</div>
+                  <div class="dash-metric-card__value">{{ m.value }}<span class="dash-metric-card__unit">{{ m.unit }}</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 中列：玻璃数据卡片 80px → 可视化内容区（暂空）→ 底部 240px 非指标类卡片 -->
+      <section class="home-col home-col--mid">
+        <section class="dash-metric-strip">
+          <div class="dash-panel__body dash-metric-strip__body">
+            <template v-for="(m, i) in stripMetrics" :key="m.label">
+              <span class="dash-metrics__divider" v-if="i > 0"></span>
+              <div class="dash-metrics">
+                <div class="dash-metric">
+                  <img src="icons/metric-base.svg" alt="" />
+                  <div class="dash-metric__text">
+                    <div class="dash-metric__label">{{ m.label }}</div>
+                    <div class="dash-metric__value">{{ m.value }}<span>{{ m.unit }}</span></div>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </section>
+
+        <!-- 首页可视化内容布局区域：暂空 -->
+        <div class="home-visual"></div>
+
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">运行日志样例</span>
+          </div>
+          <div class="dash-panel__body dash-panel__body--scroll">
+            <el-table :data="logRows" size="small">
+              <el-table-column prop="time" label="时间" width="150" class-name="col-time"></el-table-column>
+              <el-table-column prop="content" label="内容" min-width="240" :show-overflow-tooltip="true"></el-table-column>
+              <el-table-column prop="status" label="状态" width="90" align="center">
+                <template #default="scope">
+                  <span class="dash-tag" :class="'dash-tag--' + scope.row.type">{{ scope.row.status }}</span>
+                </template>
+              </el-table-column>
+            </el-table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右列：三个模块卡片（自适应 ×2 + 底部 240px） -->
+      <section class="home-col home-col--right">
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">占比样例</span>
+          </div>
+          <div class="dash-panel__body" style="display: flex; align-items: center; gap: 16px;">
+            <div class="chart" style="width: 130px; height: 130px; flex: 0 0 130px;" id="donut-demo"></div>
+            <div style="display: grid; gap: 8px; font-size: 12px; color: var(--dash-text-3); min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 6px;"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常<b style="color: var(--dash-text-2); font-weight: 400; margin-left: auto;">12</b></div>
+              <div style="display: flex; align-items: center; gap: 6px;"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警<b style="color: var(--dash-text-2); font-weight: 400; margin-left: auto;">3</b></div>
+              <div style="display: flex; align-items: center; gap: 6px;"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线<b style="color: var(--dash-text-2); font-weight: 400; margin-left: auto;">1</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">设备状态样例</span>
+          </div>
+          <div class="dash-panel__body dash-panel__body--scroll" style="display: grid; gap: 10px; align-content: center;">
+            <div v-for="s in deviceRows" :key="s.item" style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 13px; color: var(--dash-text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ s.item }}</span>
+              <span class="dash-tag" :class="'dash-tag--' + s.type" style="margin-left: auto;">{{ s.status }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel">
+          <div class="dash-panel__header">
+            <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+            <span class="dash-panel__title">待办样例</span>
+          </div>
+          <div class="dash-panel__body dash-panel__body--scroll">
+            <el-table :data="rightRows" size="small">
+              <el-table-column prop="item" label="事项"></el-table-column>
+              <el-table-column prop="status" label="状态" width="90" align="center">
+                <template #default="scope">
+                  <span class="dash-tag" :class="'dash-tag--' + scope.row.type">{{ scope.row.status }}</span>
+                </template>
+              </el-table-column>
+            </el-table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/element-plus/dist/index.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script>
+  /* 曲线图表坐标轴规范：文字 14px 白 70%、距基线 8px；零刻度基线白 70%，其余网格线白 15% */
+  const AXIS_TEXT = 'rgba(255, 255, 255, .7)';
+  const AXIS_BASELINE = 'rgba(255, 255, 255, .7)';
+  const AXIS_GRID = 'rgba(255, 255, 255, .15)';
+
+  const { createApp } = Vue;
+  const app = createApp({
+    data() {
+      return {
+        title: '智能配电监控系统',
+        viewportW: window.innerWidth,
+        now: '2026-01-01 00:00:00',
+        tabs: [
+          { id: 'home', label: '首页', icon: 'home', iconOnly: true },
+          { id: 'overview', label: '运行总览', icon: 'presentation-chart-line' },
+          { id: 'patrol', label: '设备巡视', icon: 'bolt' },
+          { id: 'energy', label: '能耗分析', icon: 'globe-alt' }
+        ],
+        activeTab: 'home',
+        /* 玻璃数据卡片样例指标（中列 80px；指标过多时改 el-carousel 轮播） */
+        stripMetrics: [
+          { label: '在线配电室', value: 57, unit: '座', sub: '接入 40 · 未接入 17' },
+          { label: '变压器负载', value: 216, unit: '台', sub: '运行 200 · 停用 8' },
+          { label: '今日告警', value: 10800, unit: '', sub: '越限 40% · 告警 30 条' },
+          { label: '巡视任务', value: 15, unit: '项', sub: '执行 5 · 二级 5 · 三级 5' }
+        ],
+        /* 面板内指标条样例（60px 底座） */
+        panelMetrics: [
+          { label: '自平衡率', value: 97, unit: '%' },
+          { label: '互济功率', value: 98, unit: '%' },
+          { label: '消纳率', value: 99, unit: '%' },
+          { label: '弃电率', value: 2, unit: '%' }
+        ],
+        leftRows: [
+          { item: '1 号变压器', status: '正常', type: 'success', time: '2026-01-01 08:00:00' },
+          { item: '2 号变压器', status: '越限', type: 'warning', time: '2026-01-01 09:30:00' },
+          { item: '通信网关', status: '异常', type: 'primary', time: '2026-01-01 10:12:00' }
+        ],
+        rightRows: [
+          { item: '月度巡视报告', status: '进行中', type: 'primary' },
+          { item: '缺陷工单 #21', status: '待处置', type: 'warning' },
+          { item: '电池烟感复检', status: '已完成', type: 'success' }
+        ],
+        deviceRows: [
+          { item: '1 号主变', status: '运行', type: 'success' },
+          { item: '2 号主变', status: '备用', type: 'info' },
+          { item: '10kV 母线', status: '运行', type: 'success' },
+          { item: '直流屏', status: '告警', type: 'warning' }
+        ],
+        logRows: [
+          { time: '2026-01-01 06:53:00', content: 'A 相温度 92℃ 越上限 88℃', status: '越限', type: 'warning' },
+          { time: '2026-01-01 06:55:00', content: '电池烟感信号被触发', status: '事故', type: 'danger' },
+          { time: '2026-01-01 07:20:00', content: '通信中断 15 分钟后恢复', status: '异常', type: 'primary' }
+        ]
+      };
+    },
+    computed: {
+      titleClass() {
+        const n = this.title.length;
+        const fs = n >= 14 ? 36 : 40;
+        const w = 0.29 * this.viewportW - 48;
+        const gap = n > 1 ? (w - n * fs) / (n - 1) : 0;
+        return { 'is-long': n >= 14, 'is-locked': gap > 14 };
+      }
+    },
+    methods: {
+      closeTab(id) {
+        const i = this.tabs.findIndex(t => t.id === id);
+        if (i < 0 || this.tabs[i].iconOnly) return;
+        this.tabs.splice(i, 1);
+        if (this.activeTab === id) this.activeTab = this.tabs.length ? this.tabs[Math.max(0, i - 1)].id : '';
+      },
+      tickClock() {
+        const d = new Date();
+        const p = (n) => String(n).padStart(2, '0');
+        this.now = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+    },
+    mounted() {
+      this.tickClock();
+      this.clockTimer = setInterval(this.tickClock, 1000);
+      // el-table 在容器布局完成前初始化会塌陷列宽，挂载后强制重排
+      this.$nextTick(() => { if (this.$refs.demoTable) this.$refs.demoTable.doLayout(); });
+      setTimeout(() => { if (this.$refs.demoTable) this.$refs.demoTable.doLayout(); }, 300);
+
+      const hours = Array.from({ length: 25 }, (_, i) => i + ':00');
+      const wave = (base, amp, phase) =>
+        hours.map((_, h) => Math.round(base + amp * Math.sin((h + phase) / 24 * Math.PI * 2)));
+      const mk = (name, color, data) => ({
+        name, type: 'line', smooth: true, symbol: 'none',
+        lineStyle: { width: 2, color },
+        areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: color + '59' }, { offset: 1, color: color + '05' }
+        ]) },
+        data
+      });
+
+      echarts.init(document.getElementById('chart-demo')).setOption({
+        grid: { left: 0, right: 0, top: 10, bottom: 0, containLabel: true },
+        tooltip: { trigger: 'axis', backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 } },
+        xAxis: { type: 'category', boundaryGap: false, data: hours,
+          axisLine: { lineStyle: { color: AXIS_BASELINE } }, axisTick: { show: false }, axisLabel: { color: AXIS_TEXT, fontSize: 14, margin: 8 } },
+        yAxis: { type: 'value', splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXIS_TEXT, fontSize: 14, margin: 8 } },
+        series: [mk('今日', '#68A0F8', wave(58, 26, 0)), mk('昨日', '#76D7CF', wave(40, 22, 2))]
+      });
+
+      echarts.init(document.getElementById('donut-demo')).setOption({
+        series: [{
+          type: 'pie', radius: ['62%', '82%'], center: ['50%', '50%'],
+          itemStyle: { borderColor: 'transparent', borderWidth: 2 }, label: { show: false },
+          data: [
+            { value: 12, itemStyle: { color: '#68A0F8' } },
+            { value: 3, itemStyle: { color: '#76D7CF' } },
+            { value: 1, itemStyle: { color: '#6C7DED' } }
+          ]
+        }]
+      });
+
+      window.addEventListener('resize', () => {
+        this.viewportW = window.innerWidth;
+        document.querySelectorAll('.chart').forEach(el => {
+          const inst = echarts.getInstanceByDom(el);
+          if (inst) inst.resize();
+        });
+      });
+    },
+    beforeUnmount() { clearInterval(this.clockTimer); }
+  });
+  app.use(ElementPlus);
+  app.mount('#app');
+</script>
+</body>
+</html>

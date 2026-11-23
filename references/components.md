@@ -99,7 +99,7 @@
 
 ### 变体：指标类模块卡片 · 模板一 dash-metric-card（带底部图层）
 
-与玻璃数据卡片（`dash-metric-strip`）**不是同一组件**：玻璃数据卡片是独立模块卡片（80px 高、渐变描边、blur 200），模板一是**面板内**的指标单元（带 8px 圆角底部图层），用于面板 body 内 2×2 / 自适应网格布局。样例页为工作区 `home-template.html` 左列底部面板。
+与玻璃数据卡片（`dash-metric-strip`）**不是同一组件**：玻璃数据卡片是独立模块卡片（80px 高、渐变描边、blur 200），模板一是**面板内**的指标单元（带 8px 圆角底部图层），用于面板 body 内 2×2 / 自适应网格布局。样例页为工作区 `home-template.html` 左列底部面板（Skill 模板 `assets/template-html/home.html`）。
 
 ```html
 <div class="dash-metric-cards">
@@ -249,7 +249,7 @@
 - Tooltip：底 `#0B2344`，描边 `rgba(104,160,248,.3)`，文字 12px
 
 ```js
-// 曲线图表 option 关键项（样例：工作区 home-template.html）
+// 曲线图表 option 关键项（样例：工作区 home-template.html / Skill 模板 assets/template-html/home.html）
 const AXIS_TEXT = 'rgba(255, 255, 255, .7)';
 const AXIS_BASELINE = 'rgba(255, 255, 255, .7)';
 const AXIS_GRID = 'rgba(255, 255, 255, .15)';

@@ -136,7 +136,7 @@
 
 ## 10. 首页（运行总览）模块卡片布局
 
-首页以「左右双模块列 + 中列可视化区」的三列结构为骨架，样例页为工作区 `home-template.html`：
+首页以「左右双模块列 + 中列可视化区」的三列结构为骨架，样例页为工作区 `home-template.html`，Skill 模板为 `assets/template-html/home.html`：
 
 | 项 | 规格 |
 |---|---|
