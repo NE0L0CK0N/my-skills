@@ -360,6 +360,9 @@
   .dash-tag--danger  { color: #F26193; background: rgba(217, 76, 125, .25); }
   .dash-tag--info    { color: #FFFFFF; background: rgba(255, 255, 255, .20); }
 
+  /* 表格内标签约束：一色一状态（同色必须同文本）；统一 84px 等宽居中，上下行对齐 */
+  .dash-panel .el-table .dash-tag { width: 84px; justify-content: center; }
+
   /* 操作列文字按钮：下划线、无矩形底座 */
   .dash-link { color: #8CBCFF; text-decoration: underline; cursor: pointer; }
 
@@ -629,11 +632,11 @@
         leftRows: [
           { item: '1 号变压器', status: '正常', type: 'success', time: '2026-01-01 08:00:00' },
           { item: '2 号变压器', status: '运行', type: 'primary', time: '2026-01-01 09:30:00' },
-          { item: '通信网关', status: '达标', type: 'success', time: '2026-01-01 10:12:00' }
+          { item: '通信网关', status: '正常', type: 'success', time: '2026-01-01 10:12:00' }
         ],
         rightRows: [
           { item: '月度巡视报告', status: '进行中', type: 'primary' },
-          { item: '缺陷工单 #21', status: '待启动', type: 'primary' },
+          { item: '缺陷工单 #21', status: '进行中', type: 'primary' },
           { item: '电池烟感复检', status: '已完成', type: 'success' }
         ],
         deviceRows: [
@@ -645,7 +648,7 @@
         logRows: [
           { time: '2026-01-01 06:53:00', content: 'A 相温度 92℃ 越上限 88℃', status: '进行中', type: 'primary' },
           { time: '2026-01-01 06:55:00', content: '电池烟感信号被触发', status: '已执行', type: 'success' },
-          { time: '2026-01-01 07:20:00', content: '通信中断 15 分钟后恢复', status: '正常', type: 'success' }
+          { time: '2026-01-01 07:20:00', content: '通信中断 15 分钟后恢复', status: '已执行', type: 'success' }
         ]
       };
     },
