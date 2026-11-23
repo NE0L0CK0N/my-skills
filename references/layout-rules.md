@@ -67,7 +67,7 @@
 
 | 项 | 值 |
 |---|---|
-| body 与卡片边缘间距 | `.dash-panel__body { padding: 0 20px 16px }`——内容距卡片**上缘 60px**（标题区 60px + body 上内边距 0）、下 16px、左右 20px；玻璃数据卡片与曲线图表面板（`--flush`）豁免 |
+| body 与卡片边缘间距 | `.dash-panel__body { padding: 0 20px 16px }`——内容距卡片**上缘 60px**（标题区 60px + body 上内边距 0）、下 16px、左右 20px；仅玻璃数据卡片豁免（变体 body `padding: 12px 0`） |
 | body 内指标网格间距 | `.dash-panel__body` 内的 `.dash-metrics` 网格间距为 **12px**（上下左右均 12px）；玻璃数据卡片除外 |
 | 标题区高度 | 60px（由圆环图标帧 10 + 40 + 10 推得）；body `padding-top: 0` |
 | 标题字号 | 20px / 500 / `#FFFFFF` |
