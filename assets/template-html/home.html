@@ -111,11 +111,11 @@
 
     --el-table-bg-color: transparent;
     --el-table-tr-bg-color: transparent;
-    --el-table-header-bg-color: rgba(104, 160, 248, .08);
+    --el-table-header-bg-color: rgba(150, 192, 250, .05);
     --el-table-border-color: rgba(104, 160, 248, .12);
     --el-table-row-hover-bg-color: rgba(104, 160, 248, .12);
-    --el-table-text-color: #C0C8D0;
-    --el-table-header-text-color: #8090A0;
+    --el-table-text-color: #FFFFFF;
+    --el-table-header-text-color: rgba(255, 255, 255, .7);
   }
 
   * { box-sizing: border-box; }
@@ -351,20 +351,27 @@
 
   .chart { width: 100%; height: 100%; min-height: 0; }
 
-  /* 状态徽标：同色 8% 底 + 30% 描边 */
-  .dash-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--dash-radius-sm); font-size: 12px; }
-  .dash-tag--success { color: #4ED9A5; background: rgba(78, 217, 165, .08); border: 1px solid rgba(78, 217, 165, .3); }
-  .dash-tag--primary { color: #68A0F8; background: rgba(104, 160, 248, .08); border: 1px solid rgba(104, 160, 248, .3); }
-  .dash-tag--warning { color: #F0B24A; background: rgba(240, 178, 74, .08); border: 1px solid rgba(240, 178, 74, .3); }
-  .dash-tag--danger  { color: #F0566B; background: rgba(240, 86, 107, .08); border: 1px solid rgba(240, 86, 107, .3); }
-  .dash-tag--info    { color: #8090A0; background: rgba(128, 144, 160, .08); border: 1px solid rgba(128, 144, 160, .3); }
+  /* 状态徽标：同色 25% 底、无描边、圆角 8px、内边距 5px 18px（高随文字自适应） */
+  .dash-tag { display: inline-flex; align-items: center; padding: 5px 18px; border-radius: var(--dash-radius-md); font-size: 12px; }
+  .dash-tag--success { color: #4ED9A5; background: rgba(78, 217, 165, .25); }
+  .dash-tag--primary { color: #68A0F8; background: rgba(104, 160, 248, .25); }
+  .dash-tag--warning { color: #F0B24A; background: rgba(240, 178, 74, .25); }
+  .dash-tag--danger  { color: #F0566B; background: rgba(240, 86, 107, .25); }
+  .dash-tag--info    { color: #8090A0; background: rgba(128, 144, 160, .25); }
 
-  .dash-panel .el-table { background: transparent; font-size: 13px; }
+  /* 操作列文字按钮：下划线、无矩形底座 */
+  .dash-link { color: #8CBCFF; text-decoration: underline; cursor: pointer; }
+
+  /* 表格：斑马条纹代替横线（奇数行透明、偶数行 #96C0FA 3%），行高 40px，文字 16px */
+  .dash-panel .el-table { background: transparent; font-size: 16px; }
   .dash-panel .el-table th.el-table__cell {
-    background: var(--el-table-header-bg-color); color: var(--dash-text-3);
-    font-weight: 500; font-size: 13px; height: 40px; border-bottom: 1px solid var(--dash-panel-divider);
+    background: var(--el-table-header-bg-color); color: var(--el-table-header-text-color);
+    font-weight: 500; font-size: 16px; height: 40px;
   }
-  .dash-panel .el-table td.el-table__cell { height: 40px; border-bottom: 1px solid var(--dash-panel-divider); }
+  .dash-panel .el-table td.el-table__cell { height: 40px; }
+  .dash-panel .el-table--striped .el-table__body tr.el-table__row--striped > td.el-table__cell {
+    background: rgba(150, 192, 250, .03);
+  }
   .dash-panel .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell { background: var(--el-table-row-hover-bg-color); }
   .dash-panel .el-table::before { display: none; }
 
@@ -444,7 +451,7 @@
             <span class="dash-panel__title">告警列表样例</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-table :data="leftRows" size="small">
+            <el-table :data="leftRows" size="small" stripe>
               <el-table-column prop="item" label="对象"></el-table-column>
               <el-table-column prop="status" label="状态" width="90" align="center">
                 <template #default="scope">
@@ -503,7 +510,7 @@
             <span class="dash-panel__title">运行日志样例</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-table :data="logRows" size="small">
+            <el-table :data="logRows" size="small" stripe>
               <el-table-column prop="time" label="时间" width="150" class-name="col-time"></el-table-column>
               <el-table-column prop="content" label="内容" min-width="240" :show-overflow-tooltip="true"></el-table-column>
               <el-table-column prop="status" label="状态" width="90" align="center">
@@ -552,11 +559,16 @@
             <span class="dash-panel__title">待办样例</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-table :data="rightRows" size="small">
+            <el-table :data="rightRows" size="small" stripe>
               <el-table-column prop="item" label="事项"></el-table-column>
               <el-table-column prop="status" label="状态" width="90" align="center">
                 <template #default="scope">
                   <span class="dash-tag" :class="'dash-tag--' + scope.row.type">{{ scope.row.status }}</span>
+                </template>
+              </el-table-column>
+              <el-table-column label="操作" width="80" align="center">
+                <template #default>
+                  <span class="dash-link">处理</span>
                 </template>
               </el-table-column>
             </el-table>

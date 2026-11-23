@@ -124,11 +124,11 @@
 
     --el-table-bg-color: transparent;
     --el-table-tr-bg-color: transparent;
-    --el-table-header-bg-color: rgba(104, 160, 248, .08);
+    --el-table-header-bg-color: rgba(150, 192, 250, .05);
     --el-table-border-color: rgba(104, 160, 248, .12);
     --el-table-row-hover-bg-color: rgba(104, 160, 248, .12);
-    --el-table-text-color: #C0C8D0;
-    --el-table-header-text-color: #8090A0;
+    --el-table-text-color: #FFFFFF;
+    --el-table-header-text-color: rgba(255, 255, 255, .7);
   }
 
   * { box-sizing: border-box; }
@@ -344,20 +344,28 @@
 
   .chart { width: 100%; height: 100%; min-height: 0; }
 
-  .dash-panel .el-table { background: transparent; font-size: 13px; }
+  /* 表格：斑马条纹代替横线（奇数行透明、偶数行 #96C0FA 3%），行高 40px，文字 16px */
+  .dash-panel .el-table { background: transparent; font-size: 16px; }
   .dash-panel .el-table th.el-table__cell {
-    background: var(--el-table-header-bg-color); color: var(--dash-text-3);
-    font-weight: 500; font-size: 13px; height: 40px; border-bottom: 1px solid var(--dash-panel-divider);
+    background: var(--el-table-header-bg-color); color: var(--el-table-header-text-color);
+    font-weight: 500; font-size: 16px; height: 40px;
   }
-  .dash-panel .el-table td.el-table__cell { height: 40px; border-bottom: 1px solid var(--dash-panel-divider); }
+  .dash-panel .el-table td.el-table__cell { height: 40px; }
+  .dash-panel .el-table--striped .el-table__body tr.el-table__row--striped > td.el-table__cell {
+    background: rgba(150, 192, 250, .03);
+  }
   .dash-panel .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
     background: var(--el-table-row-hover-bg-color);
   }
   .dash-panel .el-table::before { display: none; }
 
-  .dash-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--dash-radius-sm); font-size: 12px; }
-  .dash-tag--success { color: #4ED9A5; background: rgba(78, 217, 165, .08); border: 1px solid rgba(78, 217, 165, .3); }
-  .dash-tag--primary { color: #68A0F8; background: rgba(104, 160, 248, .08); border: 1px solid rgba(104, 160, 248, .3); }
+  /* 操作列文字按钮：下划线、无矩形底座 */
+  .dash-link { color: #8CBCFF; text-decoration: underline; cursor: pointer; }
+
+  /* 状态标签：同色 25% 底、无描边、圆角 8px、内边距 5px 18px（高随文字自适应） */
+  .dash-tag { display: inline-flex; align-items: center; padding: 5px 18px; border-radius: var(--dash-radius-md); font-size: 12px; }
+  .dash-tag--success { color: #4ED9A5; background: rgba(78, 217, 165, .25); }
+  .dash-tag--primary { color: #68A0F8; background: rgba(104, 160, 248, .25); }
 
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-thumb { background: rgba(104, 160, 248, .35); border-radius: 2px; }
@@ -515,7 +523,7 @@
             <span class="dash-panel__title">资源列表</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-table :data="resources" size="small" :show-overflow-tooltip="true">
+            <el-table :data="resources" size="small" stripe :show-overflow-tooltip="true">
               <el-table-column prop="name" label="种类" />
               <el-table-column prop="count" label="数量" width="70" align="right" />
               <el-table-column prop="capacity" label="容量" width="100" align="right" />
@@ -529,7 +537,7 @@
             <span class="dash-panel__title">调控策略</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-table :data="strategies" size="small" :show-overflow-tooltip="true">
+            <el-table :data="strategies" size="small" stripe :show-overflow-tooltip="true">
               <el-table-column prop="time" label="执行时间" width="150" class-name="col-time" />
               <el-table-column prop="content" label="策略内容" />
               <el-table-column label="执行结果" width="90" align="center">
