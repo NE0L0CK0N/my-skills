@@ -237,7 +237,7 @@
   .home-visual { min-height: 0; }
 
   .dash-panel {
-    display: flex; flex-direction: column; min-height: 0;
+    display: flex; flex-direction: column; min-height: 0; min-width: 0;
     background: var(--dash-panel-bg); border: none;
     border-radius: var(--dash-radius-md);
     box-shadow: var(--dash-shadow-panel);
@@ -381,8 +381,8 @@
     font-weight: 500; font-size: 16px; height: 40px; border-bottom: none;
   }
   .dash-panel .el-table td.el-table__cell { height: 40px; border-bottom: none; }
-  /* 文本不折行：单元格单行展示，超出省略号截断 */
-  .dash-panel .el-table .el-table__cell .cell { white-space: nowrap; }
+  /* 文本不折行：单元格单行展示，超出省略号截断；内边距显式 12px（EP 2.9 默认 8px，须覆盖以保证列间距 ≥24px） */
+  .dash-panel .el-table .el-table__cell .cell { white-space: nowrap; padding: 0 12px; }
   /* 首末列内容距表格边缘 24px；列间距由 .cell 左右各 12px 内边距保证 ≥24px */
   .dash-panel .el-table th.el-table__cell:first-child .cell,
   .dash-panel .el-table td.el-table__cell:first-child .cell { padding-left: 24px; }
@@ -469,13 +469,13 @@
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
             <el-table :data="leftRows" size="small" stripe>
-              <el-table-column prop="item" label="对象"></el-table-column>
-              <el-table-column prop="status" label="状态" align="center">
+              <el-table-column prop="item" label="对象" min-width="132"></el-table-column>
+              <el-table-column prop="status" label="状态" min-width="108" align="center">
                 <template #default="scope">
                   <span class="dash-tag" :class="'dash-tag--' + scope.row.type">{{ scope.row.status }}</span>
                 </template>
               </el-table-column>
-              <el-table-column prop="time" label="时间" class-name="col-time"></el-table-column>
+              <el-table-column prop="time" label="时间" min-width="192" class-name="col-time"></el-table-column>
             </el-table>
           </div>
         </div>
@@ -528,9 +528,9 @@
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
             <el-table :data="logRows" size="small" stripe>
-              <el-table-column prop="time" label="时间" class-name="col-time"></el-table-column>
-              <el-table-column prop="content" label="内容" :show-overflow-tooltip="true"></el-table-column>
-              <el-table-column prop="status" label="状态" align="center">
+              <el-table-column prop="time" label="时间" min-width="192" class-name="col-time"></el-table-column>
+              <el-table-column prop="content" label="内容" min-width="240" :show-overflow-tooltip="true"></el-table-column>
+              <el-table-column prop="status" label="状态" min-width="124" align="center">
                 <template #default="scope">
                   <span class="dash-tag" :class="'dash-tag--' + scope.row.type">{{ scope.row.status }}</span>
                 </template>
@@ -577,13 +577,13 @@
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
             <el-table :data="rightRows" size="small" stripe>
-              <el-table-column prop="item" label="事项"></el-table-column>
-              <el-table-column prop="status" label="状态" align="center">
+              <el-table-column prop="item" label="事项" min-width="132"></el-table-column>
+              <el-table-column prop="status" label="状态" min-width="108" align="center">
                 <template #default="scope">
                   <span class="dash-tag" :class="'dash-tag--' + scope.row.type">{{ scope.row.status }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="操作" align="center">
+              <el-table-column label="操作" min-width="96" align="center">
                 <template #default>
                   <span class="dash-link">处理</span>
                 </template>
