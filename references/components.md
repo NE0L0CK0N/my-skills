@@ -94,6 +94,61 @@
 | 数值 | 20px / 500 / `#FFFFFF`，单位 12px 同基线 |
 | 数值变化 | 上升用 `--el-color-danger`，下降用 `--el-color-success`（电力行业惯例：涨红跌绿），带 12px 箭头 |
 
+### 变体：指标类模块卡片 · 模板一 dash-metric-card（带底部图层）
+
+与玻璃数据卡片（`dash-metric-strip`）**不是同一组件**：玻璃数据卡片是独立模块卡片（80px 高、渐变描边、blur 200），模板一是**面板内**的指标单元（带 8px 圆角底部图层），用于面板 body 内 2×2 / 自适应网格布局。样例页为工作区 `home-template.html` 左列底部面板。
+
+```html
+<div class="dash-metric-cards">
+  <div class="dash-metric-card">
+    <img src="icons/metric-base.svg" alt="" />
+    <div class="dash-metric-card__text">
+      <div class="dash-metric-card__label">自平衡率</div>
+      <div class="dash-metric-card__value">97<span class="dash-metric-card__unit">%</span></div>
+    </div>
+  </div>
+</div>
+```
+
+| 项 | 值 |
+|---|---|
+| 容器 `.dash-metric-cards` | `display: grid`，按面板 body 大小自适应等分（如 `repeat(2, minmax(0,1fr))`），间距 12px；单个单元高度控制在 **44–80px** |
+| 底部图层 | 单元 `::before`，`inset: 0`（上下左右边距 0）、圆角 `8px`、填充 `rgba(150, 192, 250, .05)`（`#96C0FA` 5% 不透明度） |
+| 带底座图标 | 引用 `assets/icons/metric-base.svg`，随单元高度自适应：`clamp(32px, calc(100% - 24px), 48px)`（32–48px）；与单元左边距 **16px**，上下边距默认 12px（自适应落在 8–16px） |
+| 名称 | 16px `#FFFFFF` 100% |
+| 数值 | 20px / 500 / `#8CBCFF` 100%（数字字体 `--dash-font-numeric`），**单位不与数值分行**：单位 16px `#FFFFFF` 70%，与数值同行内联、间距 2px |
+| 文字行距 | 名称行与「数值+单位」行间距**随图标大小自适应，上限 4px、下限 0px**；文字块高度与图标等高、整体垂直居中，目测总高与图标高度相当 |
+
+```css
+.dash-metric-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(44px, 80px)); gap: 12px; height: 100%; min-height: 0; }
+.dash-metric-card {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  padding-left: 16px; min-width: 0; min-height: 44px;
+}
+.dash-metric-card::before {
+  content: ""; position: absolute; inset: 0;
+  border-radius: 8px;
+  background: rgba(150, 192, 250, .05);
+  pointer-events: none;
+}
+.dash-metric-card > img {
+  position: relative;
+  height: clamp(32px, calc(100% - 24px), 48px); /* 图标随单元高度自适应，上下边距默认 12px（8–16px） */
+  width: auto; flex: 0 0 auto; align-self: center;
+}
+.dash-metric-card__text {
+  position: relative; min-width: 0;
+  height: clamp(32px, calc(100% - 24px), 48px); /* 与图标等高 */
+  display: flex; flex-direction: column; justify-content: center;
+  /* 名称行与「数值+单位」行间距：随图标大小自适应，上限 4px、下限 0px */
+  row-gap: clamp(0px, calc((100% - 36px) / 2), 4px);
+}
+.dash-metric-card__label { font-size: 16px; line-height: 1; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dash-metric-card__value { font-size: 20px; line-height: 1; font-weight: 500; color: #8CBCFF; font-family: var(--dash-font-numeric); white-space: nowrap; }
+.dash-metric-card__unit { font-size: 16px; line-height: 1; color: rgba(255, 255, 255, .7); margin-left: 2px; }
+```
+
 ## 3. 状态徽标 tag
 
 统一使用 `el-tag`，`effect="plain"`，只改颜色。
