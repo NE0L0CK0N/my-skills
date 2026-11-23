@@ -178,6 +178,7 @@
 | 斑马纹 | 开启 |
 | 表格文字 | 16px；正文 `#FFFFFF` 100%（`--el-table-text-color: #FFFFFF`） |
 | 文本折行 | 不折行——单元格文本单行展示，超出以省略号截断（长文本配 `show-overflow-tooltip`） |
+| 变量作用域 | EP 2.x 把 `--el-table-*` 变量定义在 `.el-table` 类上，写在 `:root` 的赋值不生效；须在 `.dash-panel .el-table` 上重新赋值，并在 th/td 上显式 `border-bottom: none` 去横线 |
 | 排序图标 | 12px `#5C6B82` |
 | 操作列 | 表头「操作」；文字按钮带下划线、无矩形底座（无背景/描边），`#8CBCFF` 100%（`.dash-link`） |
 | 空态 | 居中 12px `#5C6B82` |

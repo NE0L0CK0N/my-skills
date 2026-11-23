@@ -344,13 +344,21 @@
 
   .chart { width: 100%; height: 100%; min-height: 0; }
 
-  /* 表格：斑马条纹代替横线（奇数行透明、偶数行 #96C0FA 3%），行高 40px，文字 16px */
-  .dash-panel .el-table { background: transparent; font-size: 16px; }
+  /* 表格：斑马条纹代替横线（奇数行透明、偶数行 #96C0FA 3%），行高 40px，文字 16px。
+     注意：EP 2.x 把 --el-table-* 变量定义在 .el-table 类上，:root 里的赋值不会生效，
+     必须在 .dash-panel .el-table 上重新赋值才能覆盖 */
+  .dash-panel .el-table {
+    background: transparent; font-size: 16px; color: #FFFFFF;
+    --el-table-header-bg-color: rgba(150, 192, 250, .05);
+    --el-table-header-text-color: rgba(255, 255, 255, .7);
+    --el-table-text-color: #FFFFFF;
+    --el-table-row-hover-bg-color: rgba(104, 160, 248, .12);
+  }
   .dash-panel .el-table th.el-table__cell {
     background: var(--el-table-header-bg-color); color: var(--el-table-header-text-color);
-    font-weight: 500; font-size: 16px; height: 40px;
+    font-weight: 500; font-size: 16px; height: 40px; border-bottom: none;
   }
-  .dash-panel .el-table td.el-table__cell { height: 40px; }
+  .dash-panel .el-table td.el-table__cell { height: 40px; border-bottom: none; }
   /* 文本不折行：单元格单行展示，超出省略号截断 */
   .dash-panel .el-table .el-table__cell .cell { white-space: nowrap; }
   .dash-panel .el-table--striped .el-table__body tr.el-table__row--striped > td.el-table__cell {
