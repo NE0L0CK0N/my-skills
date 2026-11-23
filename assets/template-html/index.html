@@ -361,6 +361,11 @@
   .dash-panel .el-table td.el-table__cell { height: 40px; border-bottom: none; }
   /* 文本不折行：单元格单行展示，超出省略号截断 */
   .dash-panel .el-table .el-table__cell .cell { white-space: nowrap; }
+  /* 首末列内容距表格边缘 24px；列间距由 .cell 左右各 12px 内边距保证 ≥24px */
+  .dash-panel .el-table th.el-table__cell:first-child .cell,
+  .dash-panel .el-table td.el-table__cell:first-child .cell { padding-left: 24px; }
+  .dash-panel .el-table th.el-table__cell:last-child .cell,
+  .dash-panel .el-table td.el-table__cell:last-child .cell { padding-right: 24px; }
   .dash-panel .el-table--striped .el-table__body tr.el-table__row--striped > td.el-table__cell {
     background: rgba(150, 192, 250, .03);
   }
@@ -538,8 +543,8 @@
           <div class="dash-panel__body dash-panel__body--scroll">
             <el-table :data="resources" size="small" stripe :show-overflow-tooltip="true">
               <el-table-column prop="name" label="种类" />
-              <el-table-column prop="count" label="数量" width="70" align="right" />
-              <el-table-column prop="capacity" label="容量" width="100" align="right" />
+              <el-table-column prop="count" label="数量" align="right" />
+              <el-table-column prop="capacity" label="容量" align="right" />
             </el-table>
           </div>
         </div>
@@ -551,9 +556,9 @@
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
             <el-table :data="strategies" size="small" stripe :show-overflow-tooltip="true">
-              <el-table-column prop="time" label="执行时间" width="150" class-name="col-time" />
+              <el-table-column prop="time" label="执行时间" class-name="col-time" />
               <el-table-column prop="content" label="策略内容" />
-              <el-table-column label="执行结果" width="90" align="center">
+              <el-table-column label="执行结果" align="center">
                 <template #default>
                   <span class="dash-tag dash-tag--success">成功</span>
                 </template>
