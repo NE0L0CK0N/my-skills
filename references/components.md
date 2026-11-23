@@ -19,7 +19,8 @@
 | 背景 | `--dash-panel-bg: rgba(5, 14, 26, .18)`（#050E1A、不透明度 18%）；**背景模糊特效 `backdrop-filter: blur(25px)`** |
 | 外阴影 | `--dash-shadow-panel: 4px 4px 40px rgba(200, 210, 250, .01)`（#C8D2FA、1% 不透明度，X=4、Y=4、模糊=40） |
 | 编组布局 | 卡片编组自适应界面：距界面上缘 178px、左右及下各 28px（`.dash-main` 内边距 `26px 28px 28px`，上 26px 补足 96+56=152 的头部+工具条）；卡片间距上下左右均 16px（`.dash-main` 与 `.dash-col` 的 `gap: 16px`） |
-| body 与卡片边缘间距 | `.dash-panel__body { padding: 0 20px 16px }`——内容距卡片**上缘 60px**（标题区 60px + body 上内边距 0）、下 16px、左右 20px |
+| body 与卡片边缘间距 | `.dash-panel__body { padding: 0 20px 16px }`——内容距卡片**上缘 60px**（标题区 60px + body 上内边距 0）、下 16px、左右 20px；**玻璃数据卡片除外**（变体 body `padding: 12px 0`，以变体节为准）；曲线图表面板用 `--flush` 豁免（图表填满 body，见「图表容器」） |
+| body 内指标网格间距 | `.dash-panel__body` 内的 `.dash-metrics` 网格间距（gap）为 **12px**（上下左右均 12px）；玻璃数据卡片除外（其 `.dash-metrics` 为 flex 等分横排，见变体节） |
 | 标题图标 | 必须引用 `assets/icons/panel-ring.svg`（40×40 帧），绝对定位于面板左上角 `(7, 10)`（随标题区 60px 重新居中）；禁止用 CSS 画圆替代 |
 | 标题区高度 | 60px（由图标帧 10 + 40 + 10 推得）；标题区高 = body 内容距卡片上缘的距离（body `padding-top: 0`） |
 | 标题 | 20px / 500 / `#FFFFFF`，左缘距面板 48px（紧跟图标帧之后），垂直居中于标题区并**视觉居中于左侧圆环图标**（`translateY(-1px)` 补偿思源黑体度量偏下，圆环几何中心 = 标题区中心 32px） |
@@ -238,11 +239,22 @@
 ## 10. 图表容器
 
 - 统一用 ECharts，容器 `height: 100%`，`background: transparent`
-- 坐标轴线 `rgba(104,160,248,.12)`，刻度文字 12px `#5C6B82`
-- 网格线只保留横向，虚线 `4 4`
-- 图例置右上，色块 8×8，文字 12px
+- **曲线图表主体填满面板 body**：body 用 `.dash-panel__body--flush { padding: 0 }`，ECharts `grid: { left: 0, right: 0, top: 0, bottom: 0, containLabel: true }`（上下左右边距均为 0）
+- **图例**（`.dash-legend--chart` + `.dash-panel__extra--legend`）：靠右固定，**距模块卡片右边 20px、上边 24px**，图例间距 **24px**；色块 **10×10px 矩形、圆角 2px**；说明文字 **14px `#FFFFFF` 70%**，与色块间距 **8px**。给曲线面板的图例专用修饰类，不影响通用图例/环图图例
+- **坐标轴**：横/纵刻度文字 **14px `#FFFFFF` 70%**，`axisLabel.margin: 8`（字体距图表基线 8px）
+- **零刻度基线**（`xAxis.axisLine`）`#FFFFFF` 70%；其余横向网格线 `rgba(255, 255, 255, .15)`、虚线（只保留横向）
 - 面积图渐变：`rgba(色, .35) → rgba(色, .02)`
 - Tooltip：底 `#0B2344`，描边 `rgba(104,160,248,.3)`，文字 12px
+
+```js
+// 曲线图表 option 关键项（样例：工作区 home-template.html）
+const AXIS_TEXT = 'rgba(255, 255, 255, .7)';
+const AXIS_BASELINE = 'rgba(255, 255, 255, .7)';
+const AXIS_GRID = 'rgba(255, 255, 255, .15)';
+grid: { left: 0, right: 0, top: 0, bottom: 0, containLabel: true },
+xAxis: { axisLine: { lineStyle: { color: AXIS_BASELINE } }, axisLabel: { color: AXIS_TEXT, fontSize: 14, margin: 8 } },
+yAxis: { splitLine: { lineStyle: { color: AXIS_GRID, type: 'dashed' } }, axisLabel: { color: AXIS_TEXT, fontSize: 14, margin: 8 } },
+```
 
 ## 11. 定制静态资源（assets/icons/）
 
