@@ -625,14 +625,15 @@
           { label: '消纳率', value: 99, unit: '%' },
           { label: '弃电率', value: 2, unit: '%' }
         ],
+        /* 表格样例：未指明具体内容时，状态标签默认仅用 primary / success 两种（Skill 规范，见 layout-rules.md 第 10 节） */
         leftRows: [
           { item: '1 号变压器', status: '正常', type: 'success', time: '2026-01-01 08:00:00' },
-          { item: '2 号变压器', status: '越限', type: 'warning', time: '2026-01-01 09:30:00' },
-          { item: '通信网关', status: '异常', type: 'primary', time: '2026-01-01 10:12:00' }
+          { item: '2 号变压器', status: '运行', type: 'primary', time: '2026-01-01 09:30:00' },
+          { item: '通信网关', status: '达标', type: 'success', time: '2026-01-01 10:12:00' }
         ],
         rightRows: [
           { item: '月度巡视报告', status: '进行中', type: 'primary' },
-          { item: '缺陷工单 #21', status: '待处置', type: 'warning' },
+          { item: '缺陷工单 #21', status: '待启动', type: 'primary' },
           { item: '电池烟感复检', status: '已完成', type: 'success' }
         ],
         deviceRows: [
@@ -642,9 +643,9 @@
           { item: '直流屏', status: '告警', type: 'warning' }
         ],
         logRows: [
-          { time: '2026-01-01 06:53:00', content: 'A 相温度 92℃ 越上限 88℃', status: '越限', type: 'warning' },
-          { time: '2026-01-01 06:55:00', content: '电池烟感信号被触发', status: '事故', type: 'danger' },
-          { time: '2026-01-01 07:20:00', content: '通信中断 15 分钟后恢复', status: '异常', type: 'primary' }
+          { time: '2026-01-01 06:53:00', content: 'A 相温度 92℃ 越上限 88℃', status: '进行中', type: 'primary' },
+          { time: '2026-01-01 06:55:00', content: '电池烟感信号被触发', status: '已执行', type: 'success' },
+          { time: '2026-01-01 07:20:00', content: '通信中断 15 分钟后恢复', status: '正常', type: 'success' }
         ]
       };
     },
