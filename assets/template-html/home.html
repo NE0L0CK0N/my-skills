@@ -262,12 +262,12 @@
   .dash-legend--chart .dash-legend__swatch { width: 10px; height: 10px; flex: 0 0 10px; }
   .dash-panel__extra--legend { position: absolute; right: 20px; top: 24px; margin-left: 0; gap: 24px; }
 
-  /* 饼状图（南丁格尔玫瑰图）模块：dash-metrics 一排两列等分 .dash-panel__body（容器占满 body，左右各 1/2）——
-     左列饼图居中（单元上下内边距 16px，radius 70% 随短边自适应）、右列图例靠左竖排（项距 24px，样式沿用曲线图例规范） */
+  /* 环状图模块：dash-metrics 一排两列等分 .dash-panel__body（容器占满 body，左右各 1/2）——
+     左列环图居中（单元上下内边距 16px，外径随短边自适应）、右列图例靠左竖排（项距 4–16px 随环图大小自适应，样式沿用曲线图例规范） */
   .dash-metrics.dash-metrics--pie { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100%; min-height: 0; }
   .dash-metric-chart { display: flex; align-items: center; justify-content: center; padding: 16px 0; min-height: 0; }
   .dash-metric-chart .chart { width: 100%; height: 100%; }
-  .dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; min-width: 0; }
+  .dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(4px, calc((100% - 84px) / 3), 16px); min-width: 0; }
 
   /* 玻璃数据卡片 dash-metric-strip：无标题区，渐变填充 + 1px 渐变描边 + blur(200px)，
      body 上下 12 / 左右 0，dash-metrics 按长度自适应等分、内容靠左（距 .dash-metric 左 32px）+ 左侧 56px 底座图标，
@@ -712,7 +712,10 @@
       this.clockTimer = setInterval(this.tickClock, 1000);
       // el-table 在容器布局完成前初始化会塌陷列宽，挂载后强制重排
       this.$nextTick(() => { if (this.$refs.demoTable) this.$refs.demoTable.doLayout(); });
-      setTimeout(() => { if (this.$refs.demoTable) this.$refs.demoTable.doLayout(); }, 300);
+      setTimeout(() => {
+        if (this.$refs.demoTable) this.$refs.demoTable.doLayout();
+        if (this.fitRing) this.fitRing();  // 布局稳定后重算环状图外径与间隙
+      }, 300);
 
       const hours = Array.from({ length: 25 }, (_, i) => i + ':00');
       const wave = (base, amp, phase) =>
@@ -737,20 +740,21 @@
 
       const ringEl = document.getElementById('donut-demo');
       const ringInst = echarts.init(ringEl);
+      const ringPalette = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
       this.fitRing = () => {
         const outer = Math.max(Math.min(ringEl.clientWidth, ringEl.clientHeight) / 2, 0);
-        ringInst.setOption({ series: [{ radius: [Math.max(outer - 20, 0), outer] }] });
+        ringInst.setOption({ series: [{ radius: [Math.max(outer - 20, 0), outer], padAngle: outer ? Math.min(4 / outer * 180 / Math.PI, 30) : 0 }] });
       };
       ringInst.setOption({
         tooltip: { backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 } },
         series: [{
           type: 'pie', radius: [0, 0], center: ['50%', '50%'],
-          itemStyle: { borderRadius: 4, borderWidth: 4, borderColor: 'transparent' }, label: { show: false },
+          itemStyle: { borderRadius: 4 }, label: { show: false },
           data: [
-            { value: 12, itemStyle: { color: '#68A0F8' } },
-            { value: 3, itemStyle: { color: '#76D7CF' } },
-            { value: 2, itemStyle: { color: '#79F0D3' } },
-            { value: 1, itemStyle: { color: '#6C7DED' } }
+            { value: 12, itemStyle: { color: ringPalette[0] } },
+            { value: 3, itemStyle: { color: ringPalette[1] } },
+            { value: 2, itemStyle: { color: ringPalette[2] } },
+            { value: 1, itemStyle: { color: ringPalette[3] } }
           ]
         }]
       });
