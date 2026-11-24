@@ -262,6 +262,13 @@
   .dash-legend--chart .dash-legend__swatch { width: 10px; height: 10px; flex: 0 0 10px; }
   .dash-panel__extra--legend { position: absolute; right: 20px; top: 24px; margin-left: 0; gap: 24px; }
 
+  /* 饼状图（南丁格尔玫瑰图）模块：dash-metrics 一排两列——
+     左列饼图居中（单元上下内边距 16px，radius 70% 随短边自适应）、右列图例靠左竖排（项距 24px，样式沿用曲线图例规范） */
+  .dash-metrics--pie { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100%; min-height: 0; }
+  .dash-metric-chart { display: flex; align-items: center; justify-content: center; padding: 16px 0; min-height: 0; }
+  .dash-metric-chart .chart { width: 100%; height: 100%; }
+  .dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; min-width: 0; }
+
   /* 玻璃数据卡片 dash-metric-strip：无标题区，渐变填充 + 1px 渐变描边 + blur(200px)，
      body 上下 12 / 左右 0，dash-metrics 按长度自适应等分、内容靠左（距 .dash-metric 左 32px）+ 左侧 56px 底座图标，
      交接处 36px 高白 35% 分割线（指标过多时按规范改 el-carousel 轮播） */
@@ -558,12 +565,14 @@
             <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
             <span class="dash-panel__title">占比样例</span>
           </div>
-          <div class="dash-panel__body" style="display: flex; align-items: center; gap: 16px;">
-            <div class="chart" style="width: 130px; height: 130px; flex: 0 0 130px;" id="donut-demo"></div>
-            <div style="display: grid; gap: 8px; font-size: 12px; color: var(--dash-text-3); min-width: 0;">
-              <div style="display: flex; align-items: center; gap: 6px;"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常<b style="color: var(--dash-text-2); font-weight: 400; margin-left: auto;">12</b></div>
-              <div style="display: flex; align-items: center; gap: 6px;"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警<b style="color: var(--dash-text-2); font-weight: 400; margin-left: auto;">3</b></div>
-              <div style="display: flex; align-items: center; gap: 6px;"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线<b style="color: var(--dash-text-2); font-weight: 400; margin-left: auto;">1</b></div>
+          <div class="dash-panel__body" style="height: 160px;">
+            <div class="dash-metrics dash-metrics--pie">
+              <div class="dash-metric-chart"><div class="chart" id="donut-demo"></div></div>
+              <div class="dash-metric-legend">
+                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常</span>
+                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警</span>
+                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线</span>
+              </div>
             </div>
           </div>
         </div>
@@ -726,9 +735,10 @@
       });
 
       echarts.init(document.getElementById('donut-demo')).setOption({
+        tooltip: { backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 } },
         series: [{
-          type: 'pie', radius: ['62%', '82%'], center: ['50%', '50%'],
-          itemStyle: { borderColor: 'transparent', borderWidth: 2 }, label: { show: false },
+          type: 'pie', roseType: 'radius', radius: '70%', center: ['50%', '50%'],
+          itemStyle: { borderWidth: 4, borderColor: 'transparent' }, label: { show: false },
           data: [
             { value: 12, itemStyle: { color: '#68A0F8' } },
             { value: 3, itemStyle: { color: '#76D7CF' } },
