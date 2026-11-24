@@ -743,7 +743,7 @@
       const ringInst = echarts.init(ringEl);
       const ringPalette = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
       this.fitRing = () => {
-        const outer = Math.max(Math.min(ringEl.clientWidth, ringEl.clientHeight) / 2, 0);
+        const outer = Math.min(Math.min(ringEl.clientWidth, ringEl.clientHeight) / 2, 90);
         ringInst.setOption({ series: [{ radius: [Math.max(outer - 20, 0), outer], padAngle: outer ? Math.min(4 / outer * 180 / Math.PI, 30) : 0 }] });
       };
       ringInst.setOption({
