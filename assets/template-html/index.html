@@ -382,8 +382,10 @@
   .dash-tag--success { color: #79F2D4; background: rgba(121, 242, 212, .25); }
   .dash-tag--primary { color: #8CBCFF; background: rgba(105, 165, 250, .25); }
 
-  /* 表格内标签约束：一色一状态（同色必须同文本）；等宽取表内最长标签（min-width 统一，3 字 84px、更长按 36px+字数×16px 增大），文字居中、上下行对齐 */
+  /* 表格内标签约束：一色一状态（同色必须同文本）；等宽取本表最长标签（3 字 84px、2 字 68px），文字居中、上下行对齐；
+     作用域为单个表格，各表格独立取宽、互不跟随 */
   .dash-panel .el-table .dash-tag { min-width: 84px; justify-content: center; }
+  .dash-panel .el-table td.col-status .dash-tag { min-width: 68px; } /* 2 字文本表格（如告警列表样例） */
 
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-thumb { background: rgba(104, 160, 248, .35); border-radius: 2px; }
@@ -558,7 +560,7 @@
             <el-table :data="strategies" size="small" stripe :show-overflow-tooltip="true">
               <el-table-column prop="time" label="执行时间" min-width="192" class-name="col-time" />
               <el-table-column prop="content" label="策略内容" min-width="200" />
-              <el-table-column label="执行结果" min-width="108" align="center">
+              <el-table-column label="执行结果" min-width="108" align="center" class-name="col-status">
                 <template #default>
                   <span class="dash-tag dash-tag--success">成功</span>
                 </template>

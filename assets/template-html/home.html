@@ -369,8 +369,10 @@
   .dash-tag--danger  { color: #F26193; background: rgba(217, 76, 125, .25); }
   .dash-tag--info    { color: #FFFFFF; background: rgba(255, 255, 255, .20); }
 
-  /* 表格内标签约束：一色一状态（同色必须同文本）；等宽取表内最长标签（min-width 统一，3 字 84px、更长按 36px+字数×16px 增大），文字居中、上下行对齐 */
+  /* 表格内标签约束：一色一状态（同色必须同文本）；等宽取本表最长标签（3 字 84px、2 字 68px），文字居中、上下行对齐；
+     作用域为单个表格，各表格独立取宽、互不跟随 */
   .dash-panel .el-table .dash-tag { min-width: 84px; justify-content: center; }
+  .dash-panel .el-table td.col-status .dash-tag { min-width: 68px; } /* 2 字文本表格（如告警列表样例） */
 
   /* 操作列文字按钮：下划线、无矩形底座 */
   .dash-link { color: #8CBCFF; text-decoration: underline; cursor: pointer; }
@@ -479,7 +481,7 @@
           <div class="dash-panel__body dash-panel__body--scroll">
             <el-table :data="leftRows" size="small" stripe>
               <el-table-column prop="item" label="对象" min-width="132"></el-table-column>
-              <el-table-column prop="status" label="状态" min-width="108" align="center">
+              <el-table-column prop="status" label="状态" min-width="108" align="center" class-name="col-status">
                 <template #default="scope">
                   <span class="dash-tag" :class="'dash-tag--' + scope.row.type">{{ scope.row.status }}</span>
                 </template>
