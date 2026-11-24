@@ -292,7 +292,7 @@
 
 - 统一用 ECharts，容器 `height: 100%`，`background: transparent`
 - **曲线图表主体填满 body 内的 `.dash-metrics`**：`.dash-panel__body` 遵循模块卡片布局规范（距卡片上缘 60px、下 16px、左右 20px，不做豁免）；`.dash-metrics` 遵循第 1 节规范（网格间距 12px），曲线场景取单列 `grid-template-columns: minmax(0, 1fr)`、`height: 100%`，图表作为网格单元 `width/height: 100%` 填满；ECharts `grid: { left: 0, right: 0, top: 10, bottom: 0, containLabel: true }`（绘图区左右下边距 0；**顶部须预留 10px ≈ 最高刻度标签半高**——`top: 0` 时 y 轴最大值标签以顶部刻度线为中心，文字上半会被容器裁切，如「100」显示不全）
-- **图例**（`.dash-legend--chart` + `.dash-panel__extra--legend`）：靠右固定，**距模块卡片右边 20px、上边 24px**，图例间距 **24px**；色块 **10×10px 矩形、圆角 2px**；说明文字 **14px `#FFFFFF` 70%**，与色块间距 **8px**。给曲线面板的图例专用修饰类，不影响通用图例/环图图例
+- **图例**（`.dash-legend--chart` + `.dash-panel__extra--legend`）：靠右固定，**距模块卡片右边 20px、上边 24px**，图例间距 **24px**；色块 **14×14px 矩形、圆角 2px**；说明文字 **14px `#FFFFFF` 70%**，与色块间距 **8px**。给曲线面板的图例专用修饰类，不影响通用图例/环图图例
 - **坐标轴**：横/纵刻度文字 **14px `#FFFFFF` 70%**，`axisLabel.margin: 8`（字体距图表基线 8px）
 - **零刻度基线**（`xAxis.axisLine`）`#FFFFFF` 70%；其余横向刻度基线（`yAxis.splitLine`，只保留横向）为**直线（实线）** `rgba(255, 255, 255, .15)`，不加虚线样式
 - 面积图渐变：`rgba(色, .35) → rgba(色, .02)`
@@ -310,11 +310,11 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 
 ### 变体：环状图（pie 圆环，替代原饼状图/玫瑰图规范）
 
-- **图型**：ECharts 标准饼图的环形形态（**不用 `roseType`**）；**环粗默认 20px**（内半径 = 外半径 − 20px）；扇区**圆角 4px**（`itemStyle.borderRadius: 4`）；扇区间隙 **4px**——用 `padAngle` 动态计算（`4 / 外半径` 弧度换算为角度，随外径重算）；**弃用 `borderWidth` 透明描边方案**（相邻扇区绘制覆盖，不产生可见间隙）；配色**引用 `--chart-1…n` Token**（`design-tokens.md` 第 6 节；ECharts 不解析 CSS 变量，须 `getComputedStyle` 读取后传入，禁止硬编码 hex），样例取 **4 个向量**
-- **外径自适应**：环外径随所在容器自适应，与容器**上下边距 16px**——外半径 = `min(容器宽, 容器高 − 32px) / 2`。因环粗固定 20px、边距固定 16px，`radius` 无法用百分比同时表达，**须以像素动态计算**，并在初始化与 `window.resize` 后重算
+- **图型**：ECharts 标准饼图的环形形态（**不用 `roseType`**）；**环粗默认 20px**（内半径 = 外半径 − 20px）；扇区**圆角 2px**（`itemStyle.borderRadius: 2`）；扇区间隙 **4px**——用 `padAngle` 动态计算（`4 / 外半径` 弧度换算为角度，随外径重算）；**弃用 `borderWidth` 透明描边方案**（相邻扇区绘制覆盖，不产生可见间隙）；配色**引用 `--chart-1…n` Token**（`design-tokens.md` 第 6 节；ECharts 不解析 CSS 变量，须 `getComputedStyle` 读取后传入，禁止硬编码 hex），样例取 **4 个向量**
+- **外径自适应**：环外径随所在容器自适应，与容器**上下边距 12px**——外半径 = `min(容器宽, 容器高 − 24px) / 2`。因环粗固定 20px、边距固定 12px，`radius` 无法用百分比同时表达，**须以像素动态计算**，并在初始化与 `window.resize` 后重算
 - **模块卡片布局**：`.dash-metrics` 取**一排两列的等分网格**，直接对 `.dash-panel__body` 等分——容器 `width/height: 100%` 占满 body，`grid-template-columns: repeat(2, minmax(0, 1fr))` 左右两列各占 body 宽度的 **1/2**，`gap: 12px`；左图为环图单元、右列为图例单元：
   - **环图单元**（`.dash-metric-chart`）：环图**居中**布置（`center: ['50%', '50%']`）；单元上下内边距 **16px**（配合动态外半径，精确保证上下各 16px）；
-  - **图例单元**（`.dash-metric-legend`）：图例组合**靠左**布置、整体垂直居中，竖排排列、**图例项间距随环状图大小自适应，范围 4–16px**（`gap: clamp(4px, calc((100% - 84px) / 3), 16px)`，84px ≈ 4 个图例项高度）；样式沿用曲线图表图例规范（`.dash-legend--chart`：色块 10×10px 矩形、圆角 2px，说明文字 14px `#FFFFFF` 70%，文字与色块间距 8px）
+  - **图例单元**（`.dash-metric-legend`）：图例组合**靠左**布置、整体垂直居中，竖排排列、**图例项间距随环状图大小自适应，范围 4–16px**（`gap: clamp(4px, calc((100% - 84px) / 3), 16px)`，84px ≈ 4 个图例项高度）；样式沿用曲线图表图例规范（`.dash-legend--chart`：色块 14×14px 矩形、圆角 2px，说明文字 14px `#FFFFFF` 70%，文字与色块间距 8px）
 - Tooltip、容器透明等其余项沿用第 10 节通用规则
 
 ```html
@@ -331,13 +331,13 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 
 ```css
 .dash-metrics.dash-metrics--pie { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100%; min-height: 0; }
-.dash-metric-chart { display: flex; align-items: center; justify-content: center; padding: 16px 0; min-height: 0; }
+.dash-metric-chart { display: flex; align-items: center; justify-content: center; padding: 12px 0; min-height: 0; }
 .dash-metric-chart .chart { width: 100%; height: 100%; }
 .dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(4px, calc((100% - 84px) / 3), 16px); min-width: 0; }
 ```
 
 ```js
-// 环状图 option 关键项（radius/padAngle 动态计算：外径随容器自适应、环粗 20px、扇区间隙 4px、上下边距 16px 由单元内边距保证）
+// 环状图 option 关键项（radius/padAngle 动态计算：外径随容器自适应、环粗 20px、扇区间隙 4px、上下边距 12px 由单元内边距保证）
 const el = document.getElementById('pie-demo');
 const inst = echarts.init(el);
 const palette = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
@@ -350,7 +350,7 @@ inst.setOption({
     type: 'pie',
     radius: [0, 0],
     center: ['50%', '50%'],
-    itemStyle: { borderRadius: 4 },  // 扇区圆角 4px（间隙由 padAngle 提供）
+    itemStyle: { borderRadius: 2 },  // 扇区圆角 2px（间隙由 padAngle 提供）
     label: { show: false },
     data: [ /* 4 个向量，颜色取 palette（--chart-1…n 顺序） */ ]
   }]

@@ -64,10 +64,11 @@
     /* 数字字体：与默认字体一致（思源黑体），独立 Token 便于日后单独替换数字字体 */
     --dash-font-numeric: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
 
-    --chart-1: #68A0F8;
-    --chart-2: #76D7CF;
-    --chart-3: #79F0D3;
-    --chart-4: #6C7DED;
+    --chart-1: #69A5FA;
+    --chart-2: #79F2D4;
+    --chart-3: #6D7FF2;
+    --chart-4: #62DCF5;
+    --chart-5: #8E6DF2;
 
     --dash-text-1: #FFFFFF;
     --dash-text-2: #C0C8D0;
@@ -691,16 +692,16 @@
 
       echarts.init(document.getElementById('chart-forecast')).setOption(
         baseOption(hours, [
-          areaSeries('发电预测', '#76D7CF', wave(40, 22, 2)),
-          areaSeries('负荷预测', '#68A0F8', wave(58, 26, -3))
+          areaSeries('发电预测', '#79F2D4', wave(40, 22, 2)),
+          areaSeries('负荷预测', '#69A5FA', wave(58, 26, -3))
         ])
       );
 
       echarts.init(document.getElementById('chart-plan')).setOption(
         baseOption(hours, [
-          areaSeries('储能计划', '#79F0D3', wave(30, 16, 4)),
-          areaSeries('发电计划', '#68A0F8', wave(55, 24, 0)),
-          areaSeries('用电计划', '#6C7DED', wave(45, 20, 6))
+          areaSeries('储能计划', '#6D7FF2', wave(30, 16, 4)),
+          areaSeries('发电计划', '#69A5FA', wave(55, 24, 0)),
+          areaSeries('用电计划', '#62DCF5', wave(45, 20, 6))
         ])
       );
 
@@ -719,15 +720,15 @@
       };
 
       donut('donut-supply', [
-        { value: 20, itemStyle: { color: '#68A0F8' } },
-        { value: 20, itemStyle: { color: '#76D7CF' } },
-        { value: 20, itemStyle: { color: '#79F0D3' } },
-        { value: 40, itemStyle: { color: '#6C7DED' } }
+        { value: 20, itemStyle: { color: '#69A5FA' } },
+        { value: 20, itemStyle: { color: '#79F2D4' } },
+        { value: 20, itemStyle: { color: '#6D7FF2' } },
+        { value: 40, itemStyle: { color: '#62DCF5' } }
       ]);
       donut('donut-load', [
-        { value: 20, itemStyle: { color: '#76D7CF' } },
-        { value: 40, itemStyle: { color: '#68A0F8' } },
-        { value: 40, itemStyle: { color: '#6C7DED' } }
+        { value: 20, itemStyle: { color: '#79F2D4' } },
+        { value: 40, itemStyle: { color: '#69A5FA' } },
+        { value: 40, itemStyle: { color: '#62DCF5' } }
       ]);
 
       window.addEventListener('resize', () => {
