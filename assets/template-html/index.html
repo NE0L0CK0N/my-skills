@@ -377,13 +377,13 @@
   /* 操作列文字按钮：下划线、无矩形底座 */
   .dash-link { color: #8CBCFF; text-decoration: underline; cursor: pointer; }
 
-  /* 状态标签：25% 同色底、无描边、圆角 8px、内边距 3px 18px（高随文字自适应）；专用色板 */
-  .dash-tag { display: inline-flex; align-items: center; padding: 3px 18px; border-radius: var(--dash-radius-md); font-size: 16px; line-height: 1; vertical-align: middle; }
+  /* 状态标签：25% 同色底、无描边、圆角 8px、上下 5px 左右 18px（实现为 4px/6px，光学修正中文字体墨迹偏下 1px）；专用色板 */
+  .dash-tag { display: inline-flex; align-items: center; padding: 4px 18px 6px; border-radius: var(--dash-radius-md); font-size: 16px; line-height: 1; vertical-align: middle; }
   .dash-tag--success { color: #79F2D4; background: rgba(121, 242, 212, .25); }
   .dash-tag--primary { color: #8CBCFF; background: rgba(105, 165, 250, .25); }
 
-  /* 表格内标签约束：一色一状态（同色必须同文本）；统一 84px 等宽居中，上下行对齐 */
-  .dash-panel .el-table .dash-tag { width: 84px; justify-content: center; }
+  /* 表格内标签约束：一色一状态（同色必须同文本）；等宽取表内最长标签（min-width 统一，3 字 84px、更长按 36px+字数×16px 增大），文字居中、上下行对齐 */
+  .dash-panel .el-table .dash-tag { min-width: 84px; justify-content: center; }
 
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-thumb { background: rgba(104, 160, 248, .35); border-radius: 2px; }
