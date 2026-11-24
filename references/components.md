@@ -308,6 +308,43 @@ xAxis: { axisLine: { lineStyle: { color: AXIS_BASELINE } }, axisLabel: { color: 
 yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXIS_TEXT, fontSize: 14, margin: 8 } },
 ```
 
+### 变体：饼状图 · 南丁格尔玫瑰图（pie + roseType）
+
+- **图型**：ECharts 基础南丁格尔玫瑰图（`roseType: 'radius'`）；扇区间隙 **4px**（`itemStyle: { borderWidth: 4, borderColor: 'transparent' }`）；配色按 `--chart-1…n` 顺序取用（`design-tokens.md` 第 6 节图面色板）
+- **模块卡片布局**：`.dash-metrics` 取**一排两列**网格（`grid-template-columns: repeat(2, minmax(0, 1fr))`、`gap: 12px`、`height: 100%`），左列为饼图单元、右列为图例单元：
+  - **饼图单元**（`.dash-metric-chart`）：饼图**居中**布置（`center: ['50%', '50%']`）；单元上下内边距 **16px**——饼图直径自适应单元大小（`radius: '70%'`，ECharts 以容器短边为基准），保证饼图上下**最少各留 16px**；
+  - **图例单元**（`.dash-metric-legend`）：图例组合**靠左**布置、整体垂直居中，竖排排列、**图例项间距 24px**；样式沿用曲线图表图例规范（`.dash-legend--chart`：色块 10×10px 矩形、圆角 2px，说明文字 14px `#FFFFFF` 70%，文字与色块间距 8px）
+- Tooltip、容器透明等其余项沿用第 10 节通用规则
+
+```html
+<div class="dash-metrics dash-metrics--pie">
+  <div class="dash-metric-chart"><div class="chart" id="pie-demo"></div></div>
+  <div class="dash-metric-legend">
+    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常运行</span>
+    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警</span>
+    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线</span>
+  </div>
+</div>
+```
+
+```css
+.dash-metrics--pie { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100%; min-height: 0; }
+.dash-metric-chart { display: flex; align-items: center; justify-content: center; padding: 16px 0; min-height: 0; }
+.dash-metric-chart .chart { width: 100%; height: 100%; }
+.dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; min-width: 0; }
+```
+
+```js
+// 饼状图 option 关键项
+series: [{
+  type: 'pie', roseType: 'radius',
+  radius: '70%', center: ['50%', '50%'],
+  itemStyle: { borderWidth: 4, borderColor: 'transparent' },
+  label: { show: false },
+  data: [ /* 各扇区颜色按 --chart-1…n 顺序取用 */ ]
+}]
+```
+
 ## 11. 定制静态资源（assets/icons/）
 
 项目定制图形一律使用以下 SVG 资源，按登记的位置规格引用，**禁止用 CSS/代码重绘近似形状**。
