@@ -770,7 +770,10 @@
       this.fitRing = () => {
         const outer = Math.min(Math.min(ringEl.clientWidth, ringEl.clientHeight) / 2, 80);
         const inner = Math.max(outer - 24, 0);  // 各环内径位置一致（最粗 24px 向外顶满上限）
-        ringInst.setOption({ series: ringSeries.map((s, i) => ({ radius: [inner, inner + ringThk(ringRows[i])] })) });
+        ringInst.setOption({ series: ringSeries.map((s, i) => {
+          const out = inner + ringThk(ringRows[i]);
+          return { radius: [inner, out], padAngle: out ? Math.min(2 / out * 180 / Math.PI, 15) : 0 };  // 每侧 2px → 相邻色块扇区间隙 4px（随外径换算角度）
+        }) });
       };
       ringInst.setOption({
         tooltip: { trigger: 'item', backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 }, formatter: p => p.data.name ? p.marker + p.data.name + '：' + p.data.value : '' },

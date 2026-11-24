@@ -310,7 +310,7 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 
 ### 变体：环状图（pie 圆环，替代原饼状图/玫瑰图规范）
 
-- **图型**：环状图由 **N 个同心环**构成——每个向量一个环，共用同一圆心与**同一内径位置**（R0）；**环粗随数值从大到小依次递减 2px**：数值最大的向量最粗（**24px**），其余按数值降序依次 **22 / 20 / 18 / 16…px**（步进 2px），粗环向外扩展；扇区**圆角 2px**（`itemStyle.borderRadius: 2`）；配色**引用 `--chart-1…n` Token**（`design-tokens.md` 第 6 节；ECharts 不解析 CSS 变量，须 `getComputedStyle` 读取后传入，禁止硬编码 hex），每环按向量序号取色，样例取 **4 个向量**
+- **图型**：环状图由 **N 个同心环**构成——每个向量一个环，共用同一圆心与**同一内径位置**（R0）；**环粗随数值从大到小依次递减 2px**：数值最大的向量最粗（**24px**），其余按数值降序依次 **22 / 20 / 18 / 16…px**（步进 2px），粗环向外扩展；扇区**圆角 2px**（`itemStyle.borderRadius: 2`）；**扇区间隙 4px**——同心环下各色块扇区角度首尾相接，须由每系列 `padAngle` 让出间隙：每侧 `2 / 该环外半径`（弧度→角度，随外径重算），相邻色块扇区间合计 **4px**（首尾相接规则见「实现要点」，两者叠加生效）；配色**引用 `--chart-1…n` Token**（`design-tokens.md` 第 6 节；ECharts 不解析 CSS 变量，须 `getComputedStyle` 读取后传入，禁止硬编码 hex），每环按向量序号取色，样例取 **4 个向量**
 - **外径自适应**：最外环外缘随所在容器自适应，与容器**上下边距 12px**——外半径 = `min(容器宽, 容器高 − 24px) / 2`，且**最大外径不大于 80px**（外半径上限 80px，容器再大环也不再变大）；各环**内径位置一致**：R0 = `min(可用外半径, 80) − 最粗环粗 24px`。因环粗/内径/上限均无法用百分比表达，**`radius` 须以像素动态计算**，并在初始化与 `window.resize` 后重算
 - **实现要点**：ECharts 单一饼图的扇区无法变厚——每个向量用**独立 `pie` 系列**，`data = [色块扇区, 透明补位扇区]`（补位扇区 `color: 'transparent'`、`emphasis.disabled`，tooltip formatter 对其返回空串以隐藏）；**起始角防重叠**——各系列 `startAngle = 90 − 360 × (前序向量数值和 / 数值总和)`，使色块扇区按向量顺序**顺时针首尾相接**（默认所有系列从 12 点钟起步会导致角度区间重叠）
 - **模块卡片布局**：`.dash-metrics` 取**一排两列的等分网格**，直接对 `.dash-panel__body` 等分——容器 `width/height: 100%` 占满 body，`grid-template-columns: repeat(2, minmax(0, 1fr))` 左右两列各占 body 宽度的 **1/2**，`gap: 12px`；左图为环图单元、右列为图例单元：
@@ -368,7 +368,10 @@ inst.setOption({
 const fitRing = () => {
   const outer = Math.min(Math.min(el.clientWidth, el.clientHeight) / 2, 80);   // 外半径上限 80px
   const inner = Math.max(outer - 24, 0);                                       // 各环内径位置一致（最粗 24px 向外顶满上限）
-  inst.setOption({ series: series.map((s, i) => ({ radius: [inner, inner + thk(rows[i])] })) });
+  inst.setOption({ series: series.map((s, i) => {
+    const out = inner + thk(rows[i]);
+    return { radius: [inner, out], padAngle: out ? Math.min(2 / out * 180 / Math.PI, 15) : 0 };  // 每侧 2px → 相邻色块扇区间隙 4px（随外径换算角度）
+  }) });
 };
 fitRing();
 document.querySelectorAll('.dash-metric-legend .dash-legend__value').forEach((v, i) => { v.textContent = (rows[i].value / total * 100).toFixed(1); });  // 图例占比数值与环图数据同源，保留 1 位小数
