@@ -308,11 +308,12 @@ xAxis: { axisLine: { lineStyle: { color: AXIS_BASELINE } }, axisLabel: { color: 
 yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXIS_TEXT, fontSize: 14, margin: 8 } },
 ```
 
-### 变体：饼状图 · 南丁格尔玫瑰图（pie + roseType）
+### 变体：环状图（pie 圆环，替代原饼状图/玫瑰图规范）
 
-- **图型**：ECharts 基础南丁格尔玫瑰图（`roseType: 'radius'`）；扇区间隙 **4px**（`itemStyle: { borderWidth: 4, borderColor: 'transparent' }`）；配色按 `--chart-1…n` 顺序取用（`design-tokens.md` 第 6 节图面色板）
-- **模块卡片布局**：`.dash-metrics` 取**一排两列的等分网格**，直接对 `.dash-panel__body` 等分——容器 `width/height: 100%` 占满 body，`grid-template-columns: repeat(2, minmax(0, 1fr))` 左右两列各占 body 宽度的 **1/2**，`gap: 12px`；左列为饼图单元、右列为图例单元：
-  - **饼图单元**（`.dash-metric-chart`）：饼图**居中**布置（`center: ['50%', '50%']`）；单元上下内边距 **16px**——饼图直径自适应单元大小（`radius: '70%'`，ECharts 以容器短边为基准），保证饼图上下**最少各留 16px**；
+- **图型**：ECharts 标准饼图的环形形态（**不用 `roseType`**）；**环粗默认 20px**（内半径 = 外半径 − 20px）；扇区**圆角 4px**（`itemStyle.borderRadius: 4`）；扇区间隙 **4px**（`borderWidth: 4` + 透明描边）；配色按 `--chart-1…n` 顺序取用（`design-tokens.md` 第 6 节图面色板），样例取 **4 个向量**
+- **外径自适应**：环外径随所在容器自适应，与容器**上下边距 16px**——外半径 = `min(容器宽, 容器高 − 32px) / 2`。因环粗固定 20px、边距固定 16px，`radius` 无法用百分比同时表达，**须以像素动态计算**，并在初始化与 `window.resize` 后重算
+- **模块卡片布局**：`.dash-metrics` 取**一排两列的等分网格**，直接对 `.dash-panel__body` 等分——容器 `width/height: 100%` 占满 body，`grid-template-columns: repeat(2, minmax(0, 1fr))` 左右两列各占 body 宽度的 **1/2**，`gap: 12px`；左图为环图单元、右列为图例单元：
+  - **环图单元**（`.dash-metric-chart`）：环图**居中**布置（`center: ['50%', '50%']`）；单元上下内边距 **16px**（配合动态外半径，精确保证上下各 16px）；
   - **图例单元**（`.dash-metric-legend`）：图例组合**靠左**布置、整体垂直居中，竖排排列、**图例项间距 24px**；样式沿用曲线图表图例规范（`.dash-legend--chart`：色块 10×10px 矩形、圆角 2px，说明文字 14px `#FFFFFF` 70%，文字与色块间距 8px）
 - Tooltip、容器透明等其余项沿用第 10 节通用规则
 
@@ -322,6 +323,7 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
   <div class="dash-metric-legend">
     <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常运行</span>
     <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警</span>
+    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-3)"></i>备用</span>
     <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线</span>
   </div>
 </div>
@@ -335,14 +337,25 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 ```
 
 ```js
-// 饼状图 option 关键项
-series: [{
-  type: 'pie', roseType: 'radius',
-  radius: '70%', center: ['50%', '50%'],
-  itemStyle: { borderWidth: 4, borderColor: 'transparent' },
-  label: { show: false },
-  data: [ /* 各扇区颜色按 --chart-1…n 顺序取用 */ ]
-}]
+// 环状图 option 关键项（radius 为像素、动态计算：外径随容器自适应、环粗固定 20px、上下边距 16px 由单元内边距保证）
+const el = document.getElementById('pie-demo');
+const inst = echarts.init(el);
+const fitRing = () => {
+  const outer = Math.max(Math.min(el.clientWidth, el.clientHeight) / 2, 0);
+  inst.setOption({ series: [{ radius: [Math.max(outer - 20, 0), outer] }] });  // 环粗 = 外半径 − 内半径 = 20px
+};
+inst.setOption({
+  series: [{
+    type: 'pie',
+    radius: [0, 0],
+    center: ['50%', '50%'],
+    itemStyle: { borderRadius: 4, borderWidth: 4, borderColor: 'transparent' },  // 圆角 4px + 扇区间隙 4px
+    label: { show: false },
+    data: [ /* 4 个向量，颜色按 --chart-1…n 顺序取用 */ ]
+  }]
+});
+fitRing();
+window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 ```
 
 ## 11. 定制静态资源（assets/icons/）

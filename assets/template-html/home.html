@@ -571,6 +571,7 @@
               <div class="dash-metric-legend">
                 <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常</span>
                 <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警</span>
+                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-3)"></i>备用</span>
                 <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线</span>
               </div>
             </div>
@@ -734,18 +735,26 @@
         series: [mk('今日', '#68A0F8', wave(58, 26, 0)), mk('昨日', '#76D7CF', wave(40, 22, 2))]
       });
 
-      echarts.init(document.getElementById('donut-demo')).setOption({
+      const ringEl = document.getElementById('donut-demo');
+      const ringInst = echarts.init(ringEl);
+      this.fitRing = () => {
+        const outer = Math.max(Math.min(ringEl.clientWidth, ringEl.clientHeight) / 2, 0);
+        ringInst.setOption({ series: [{ radius: [Math.max(outer - 20, 0), outer] }] });
+      };
+      ringInst.setOption({
         tooltip: { backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 } },
         series: [{
-          type: 'pie', roseType: 'radius', radius: '70%', center: ['50%', '50%'],
-          itemStyle: { borderWidth: 4, borderColor: 'transparent' }, label: { show: false },
+          type: 'pie', radius: [0, 0], center: ['50%', '50%'],
+          itemStyle: { borderRadius: 4, borderWidth: 4, borderColor: 'transparent' }, label: { show: false },
           data: [
             { value: 12, itemStyle: { color: '#68A0F8' } },
             { value: 3, itemStyle: { color: '#76D7CF' } },
+            { value: 2, itemStyle: { color: '#79F0D3' } },
             { value: 1, itemStyle: { color: '#6C7DED' } }
           ]
         }]
       });
+      this.fitRing();
 
       window.addEventListener('resize', () => {
         this.viewportW = window.innerWidth;
@@ -753,6 +762,7 @@
           const inst = echarts.getInstanceByDom(el);
           if (inst) inst.resize();
         });
+        if (this.fitRing) this.fitRing();
       });
     },
     beforeUnmount() { clearInterval(this.clockTimer); }
