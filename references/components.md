@@ -311,7 +311,7 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 ### 变体：饼状图 · 南丁格尔玫瑰图（pie + roseType）
 
 - **图型**：ECharts 基础南丁格尔玫瑰图（`roseType: 'radius'`）；扇区间隙 **4px**（`itemStyle: { borderWidth: 4, borderColor: 'transparent' }`）；配色按 `--chart-1…n` 顺序取用（`design-tokens.md` 第 6 节图面色板）
-- **模块卡片布局**：`.dash-metrics` 取**一排两列**网格（`grid-template-columns: repeat(2, minmax(0, 1fr))`、`gap: 12px`、`height: 100%`），左列为饼图单元、右列为图例单元：
+- **模块卡片布局**：`.dash-metrics` 取**一排两列的等分网格**，直接对 `.dash-panel__body` 等分——容器 `width/height: 100%` 占满 body，`grid-template-columns: repeat(2, minmax(0, 1fr))` 左右两列各占 body 宽度的 **1/2**，`gap: 12px`；左列为饼图单元、右列为图例单元：
   - **饼图单元**（`.dash-metric-chart`）：饼图**居中**布置（`center: ['50%', '50%']`）；单元上下内边距 **16px**——饼图直径自适应单元大小（`radius: '70%'`，ECharts 以容器短边为基准），保证饼图上下**最少各留 16px**；
   - **图例单元**（`.dash-metric-legend`）：图例组合**靠左**布置、整体垂直居中，竖排排列、**图例项间距 24px**；样式沿用曲线图表图例规范（`.dash-legend--chart`：色块 10×10px 矩形、圆角 2px，说明文字 14px `#FFFFFF` 70%，文字与色块间距 8px）
 - Tooltip、容器透明等其余项沿用第 10 节通用规则
@@ -328,7 +328,7 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 ```
 
 ```css
-.dash-metrics--pie { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100%; min-height: 0; }
+.dash-metrics.dash-metrics--pie { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100%; min-height: 0; }
 .dash-metric-chart { display: flex; align-items: center; justify-content: center; padding: 16px 0; min-height: 0; }
 .dash-metric-chart .chart { width: 100%; height: 100%; }
 .dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; min-width: 0; }
