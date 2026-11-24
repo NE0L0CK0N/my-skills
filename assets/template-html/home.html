@@ -349,6 +349,15 @@
   .dash-metric-card__value { font-size: 20px; line-height: 1; font-weight: 500; color: #8CBCFF; font-family: var(--dash-font-numeric); white-space: nowrap; }
   .dash-metric-card__unit { font-size: 16px; line-height: 1; color: rgba(255, 255, 255, .7); margin-left: 2px; }
 
+  /* 模板二：无底座图标，名称前置 6×6 矩形符号（69A5FA，距单元左缘 20px）；
+     文字距单元左缘 34px；单格高度最小 48px、上不封顶；行距 0–8px 随单元高度自适应 */
+  .dash-metric-cards--v2 { grid-template-rows: minmax(48px, auto); }
+  .dash-metric-card--v2 { padding-left: 34px; }
+  .dash-metric-card--v2 .dash-metric-card__text { height: calc(100% - 24px); row-gap: clamp(0px, calc((100% - 36px) / 2), 8px); }
+  .dash-metric-card--v2 .dash-metric-card__label { display: flex; align-items: center; gap: 8px; overflow: visible; }
+  .dash-metric-card__bullet { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 1px; background: #69A5FA; margin-left: -14px; }
+  .dash-metric-card__label-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
   .chart { width: 100%; height: 100%; min-height: 0; }
 
   /* 状态徽标：25% 同色底、无描边、圆角 8px、内边距 3px 18px（高随文字自适应）、字号 16px；
@@ -562,10 +571,14 @@
             <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
             <span class="dash-panel__title">设备状态样例</span>
           </div>
-          <div class="dash-panel__body dash-panel__body--scroll" style="display: grid; gap: 10px; align-content: center;">
-            <div v-for="s in deviceRows" :key="s.item" style="display: flex; align-items: center; gap: 12px;">
-              <span style="font-size: 13px; color: var(--dash-text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ s.item }}</span>
-              <span class="dash-tag" :class="'dash-tag--' + s.type" style="margin-left: auto;">{{ s.status }}</span>
+          <div class="dash-panel__body" style="padding-top: 14px; padding-bottom: 14px;">
+            <div class="dash-metric-cards dash-metric-cards--v2">
+              <div class="dash-metric-card dash-metric-card--v2" v-for="s in deviceRows" :key="s.item">
+                <div class="dash-metric-card__text">
+                  <div class="dash-metric-card__label"><span class="dash-metric-card__bullet"></span><span class="dash-metric-card__label-text">{{ s.item }}</span></div>
+                  <div class="dash-metric-card__value"><span class="dash-tag" :class="'dash-tag--' + s.type">{{ s.status }}</span></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
