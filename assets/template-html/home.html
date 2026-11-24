@@ -316,16 +316,16 @@
 
   /* 指标类模块卡片 · 模板一（区别于玻璃数据卡片）：
      1. 底部图层 ::before 上下左右边距 0（inset: 0）、圆角 8px、填充 #96C0FA 5% 不透明度；
-     2. 单元长宽随 .dash-panel__body 自适应（grid 均分），单个高度控制在 44–80px；
+     2. 单元长宽随 .dash-panel__body 自适应（grid 均分），单个高度控制在 48–80px；
      3. 带底座图标随单元高度自适应（clamp 32–48px，高 = 单元高 − 上下边距×2），
         默认上下边距 12px（自适应可在 8–16px 内调整），与单元左边距 16px；
      4. 名称 16px #FFFFFF 100% / 数值 20px #8CBCFF 100% / 单位 16px #FFFFFF 70%；
      5. 三行文字 line-height 收紧，目测总高与图标高度相当 */
-  .dash-metric-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(44px, 80px)); gap: 12px; height: 100%; min-height: 0; }
+  .dash-metric-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(48px, 80px)); gap: 12px; height: 100%; min-height: 0; }
   .dash-metric-card {
     position: relative;
     display: flex; align-items: center; gap: 12px;
-    padding-left: 16px; min-width: 0; min-height: 44px;
+    padding-left: 16px; min-width: 0; min-height: 48px;
   }
   .dash-metric-card::before {
     content: ""; position: absolute; inset: 0;

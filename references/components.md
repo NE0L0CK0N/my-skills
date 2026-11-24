@@ -115,7 +115,7 @@
 
 | 项 | 值 |
 |---|---|
-| 容器 `.dash-metric-cards` | `display: grid`，按面板 body 大小自适应等分（如 `repeat(2, minmax(0,1fr))`），间距 12px；单个单元高度控制在 **44–80px** |
+| 容器 `.dash-metric-cards` | `display: grid`，按面板 body 大小自适应等分（如 `repeat(2, minmax(0,1fr))`），间距 12px；单个单元高度控制在 **48–80px** |
 | 底部图层 | 单元 `::before`，`inset: 0`（上下左右边距 0）、圆角 `8px`、填充 `rgba(150, 192, 250, .05)`（`#96C0FA` 5% 不透明度） |
 | 带底座图标 | 引用 `assets/icons/metric-base.svg`，随单元高度自适应：`clamp(32px, calc(100% - 24px), 48px)`（32–48px）；与单元左边距 **16px**，上下边距默认 12px（自适应落在 8–16px） |
 | 名称 | 16px `#FFFFFF` 100% |
@@ -123,11 +123,11 @@
 | 文字行距 | 名称行与「数值+单位」行间距**随图标大小自适应，上限 4px、下限 0px**；文字块高度与图标等高、整体垂直居中，目测总高与图标高度相当 |
 
 ```css
-.dash-metric-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(44px, 80px)); gap: 12px; height: 100%; min-height: 0; }
+.dash-metric-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(48px, 80px)); gap: 12px; height: 100%; min-height: 0; }
 .dash-metric-card {
   position: relative;
   display: flex; align-items: center; gap: 12px;
-  padding-left: 16px; min-width: 0; min-height: 44px;
+  padding-left: 16px; min-width: 0; min-height: 48px;
 }
 .dash-metric-card::before {
   content: ""; position: absolute; inset: 0;
