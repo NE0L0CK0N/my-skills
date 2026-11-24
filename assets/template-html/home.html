@@ -362,7 +362,7 @@
 
   /* 状态徽标：25% 同色底、无描边、圆角 8px、内边距 3px 18px（高随文字自适应）、字号 16px；
      标签使用专用色板（区别于 --el-color-* 语义色） */
-  .dash-tag { display: inline-flex; align-items: center; padding: 3px 18px; border-radius: var(--dash-radius-md); font-size: 16px; }
+  .dash-tag { display: inline-flex; align-items: center; padding: 3px 18px; border-radius: var(--dash-radius-md); font-size: 16px; line-height: 1; vertical-align: middle; }
   .dash-tag--success { color: #79F2D4; background: rgba(121, 242, 212, .25); }
   .dash-tag--primary { color: #8CBCFF; background: rgba(105, 165, 250, .25); }
   .dash-tag--warning { color: #F7BC63; background: rgba(247, 188, 99, .25); }
@@ -571,12 +571,13 @@
             <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
             <span class="dash-panel__title">设备状态样例</span>
           </div>
-          <div class="dash-panel__body" style="padding-top: 14px; padding-bottom: 14px;">
+          <div class="dash-panel__body">
             <div class="dash-metric-cards dash-metric-cards--v2">
               <div class="dash-metric-card dash-metric-card--v2" v-for="s in deviceRows" :key="s.item">
                 <div class="dash-metric-card__text">
                   <div class="dash-metric-card__label"><span class="dash-metric-card__bullet"></span><span class="dash-metric-card__label-text">{{ s.item }}</span></div>
-                  <div class="dash-metric-card__value"><span class="dash-tag" :class="'dash-tag--' + s.type">{{ s.status }}</span></div>
+                  <div class="dash-metric-card__value" v-if="s.value">{{ s.value }}<span class="dash-metric-card__unit">{{ s.unit }}</span></div>
+                  <div class="dash-metric-card__value" v-else><span class="dash-tag" :class="'dash-tag--' + s.type">{{ s.status }}</span></div>
                 </div>
               </div>
             </div>
@@ -657,11 +658,13 @@
           { item: '缺陷工单 #21', status: '进行中', type: 'primary' },
           { item: '电池烟感复检', status: '已完成', type: 'success' }
         ],
+        /* 设备状态样例：未指明内容时标签默认仅 primary / success（首页默认规则）；
+           数值行为状态标签或数字类数值（数字规则同模板一） */
         deviceRows: [
           { item: '1 号主变', status: '运行', type: 'success' },
-          { item: '2 号主变', status: '备用', type: 'info' },
-          { item: '10kV 母线', status: '运行', type: 'success' },
-          { item: '直流屏', status: '告警', type: 'warning' }
+          { item: '2 号主变', status: '待启动', type: 'primary' },
+          { item: '10kV 母线', value: '100', unit: '%' },
+          { item: '直流屏', value: '100', unit: '%' }
         ],
         logRows: [
           { time: '2026-01-01 06:53:00', content: 'A 相温度 92℃ 越上限 88℃', status: '进行中', type: 'primary' },
