@@ -268,7 +268,12 @@
   .dash-metrics.dash-metrics--pie { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100%; min-height: 0; }
   .dash-metric-chart { display: flex; align-items: center; justify-content: center; padding: 12px 0; min-height: 0; }
   .dash-metric-chart .chart { width: 100%; height: 100%; }
-  .dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(4px, calc((100% - 84px) / 3), 16px); min-width: 0; }
+  .dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 16px; gap: clamp(4px, calc((100% - 84px) / 3), 16px); min-width: 0; }
+  /* 图例占比数值：数值 18px 白 100%、单位 16px 白 70%（间距 2px）；数值与单位靠右对齐，图例组合总长固定 160px */
+  .dash-metric-legend .dash-legend--chart { width: 160px; }
+  .dash-legend__num { margin-left: auto; display: inline-flex; align-items: baseline; }
+  .dash-legend__value { font-size: 18px; line-height: 1; color: #FFFFFF; }
+  .dash-legend__unit { font-style: normal; font-size: 16px; line-height: 1; color: rgba(255, 255, 255, .7); margin-left: 2px; }
 
   /* 玻璃数据卡片 dash-metric-strip：无标题区，渐变填充 + 1px 渐变描边 + blur(200px)，
      body 上下 12 / 左右 0，dash-metrics 按长度自适应等分、内容靠左（距 .dash-metric 左 32px）+ 左侧 56px 底座图标，
@@ -570,10 +575,10 @@
             <div class="dash-metrics dash-metrics--pie">
               <div class="dash-metric-chart"><div class="chart" id="donut-demo"></div></div>
               <div class="dash-metric-legend">
-                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常</span>
-                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警</span>
-                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-3)"></i>备用</span>
-                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线</span>
+                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常<span class="dash-legend__num"><span class="dash-legend__value"></span><i class="dash-legend__unit">%</i></span></span>
+                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警<span class="dash-legend__num"><span class="dash-legend__value"></span><i class="dash-legend__unit">%</i></span></span>
+                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-3)"></i>备用<span class="dash-legend__num"><span class="dash-legend__value"></span><i class="dash-legend__unit">%</i></span></span>
+                <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线<span class="dash-legend__num"><span class="dash-legend__value"></span><i class="dash-legend__unit">%</i></span></span>
               </div>
             </div>
           </div>
@@ -742,8 +747,9 @@
       const ringEl = document.getElementById('donut-demo');
       const ringInst = echarts.init(ringEl);
       const ringPalette = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+      const ringValues = [12, 3, 2, 1];
       this.fitRing = () => {
-        const outer = Math.min(Math.min(ringEl.clientWidth, ringEl.clientHeight) / 2, 90);
+        const outer = Math.min(Math.min(ringEl.clientWidth, ringEl.clientHeight) / 2, 80);
         ringInst.setOption({ series: [{ radius: [Math.max(outer - 20, 0), outer], padAngle: outer ? Math.min(4 / outer * 180 / Math.PI, 30) : 0 }] });
       };
       ringInst.setOption({
@@ -751,15 +757,13 @@
         series: [{
           type: 'pie', radius: [0, 0], center: ['50%', '50%'],
           itemStyle: { borderRadius: 2 }, label: { show: false },
-          data: [
-            { value: 12, itemStyle: { color: ringPalette[0] } },
-            { value: 3, itemStyle: { color: ringPalette[1] } },
-            { value: 2, itemStyle: { color: ringPalette[2] } },
-            { value: 1, itemStyle: { color: ringPalette[3] } }
-          ]
+          data: ringValues.map((v, i) => ({ value: v, itemStyle: { color: ringPalette[i] } }))
         }]
       });
       this.fitRing();
+      // 图例占比数值：向量数值 / 总和 × 100%，保留 1 位小数，与环图数据同源
+      const ringTotal = ringValues.reduce((s, v) => s + v, 0);
+      document.querySelectorAll('.dash-metric-legend .dash-legend__value').forEach((v, i) => { v.textContent = (ringValues[i] / ringTotal * 100).toFixed(1); });
 
       window.addEventListener('resize', () => {
         this.viewportW = window.innerWidth;

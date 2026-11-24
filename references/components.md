@@ -311,20 +311,21 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 ### 变体：环状图（pie 圆环，替代原饼状图/玫瑰图规范）
 
 - **图型**：ECharts 标准饼图的环形形态（**不用 `roseType`**）；**环粗默认 20px**（内半径 = 外半径 − 20px）；扇区**圆角 2px**（`itemStyle.borderRadius: 2`）；扇区间隙 **4px**——用 `padAngle` 动态计算（`4 / 外半径` 弧度换算为角度，随外径重算）；**弃用 `borderWidth` 透明描边方案**（相邻扇区绘制覆盖，不产生可见间隙）；配色**引用 `--chart-1…n` Token**（`design-tokens.md` 第 6 节；ECharts 不解析 CSS 变量，须 `getComputedStyle` 读取后传入，禁止硬编码 hex），样例取 **4 个向量**
-- **外径自适应**：环外径随所在容器自适应，与容器**上下边距 12px**——外半径 = `min(容器宽, 容器高 − 24px) / 2`，且**最大外径不大于 90px**（外半径上限 90px，容器再大环也不再变大）。因环粗固定 20px、边距固定 12px，`radius` 无法用百分比同时表达，**须以像素动态计算**，并在初始化与 `window.resize` 后重算
+- **外径自适应**：环外径随所在容器自适应，与容器**上下边距 12px**——外半径 = `min(容器宽, 容器高 − 24px) / 2`，且**最大外径不大于 80px**（外半径上限 80px，容器再大环也不再变大）。因环粗固定 20px、边距固定 12px，`radius` 无法用百分比同时表达，**须以像素动态计算**，并在初始化与 `window.resize` 后重算
 - **模块卡片布局**：`.dash-metrics` 取**一排两列的等分网格**，直接对 `.dash-panel__body` 等分——容器 `width/height: 100%` 占满 body，`grid-template-columns: repeat(2, minmax(0, 1fr))` 左右两列各占 body 宽度的 **1/2**，`gap: 12px`；左图为环图单元、右列为图例单元：
   - **环图单元**（`.dash-metric-chart`）：环图**居中**布置（`center: ['50%', '50%']`）；单元上下内边距 **16px**（配合动态外半径，精确保证上下各 16px）；
-  - **图例单元**（`.dash-metric-legend`）：图例组合**靠左**布置、整体垂直居中，竖排排列、**图例项间距随环状图大小自适应，范围 4–16px**（`gap: clamp(4px, calc((100% - 84px) / 3), 16px)`，84px ≈ 4 个图例项高度）；样式沿用曲线图表图例规范（`.dash-legend--chart`：色块 14×14px 矩形、圆角 2px，说明文字 14px `#FFFFFF` 70%，文字与色块间距 8px）
+  - **图例单元**（`.dash-metric-legend`）：图例组合**靠左**布置、**距容器左缘 16px**（`padding-left: 16px`）、整体垂直居中，竖排排列、**图例项间距随环状图大小自适应，范围 4–16px**（`gap: clamp(4px, calc((100% - 84px) / 3), 16px)`，84px ≈ 4 个图例项高度）；样式沿用曲线图表图例规范（`.dash-legend--chart`：色块 14×14px 矩形、圆角 2px，说明文字 14px `#FFFFFF` 70%，文字与色块间距 8px）
+  - **图例占比数值**：每个图例项在**向量名称后追加占比数值**——数值 **18px `#FFFFFF` 100%**、数值单位 **16px `#FFFFFF` 70%**（同行、间距 2px）；**数值与单位靠右对齐**（`margin-left: auto`），**整个图例组合长度固定 160px**（`.dash-legend--chart` 在环状图图例内 `width: 160px`）。占比 = 向量数值 ÷ 数值总和 × 100%，保留 1 位小数（由 JS 按环图数据计算填入 `.dash-legend__value`，保证与环图数据同源）
 - Tooltip、容器透明等其余项沿用第 10 节通用规则
 
 ```html
 <div class="dash-metrics dash-metrics--pie">
   <div class="dash-metric-chart"><div class="chart" id="pie-demo"></div></div>
   <div class="dash-metric-legend">
-    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常运行</span>
-    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警</span>
-    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-3)"></i>备用</span>
-    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线</span>
+    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>正常运行<span class="dash-legend__num"><span class="dash-legend__value">66.7</span><i class="dash-legend__unit">%</i></span></span>
+    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>告警<span class="dash-legend__num"><span class="dash-legend__value">16.7</span><i class="dash-legend__unit">%</i></span></span>
+    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-3)"></i>备用<span class="dash-legend__num"><span class="dash-legend__value">11.1</span><i class="dash-legend__unit">%</i></span></span>
+    <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-4)"></i>离线<span class="dash-legend__num"><span class="dash-legend__value">5.6</span><i class="dash-legend__unit">%</i></span></span>
   </div>
 </div>
 ```
@@ -333,7 +334,11 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 .dash-metrics.dash-metrics--pie { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 100%; min-height: 0; }
 .dash-metric-chart { display: flex; align-items: center; justify-content: center; padding: 12px 0; min-height: 0; }
 .dash-metric-chart .chart { width: 100%; height: 100%; }
-.dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(4px, calc((100% - 84px) / 3), 16px); min-width: 0; }
+.dash-metric-legend { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 16px; gap: clamp(4px, calc((100% - 84px) / 3), 16px); min-width: 0; }
+.dash-metric-legend .dash-legend--chart { width: 160px; }  /* 图例组合总长固定 160px */
+.dash-legend__num { margin-left: auto; display: inline-flex; align-items: baseline; }  /* 数值与单位靠右对齐 */
+.dash-legend__value { font-size: 18px; line-height: 1; color: #FFFFFF; }  /* 数值 18px 白 100% */
+.dash-legend__unit { font-style: normal; font-size: 16px; line-height: 1; color: rgba(255, 255, 255, .7); margin-left: 2px; }  /* 单位 16px 白 70% */
 ```
 
 ```js
@@ -341,8 +346,11 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 const el = document.getElementById('pie-demo');
 const inst = echarts.init(el);
 const palette = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+const data = [ /* 4 个向量 { value }，颜色取 palette（--chart-1…n 顺序） */ ];
+const total = data.reduce((s, d) => s + d.value, 0);
+document.querySelectorAll('.dash-metric-legend .dash-legend__value').forEach((v, i) => { v.textContent = (data[i].value / total * 100).toFixed(1); });  // 图例占比数值与环图数据同源，保留 1 位小数
 const fitRing = () => {
-  const outer = Math.min(Math.min(el.clientWidth, el.clientHeight) / 2, 90);  // 外半径上限 90px
+  const outer = Math.min(Math.min(el.clientWidth, el.clientHeight) / 2, 80);  // 外半径上限 80px
   inst.setOption({ series: [{ radius: [Math.max(outer - 20, 0), outer], padAngle: outer ? Math.min(4 / outer * 180 / Math.PI, 30) : 0 }] });  // 环粗 20px + 扇区间隙 4px（随外径换算角度）
 };
 inst.setOption({
@@ -352,7 +360,7 @@ inst.setOption({
     center: ['50%', '50%'],
     itemStyle: { borderRadius: 2 },  // 扇区圆角 2px（间隙由 padAngle 提供）
     label: { show: false },
-    data: [ /* 4 个向量，颜色取 palette（--chart-1…n 顺序） */ ]
+    data: data.map((d, i) => ({ ...d, itemStyle: { color: palette[i] } }))
   }]
 });
 fitRing();
