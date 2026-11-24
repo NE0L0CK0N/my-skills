@@ -744,26 +744,41 @@
         series: [mk('今日', '#69A5FA', wave(58, 26, 0)), mk('昨日', '#79F2D4', wave(40, 22, 2))]
       });
 
+      /* 环状图：N 个同心环（每向量一环），内径位置一致；环粗随数值从大到小依次递减 2px（最粗 24px）；
+         外半径上限 80px、随容器自适应（单元上下内边距 12px 保证边距）；色块扇区顺时针首尾相接 */
+      const ringRows = [
+        { name: '正常', value: 12 },
+        { name: '告警', value: 3 },
+        { name: '备用', value: 2 },
+        { name: '离线', value: 1 }
+      ];
       const ringEl = document.getElementById('donut-demo');
       const ringInst = echarts.init(ringEl);
       const ringPalette = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
-      const ringValues = [12, 3, 2, 1];
+      const ringTotal = ringRows.reduce((s, d) => s + d.value, 0);
+      const ringDesc = [...ringRows].sort((a, b) => b.value - a.value);
+      const ringThk = d => 24 - 2 * ringDesc.indexOf(d);
+      const ringSeries = ringRows.map((d, i) => ({
+        name: d.name, type: 'pie', radius: [0, 0], center: ['50%', '50%'],
+        startAngle: 90 - 360 * ringRows.slice(0, i).reduce((s, r) => s + r.value, 0) / ringTotal,  // 色块扇区顺时针首尾相接，防起始角重叠
+        itemStyle: { borderRadius: 2 }, label: { show: false },
+        data: [
+          { name: d.name, value: d.value, itemStyle: { color: ringPalette[i] } },
+          { name: '', value: ringTotal - d.value, itemStyle: { color: 'transparent' }, emphasis: { disabled: true } }
+        ]
+      }));
       this.fitRing = () => {
         const outer = Math.min(Math.min(ringEl.clientWidth, ringEl.clientHeight) / 2, 80);
-        ringInst.setOption({ series: [{ radius: [Math.max(outer - 20, 0), outer], padAngle: outer ? Math.min(4 / outer * 180 / Math.PI, 30) : 0 }] });
+        const inner = Math.max(outer - 24, 0);  // 各环内径位置一致（最粗 24px 向外顶满上限）
+        ringInst.setOption({ series: ringSeries.map((s, i) => ({ radius: [inner, inner + ringThk(ringRows[i])] })) });
       };
       ringInst.setOption({
-        tooltip: { backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 } },
-        series: [{
-          type: 'pie', radius: [0, 0], center: ['50%', '50%'],
-          itemStyle: { borderRadius: 2 }, label: { show: false },
-          data: ringValues.map((v, i) => ({ value: v, itemStyle: { color: ringPalette[i] } }))
-        }]
+        tooltip: { trigger: 'item', backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 }, formatter: p => p.data.name ? p.marker + p.data.name + '：' + p.data.value : '' },
+        series: ringSeries
       });
       this.fitRing();
       // 图例占比数值：向量数值 / 总和 × 100%，保留 1 位小数，与环图数据同源
-      const ringTotal = ringValues.reduce((s, v) => s + v, 0);
-      document.querySelectorAll('.dash-metric-legend .dash-legend__value').forEach((v, i) => { v.textContent = (ringValues[i] / ringTotal * 100).toFixed(1); });
+      document.querySelectorAll('.dash-metric-legend .dash-legend__value').forEach((v, i) => { v.textContent = (ringRows[i].value / ringTotal * 100).toFixed(1); });
 
       window.addEventListener('resize', () => {
         this.viewportW = window.innerWidth;

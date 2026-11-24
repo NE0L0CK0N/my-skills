@@ -310,10 +310,11 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 
 ### 变体：环状图（pie 圆环，替代原饼状图/玫瑰图规范）
 
-- **图型**：ECharts 标准饼图的环形形态（**不用 `roseType`**）；**环粗默认 20px**（内半径 = 外半径 − 20px）；扇区**圆角 2px**（`itemStyle.borderRadius: 2`）；扇区间隙 **4px**——用 `padAngle` 动态计算（`4 / 外半径` 弧度换算为角度，随外径重算）；**弃用 `borderWidth` 透明描边方案**（相邻扇区绘制覆盖，不产生可见间隙）；配色**引用 `--chart-1…n` Token**（`design-tokens.md` 第 6 节；ECharts 不解析 CSS 变量，须 `getComputedStyle` 读取后传入，禁止硬编码 hex），样例取 **4 个向量**
-- **外径自适应**：环外径随所在容器自适应，与容器**上下边距 12px**——外半径 = `min(容器宽, 容器高 − 24px) / 2`，且**最大外径不大于 80px**（外半径上限 80px，容器再大环也不再变大）。因环粗固定 20px、边距固定 12px，`radius` 无法用百分比同时表达，**须以像素动态计算**，并在初始化与 `window.resize` 后重算
+- **图型**：环状图由 **N 个同心环**构成——每个向量一个环，共用同一圆心与**同一内径位置**（R0）；**环粗随数值从大到小依次递减 2px**：数值最大的向量最粗（**24px**），其余按数值降序依次 **22 / 20 / 18 / 16…px**（步进 2px），粗环向外扩展；扇区**圆角 2px**（`itemStyle.borderRadius: 2`）；配色**引用 `--chart-1…n` Token**（`design-tokens.md` 第 6 节；ECharts 不解析 CSS 变量，须 `getComputedStyle` 读取后传入，禁止硬编码 hex），每环按向量序号取色，样例取 **4 个向量**
+- **外径自适应**：最外环外缘随所在容器自适应，与容器**上下边距 12px**——外半径 = `min(容器宽, 容器高 − 24px) / 2`，且**最大外径不大于 80px**（外半径上限 80px，容器再大环也不再变大）；各环**内径位置一致**：R0 = `min(可用外半径, 80) − 最粗环粗 24px`。因环粗/内径/上限均无法用百分比表达，**`radius` 须以像素动态计算**，并在初始化与 `window.resize` 后重算
+- **实现要点**：ECharts 单一饼图的扇区无法变厚——每个向量用**独立 `pie` 系列**，`data = [色块扇区, 透明补位扇区]`（补位扇区 `color: 'transparent'`、`emphasis.disabled`，tooltip formatter 对其返回空串以隐藏）；**起始角防重叠**——各系列 `startAngle = 90 − 360 × (前序向量数值和 / 数值总和)`，使色块扇区按向量顺序**顺时针首尾相接**（默认所有系列从 12 点钟起步会导致角度区间重叠）
 - **模块卡片布局**：`.dash-metrics` 取**一排两列的等分网格**，直接对 `.dash-panel__body` 等分——容器 `width/height: 100%` 占满 body，`grid-template-columns: repeat(2, minmax(0, 1fr))` 左右两列各占 body 宽度的 **1/2**，`gap: 12px`；左图为环图单元、右列为图例单元：
-  - **环图单元**（`.dash-metric-chart`）：环图**居中**布置（`center: ['50%', '50%']`）；单元上下内边距 **16px**（配合动态外半径，精确保证上下各 16px）；
+  - **环图单元**（`.dash-metric-chart`）：环图**居中**布置（`center: ['50%', '50%']`）；单元上下内边距 **12px**（配合动态外半径，精确保证上下各 12px）；
   - **图例单元**（`.dash-metric-legend`）：图例组合**靠左**布置、**距容器左缘 16px**（`padding-left: 16px`）、整体垂直居中，竖排排列、**图例项间距随环状图大小自适应，范围 4–16px**（`gap: clamp(4px, calc((100% - 84px) / 3), 16px)`，84px ≈ 4 个图例项高度）；样式沿用曲线图表图例规范（`.dash-legend--chart`：色块 14×14px 矩形、圆角 2px，说明文字 14px `#FFFFFF` 70%，文字与色块间距 8px）
   - **图例占比数值**：每个图例项在**向量名称后追加占比数值**——数值 **18px `#FFFFFF` 100%**、数值单位 **16px `#FFFFFF` 70%**（同行、间距 2px）；**数值与单位靠右对齐**（`margin-left: auto`），**整个图例组合长度固定 160px**（`.dash-legend--chart` 在环状图图例内 `width: 160px`）。占比 = 向量数值 ÷ 数值总和 × 100%，保留 1 位小数（由 JS 按环图数据计算填入 `.dash-legend__value`，保证与环图数据同源）
 - Tooltip、容器透明等其余项沿用第 10 节通用规则
@@ -342,28 +343,35 @@ yAxis: { splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXI
 ```
 
 ```js
-// 环状图 option 关键项（radius/padAngle 动态计算：外径随容器自适应、环粗 20px、扇区间隙 4px、上下边距 12px 由单元内边距保证）
+// 环状图 option 关键项（N 个同心环：内径一致，环粗按数值从大到小 24/22/20/18…；外半径上限 80px、上下边距 12px 由单元内边距保证）
 const el = document.getElementById('pie-demo');
 const inst = echarts.init(el);
 const palette = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
-const data = [ /* 4 个向量 { value }，颜色取 palette（--chart-1…n 顺序） */ ];
-const total = data.reduce((s, d) => s + d.value, 0);
-document.querySelectorAll('.dash-metric-legend .dash-legend__value').forEach((v, i) => { v.textContent = (data[i].value / total * 100).toFixed(1); });  // 图例占比数值与环图数据同源，保留 1 位小数
-const fitRing = () => {
-  const outer = Math.min(Math.min(el.clientWidth, el.clientHeight) / 2, 80);  // 外半径上限 80px
-  inst.setOption({ series: [{ radius: [Math.max(outer - 20, 0), outer], padAngle: outer ? Math.min(4 / outer * 180 / Math.PI, 30) : 0 }] });  // 环粗 20px + 扇区间隙 4px（随外径换算角度）
-};
+const rows = [ /* 4 个向量 { name, value }，按向量顺序 */ ];
+const total = rows.reduce((s, d) => s + d.value, 0);
+const desc = [...rows].sort((a, b) => b.value - a.value);
+const thk = d => 24 - 2 * desc.indexOf(d);   // 环粗按数值从大到小依次递减 2px（最粗 24px）
+const series = rows.map((d, i) => ({
+  name: d.name, type: 'pie', radius: [0, 0], center: ['50%', '50%'],
+  startAngle: 90 - 360 * rows.slice(0, i).reduce((s, r) => s + r.value, 0) / total,  // 色块扇区顺时针首尾相接，防起始角重叠
+  itemStyle: { borderRadius: 2 },  // 扇区圆角 2px
+  label: { show: false },
+  data: [
+    { name: d.name, value: d.value, itemStyle: { color: palette[i] } },
+    { name: '', value: total - d.value, itemStyle: { color: 'transparent' }, emphasis: { disabled: true } }  // 透明补位扇区
+  ]
+}));
 inst.setOption({
-  series: [{
-    type: 'pie',
-    radius: [0, 0],
-    center: ['50%', '50%'],
-    itemStyle: { borderRadius: 2 },  // 扇区圆角 2px（间隙由 padAngle 提供）
-    label: { show: false },
-    data: data.map((d, i) => ({ ...d, itemStyle: { color: palette[i] } }))
-  }]
+  tooltip: { trigger: 'item', backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 }, formatter: p => p.data.name ? p.marker + p.data.name + '：' + p.data.value : '' },  // 补位扇区（name 为空）不显示 tooltip
+  series
 });
+const fitRing = () => {
+  const outer = Math.min(Math.min(el.clientWidth, el.clientHeight) / 2, 80);   // 外半径上限 80px
+  const inner = Math.max(outer - 24, 0);                                       // 各环内径位置一致（最粗 24px 向外顶满上限）
+  inst.setOption({ series: series.map((s, i) => ({ radius: [inner, inner + thk(rows[i])] })) });
+};
 fitRing();
+document.querySelectorAll('.dash-metric-legend .dash-legend__value').forEach((v, i) => { v.textContent = (rows[i].value / total * 100).toFixed(1); });  // 图例占比数值与环图数据同源，保留 1 位小数
 window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 ```
 
