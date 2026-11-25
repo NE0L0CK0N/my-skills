@@ -225,6 +225,8 @@
 | 文本折行 | 不折行——单元格文本单行展示；**≤20 字的文本必须完整显示**，不出现省略号或被裁切；仅超 20 字的长文本允许省略号截断（配 `show-overflow-tooltip`） |
 | 列分布 | 列在表格内**均匀分布**：不写死 `width`，用 `min-width` 按内容估宽（保证 ≤20 字完整显示、不压缩列宽；估宽参考：时间列 192、状态列居中位 108 / 末列位 124=84px 标签+24px 内边距+24px 末列边距、首列须计入 24px 首列边距即 132、长文本列按内容估），剩余空间按比例均分；列间距至少 24px——`.cell` 内边距须显式设 `0 12px`（EP 2.9 起默认 8px，会导致列间距仅 16px 且末列内容溢出）；列内容总宽超出表格时 el-table 自动出**横向滚动条**，不压缩列宽。注意：表格所在模块卡片须设 `min-width: 0`，否则 grid 项会被表格 min-content 撑宽，横向滚动条与首末列边距都会失效 |
 | 首末列边距 | 第一列内容距表格左缘 24px、最后一列内容距表格右缘 24px（`.cell:first-child` 左 24px / `:last-child` 右 24px） |
+| 容器边距 | 表格组件同样遵循模块卡片容器规范：**表格距卡片右缘 20px、下缘 16px**——滚动容器 `.dash-panel__body--scroll { overflow: hidden }` 仅裁剪、沿用 `.dash-panel__body` 内边距（`0 20px 16px`），内部套 `<el-scrollbar>`（须设 `height: 100%`）接管滚动：竖向滚动整表（含表头）；横向溢出仍由 el-table 内建横向滚动处理 |
+| 滚动条 | **遵循 Element Plus `el-scrollbar` 组件的滚动交互逻辑**（拖拽、点击跳转、显隐过渡全由组件内建，禁止自建交互 JS——不重复造轮子）；包裹须用 `<el-scrollbar always>`（`always` 为 EP 内建「滚动条常显」开关，对应默认 15% 显现态）。视觉仅做样式覆盖：粗细 **6px**（`.el-scrollbar__bar.is-horizontal` 高 6px / `.is-vertical` 宽 6px）、**距表格边缘 4px**（bar 自容器右/下缘内缩 `bottom/right: 4px`、叠于内容之上）、圆角 3px；配色 `#96C0FA`——**默认状态滑块 15%**（`rgba(150, 192, 250, .15)`），**悬浮或点击/拖拽滑块时 25%**（`rgba(150, 192, 250, .25)`，thumb 为普通 div、`:hover/:active` 直接生效）。作用域 `.dash-panel`，同时覆盖面板级滚动条与 el-table 内建横向滚动条；非面板滚动条（下拉、弹层等）仍用全局 4px `::-webkit-scrollbar` 规格、色同步为 `rgba(150, 192, 250, .15)` |
 | 变量作用域 | EP 2.x 把 `--el-table-*` 变量定义在 `.el-table` 类上，写在 `:root` 的赋值不生效；须在 `.dash-panel .el-table` 上重新赋值，并在 th/td 上显式 `border-bottom: none` 去横线 |
 | 排序图标 | 12px `#5C6B82` |
 | 操作列 | 表头「操作」；文字按钮带下划线、无矩形底座（无背景/描边），`#8CBCFF` 100%（`.dash-link`） |

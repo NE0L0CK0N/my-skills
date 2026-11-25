@@ -198,7 +198,17 @@ body {
 }
 /* body 与卡片边缘间距：上（经标题区）60px、下 16px、左右 20px */
 .dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 0 20px 16px; overflow: hidden; }
-.dash-panel__body--scroll { overflow-y: auto; }
+/* 表格滚动容器：滚动由内层 <el-scrollbar> 组件接管（遵循 Element Plus 组件内建滚动交互逻辑，不自建交互）；
+   容器沿用 .dash-panel__body 的 overflow: hidden 裁剪与内边距——表格距卡片右缘 20px、下缘 16px */
+.dash-panel__body--scroll .el-scrollbar { height: 100%; }
+/* 表格滚动条（el-scrollbar 自绘）：粗细 6px、距表格边缘 4px（bar 自右/下缘内缩 4px、叠于内容之上）；
+   默认显现 #96C0FA 15%，悬浮/点击滑块 25%；视觉仅做样式覆盖，交互全由 EP 组件内建；
+   作用域为整个 .dash-panel，同时覆盖 el-table 内建横向滚动条 */
+.dash-panel .el-scrollbar__bar { opacity: 1; border-radius: 3px; } /* 常显（覆盖 EP 默认 opacity 0） */
+.dash-panel .el-scrollbar__bar.is-horizontal { height: 6px; left: 0; right: 0; bottom: 4px; }
+.dash-panel .el-scrollbar__bar.is-vertical { width: 6px; top: 0; bottom: 0; right: 4px; }
+.dash-panel .el-scrollbar__thumb { background-color: rgba(150, 192, 250, .15); } /* #96C0FA 15% */
+.dash-panel .el-scrollbar__thumb:hover, .dash-panel .el-scrollbar__thumb:active { background-color: rgba(150, 192, 250, .25); } /* 悬浮/点击 25% */
 
 /* 指标条：metric-base.svg 底座伴随重要指标使用 */
 /* 页面标签 tab：矩形填充 + 1.5px 内部描边 + 全圆角；高 40px，左右内边距 24px，宽度随内容 */
@@ -307,5 +317,5 @@ body {
 .dash-panel .el-table::before { display: none; }
 
 ::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-thumb { background: rgba(104, 160, 248, .35); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: rgba(150, 192, 250, .15); border-radius: 2px; } /* #96C0FA 15% */
 ::-webkit-scrollbar-track { background: transparent; }
