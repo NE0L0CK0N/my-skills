@@ -119,10 +119,10 @@
 |---|---|
 | 容器 `.dash-metric-cards` | `display: grid`，按面板 body 大小自适应等分（如 `repeat(2, minmax(0,1fr))`），间距 12px；单个单元高度控制在 **48–80px** |
 | 底部图层 | 单元 `::before`，`inset: 0`（上下左右边距 0）、圆角 `8px`、填充 `rgba(150, 192, 250, .05)`（`#96C0FA` 5% 不透明度） |
-| 带底座图标 | 引用 `assets/icons/metric-base.svg`，随单元高度自适应：`clamp(32px, calc(100% - 24px), 48px)`（32–48px）；与单元左边距 **16px**，上下边距默认 12px（自适应落在 8–16px） |
+| 带底座图标 | 引用 `assets/icons/metric-base.svg`，固定 **60×60px**；横排布置时与单元左边距 **16px**、与文字横向间距 12px；纵排布置时水平居中、与名称行间距 **20px**（纵向长方形容器）或 **16px**（近似 1:1 容器，见下方纵排变体） |
 | 名称 | 16px `#FFFFFF` 100% |
 | 数值 | 20px / 500 / `#8CBCFF` 100%（数字字体 `--dash-font-numeric`），**单位不与数值分行**：单位 16px `#FFFFFF` 70%，与数值同行内联、间距 2px |
-| 文字行距 | 名称行与「数值+单位」行间距**随图标大小自适应，上限 4px、下限 0px**；文字块高度与图标等高、整体垂直居中，目测总高与图标高度相当 |
+| 文字行距 | 名称行与「数值+单位」行间距 **4px**；横排布置时文字块与图标垂直居中对齐 |
 
 ```css
 .dash-metric-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(48px, 80px)); gap: 12px; height: 100%; min-height: 0; }
@@ -139,19 +139,46 @@
 }
 .dash-metric-card > img {
   position: relative;
-  height: clamp(32px, calc(100% - 24px), 48px); /* 图标随单元高度自适应，上下边距默认 12px（8–16px） */
-  width: auto; flex: 0 0 auto; align-self: center;
+  width: 60px; height: 60px; flex: 0 0 auto; align-self: center;
 }
 .dash-metric-card__text {
   position: relative; min-width: 0;
-  height: clamp(32px, calc(100% - 24px), 48px); /* 与图标等高 */
   display: flex; flex-direction: column; justify-content: center;
-  /* 名称行与「数值+单位」行间距：随图标大小自适应，上限 4px、下限 0px */
-  row-gap: clamp(0px, calc((100% - 36px) / 2), 4px);
+  row-gap: 4px; /* 名称行与「数值+单位」行间距 4px */
 }
 .dash-metric-card__label { font-size: 16px; line-height: 1; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dash-metric-card__value { font-size: 20px; line-height: 1; font-weight: 500; color: #8CBCFF; font-family: var(--dash-font-numeric); white-space: nowrap; }
 .dash-metric-card__unit { font-size: 16px; line-height: 1; color: rgba(255, 255, 255, .7); margin-left: 2px; }
+```
+
+### 变体：模板一 · 纵排布置（纵向长方形 / 近似 1:1 容器）
+
+指标容器为**纵向长方形**或**纵横比近似 1:1** 时，底座图标、指标名称、「数值+单位」（仍同一行）优先采用**上下居中对齐的纵排布置**：图标在上、名称行与数值行依次在下，整组在单元内垂直居中、水平居中同轴；横排（横向长方形容器）仍用上方默认布置。
+
+| 项 | 值 |
+|---|---|
+| 布置 | 图标（60×60px）在上，名称行、「数值+单位」行依次在下；整组垂直居中于单元 |
+| 图标—名称间距 | **20px**（纵向长方形容器，`.dash-metric-card--stack`）／ **16px**（近似 1:1 容器，`.dash-metric-card--stack--sq`） |
+| 名称—数值行距 | 4px（同上） |
+| 单元最小高度 | 约 124px（60 图标 + 20 间距 + 16 名称 + 4 行距 + 20 数值，留余量取 124px） |
+
+```html
+<div class="dash-metric-cards">
+  <div class="dash-metric-card dash-metric-card--stack">  <!-- 纵向长方形；近似 1:1 追加 dash-metric-card--stack--sq -->
+    <img src="icons/metric-base.svg" alt="" />
+    <div class="dash-metric-card__text">
+      <div class="dash-metric-card__label">告警总数</div>
+      <div class="dash-metric-card__value">4897<span class="dash-metric-card__unit">条</span></div>
+    </div>
+  </div>
+</div>
+```
+
+```css
+.dash-metric-card--stack { flex-direction: column; justify-content: center; padding-left: 0; gap: 0; }
+.dash-metric-card--stack > img { width: 60px; height: 60px; }
+.dash-metric-card--stack .dash-metric-card__text { align-items: center; margin-top: 20px; }  /* 纵向长方形：图标—名称 20px */
+.dash-metric-card--stack--sq .dash-metric-card__text { margin-top: 16px; }                    /* 近似 1:1：图标—名称 16px */
 ```
 
 ### 变体：指标类模块卡片 · 模板二（矩形符号 · 无底座图标）
