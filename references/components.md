@@ -312,7 +312,7 @@
   </div>
   ```
 - **坐标轴**：横/纵刻度文字 **14px `#FFFFFF` 70%**，`axisLabel.margin: 8`（字体距图表基线 8px）
-- **横轴首尾标签贴边对齐**：category 轴 `boundaryGap: false` 时两端标签默认以刻度为中心，会各溢出半个标签宽度到绘图区（基线）外；必须用 `axisLabel.formatter` + `rich` 让**首标签左缘对齐基线左端、尾标签右缘对齐基线右端**，中间标签仍以刻度为中心；末刻度须显示（`interval` 回调包含末索引），**不得隐藏末标签规避溢出**：
+- **横轴首尾标签贴边对齐 + 刻度均匀分布**：category 轴 `boundaryGap: false` 时两端标签默认以刻度为中心，会各溢出半个标签宽度到绘图区（基线）外；必须用 `axisLabel.formatter` + `rich` 让**首标签左缘对齐基线左端、尾标签右缘对齐基线右端**，中间标签仍以刻度为中心，**不得隐藏末标签规避溢出**。同时**显示出来的刻度标签必须均匀分布**——相邻显示标签的间距相等，不允许出现末尾两标签间距突变：`interval` 取固定步长 `k` 且 `(数据点数 − 1) % k === 0`（如 25 点取 `interval: 3`），或数据点较少（≤ 13）时 `interval: 0` 全显示；**禁止**用「偶数位 + 末索引」这类回调造成间距不均：
   
   ```js
   const edgeLabel = (labels, extra) => ({
@@ -323,7 +323,8 @@
       er: { color: 'rgba(255,255,255,.7)', fontSize: 14, width: 0, align: 'right' }
     }
   });
-  // xAxis.axisLabel: edgeLabel(hours, { interval: (i) => i % 2 === 0 || i === hours.length - 1 })
+  // xAxis.axisLabel: edgeLabel(hours, { interval: 0 })        // 数据点少，全显示（等距）
+  // xAxis.axisLabel: edgeLabel(hours, { interval: 3 })        // 25 点：0,3,…,24 等距且含首尾
   ```
 - **零刻度基线**（`xAxis.axisLine`）`#FFFFFF` 70%；其余横向刻度基线（`yAxis.splitLine`，只保留横向）为**直线（实线）** `rgba(255, 255, 255, .15)`，不加虚线样式
 - 面积图渐变：**仅当曲线向量（系列）< 4 时绘制** `rgba(色, .35) → rgba(色, .02)` 纵向渐变；**向量 ≥ 4 时不绘制面积渐变**（多序列渐变叠加互相混色、压暗面板并淹没折线）

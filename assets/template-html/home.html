@@ -762,6 +762,7 @@
           axisLine: { lineStyle: { color: AXIS_BASELINE } }, axisTick: { show: false },
           axisLabel: {
             color: AXIS_TEXT, fontSize: 14, margin: 8,
+            interval: 3,
             formatter: (v, i) => i === 0 ? '{el|' + v + '}' : (i === hours.length - 1 ? '{er|' + v + '}' : v),
             rich: { el: { color: AXIS_TEXT, fontSize: 14, width: 0, align: 'left' }, er: { color: AXIS_TEXT, fontSize: 14, width: 0, align: 'right' } }
           } },
