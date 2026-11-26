@@ -392,7 +392,7 @@
 - 面积图渐变：**仅当曲线向量（系列）< 4 时绘制** `rgba(色, .35) → rgba(色, .02)` 纵向渐变；**向量 ≥ 4 时不绘制面积渐变**（多序列渐变叠加互相混色、压暗面板并淹没折线）
 - **柱状图柱宽与圆角**：柱顶圆角 **2px**（`itemStyle.borderRadius: [2, 2, 0, 0]`，仅左上/右上，底部直角）。柱宽与柱间距随向量数（系列数）变化——**1 或 2 个向量**：柱宽 **16px**（`barWidth: 16`）、柱间距 **12px**（单系列用 `barCategoryGap: 12`，多系列用 `barGap: 12`）；**≥ 3 个向量**：柱宽 **12px**（`barWidth: 12`）、柱间距 **8px**（`barGap: 8`），圆角不变
 - **柱状图单向量渐变**：单一向量时柱体用**纵向渐变（下→上）`#5A76E5 → #85EDF3`**（`new echarts.graphic.LinearGradient(0, 1, 0, 0, [{ offset: 0, color: '#5A76E5' }, { offset: 1, color: '#85EDF3' }])`，色值固定、不随面板序列色变化）；多向量时仍按向量取 `--chart-*` 序列色、不做渐变
-- **柱顶数值标签**：**12px `#FFFFFF` 100%**，与柱顶间距 **2px**（`label: { show: true, position: 'top', distance: 2, color: '#FFFFFF', fontSize: 12 }`），数字字体 `--dash-font-numeric`
+- **柱顶数值标签**：**12px `#FFFFFF` 100%**，与柱顶间距 **4px**（`label: { show: true, position: 'top', distance: 4, color: '#FFFFFF', fontSize: 12 }`），数字字体 `--dash-font-numeric`
 - Tooltip：底 `#0B2344`，描边 `rgba(104,160,248,.3)`，文字 12px
 
 ```js
