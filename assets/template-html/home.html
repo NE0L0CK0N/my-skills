@@ -252,6 +252,7 @@
   .dash-panel__ring { position: absolute; left: 7px; top: 10px; width: 40px; height: 40px; pointer-events: none; }
   .dash-panel__title { position: relative; margin-left: 24px; font-size: 20px; font-weight: 500; color: #fff; transform: translateY(-1px); white-space: nowrap; }
   .dash-panel__extra { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--dash-text-3); white-space: nowrap; }
+  .dash-unit { font-size: 12px; color: var(--dash-text-3); }
   .dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 0 20px 16px; overflow: hidden; }
   /* 表格滚动容器：滚动由内层 <el-scrollbar> 组件接管（遵循 Element Plus 组件内建滚动交互逻辑，不自建交互）；
      容器沿用 .dash-panel__body 的 overflow: hidden 裁剪与内边距——表格距卡片右缘 20px、下缘 16px */
@@ -488,6 +489,9 @@
           <div class="dash-panel__header">
             <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
             <span class="dash-panel__title">负荷曲线样例</span>
+            <div class="dash-panel__extra" style="padding-right: 148px;">  <!-- 预留图例宽度（约 124px）+ 24px 间距，其余元素排布于图例左侧 -->
+              <span class="dash-unit">单位：kW</span>
+            </div>
             <div class="dash-panel__extra dash-panel__extra--legend">
               <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>今日</span>
               <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>昨日</span>

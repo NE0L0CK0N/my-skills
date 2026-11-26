@@ -24,7 +24,7 @@
 | 标题图标 | 必须引用 `assets/icons/panel-ring.svg`（40×40 帧），绝对定位于面板左上角 `(7, 10)`（随标题区 60px 重新居中）；禁止用 CSS 画圆替代 |
 | 标题区高度 | 60px（由图标帧 10 + 40 + 10 推得）；标题区高 = body 内容距卡片上缘的距离（body `padding-top: 0`） |
 | 标题 | 20px / 500 / `#FFFFFF`，左缘距面板 48px（紧跟图标帧之后），垂直居中于标题区并**视觉居中于左侧圆环图标**（`translateY(-1px)` 补偿思源黑体度量偏下，圆环几何中心 = 标题区中心 32px） |
-| 标题右侧 | 图例或轻量操作，12px / `#8090A0` |
+| 标题右侧 | 图例或轻量操作，12px / `#8090A0`；曲线面板图例与其他操作**共存**时按第 10 节规则——图例绝对定位右上，其余元素在图例左侧依次排布 |
 
 状态：
 
@@ -295,6 +295,22 @@
 - 统一用 ECharts，容器 `height: 100%`，`background: transparent`
 - **曲线图表主体填满 body 内的 `.dash-metrics`**：`.dash-panel__body` 遵循模块卡片布局规范（距卡片上缘 60px、下 16px、左右 20px，不做豁免）；`.dash-metrics` 遵循第 1 节规范（网格间距 12px），曲线场景取单列 `grid-template-columns: minmax(0, 1fr)`、`height: 100%`，图表作为网格单元 `width/height: 100%` 填满；ECharts `grid: { left: 0, right: 0, top: 10, bottom: 0, containLabel: true }`（绘图区左右下边距 0；**顶部须预留 10px ≈ 最高刻度标签半高**——`top: 0` 时 y 轴最大值标签以顶部刻度线为中心，文字上半会被容器裁切，如「100」显示不全）
 - **图例**（`.dash-legend--chart` + `.dash-panel__extra--legend`）：靠右固定，**距模块卡片右边 20px、上边 24px**，图例间距 **24px**；色块 **14×14px 矩形、圆角 2px**；说明文字 **14px `#FFFFFF` 70%**，与色块间距 **8px**。给曲线面板的图例专用修饰类，不影响通用图例/环图图例
+- **图例与其他标题栏元素共存**（曲线面板）：图例仍按上条**绝对定位右上（距右 20px、上 24px）不变**；其余元素（单位标注、下拉、图标按钮等）保持 `margin-left: auto` 靠右、在图例**左侧**依次排布（元素间距 16px），并给操作区设置 `padding-right = 图例宽度 + 24px` 预留空间避免与图例重叠（图例宽度按项数估算：单项 ≈ 色块 14px + 间距 8px + 文字宽度，图例间距 24px）：
+  
+  ```html
+  <!-- 曲线面板标题栏：其他操作靠右排布于图例左侧，图例绝对定位右上 -->
+  <div class="dash-panel__header">
+    <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+    <span class="dash-panel__title">负荷曲线样例</span>
+    <div class="dash-panel__extra" style="padding-right: 148px;">  <!-- 148px = 图例宽度（约 124px）+ 24px 间距 -->
+      <span class="dash-unit">单位：kW</span>
+    </div>
+    <div class="dash-panel__extra dash-panel__extra--legend">
+      <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>今日</span>
+      <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-2)"></i>昨日</span>
+    </div>
+  </div>
+  ```
 - **坐标轴**：横/纵刻度文字 **14px `#FFFFFF` 70%**，`axisLabel.margin: 8`（字体距图表基线 8px）
 - **零刻度基线**（`xAxis.axisLine`）`#FFFFFF` 70%；其余横向刻度基线（`yAxis.splitLine`，只保留横向）为**直线（实线）** `rgba(255, 255, 255, .15)`，不加虚线样式
 - 面积图渐变：`rgba(色, .35) → rgba(色, .02)`
