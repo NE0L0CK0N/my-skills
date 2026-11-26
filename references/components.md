@@ -101,6 +101,8 @@
 
 与玻璃数据卡片（`dash-metric-strip`）**不是同一组件**：玻璃数据卡片是独立模块卡片（80px 高、渐变描边、blur 200），模板一是**面板内**的指标单元（带 8px 圆角底部图层），用于面板 body 内 2×2 / 自适应网格布局。样例页为工作区 `home-template.html` 左列底部面板（Skill 模板 `assets/template-html/home.html`）。
 
+**适用范围**：面板内**带大图标的指标类模块卡片**一律采用模板一并引用 `metric-base.svg` 底座图标（禁止 CSS 自绘彩色圆形/方形图标容器）；**无底座图标**的指标单元一律采用模板二（矩形符号），指标名称前**不得再加任何其他图标**（底座图标、el-icon 等均不允许——符号与图标二选一）。
+
 ```html
 <div class="dash-metric-cards">
   <div class="dash-metric-card">
@@ -160,8 +162,8 @@
 |---|---|
 | 容器 `.dash-metric-cards--v2` | 同模板一 grid 均分，但单格高度**最小 48px、最大值不限制**（`grid-template-rows: minmax(48px, auto)`） |
 | 底座图标 | 无——以 6×6 矩形符号替代 |
-| 矩形符号 | 6×6px、圆角 1px、`#69A5FA` 100%（`.dash-metric-card__bullet`），距单元左缘 **20px**，与名称行上下居中对齐 |
-| 文字左边距 | 名称/数值/单位距单元左缘 **34px**（符号右缘 26px 与名称之间 8px） |
+| 矩形符号 | 6×6px、圆角 1px、`#69A5FA` 100%（`.dash-metric-card__bullet`），距单元左缘 **16px**，与名称文字间距 **12px**，与名称行上下居中对齐；名称前**不得再加其他图标** |
+| 文字左边距 | 名称/数值/单位距单元左缘 **34px**（16px 符号左距 + 6px 符号宽 + 12px 文字间距） |
 | 行距 | 名称行与「数值+单位」行间距随单元高度自适应 **0–8px**：文字块高度 `calc(100% - 24px)`，`row-gap: clamp(0px, calc((100% - 36px) / 2), 8px)` |
 | 数值行内容 | 两种形态：① **状态标签**（`dash-tag`，首页样例未指明内容时默认仅主色/成功色，见 `layout-rules.md` 第 10 节）；② **数字类数值**——遵循模板一规则（20px/500 `#8CBCFF` 数字字体，单位 16px 白 70% 同行、间距 2px） |
 | 面板 body 间距 | 模板二所在面板的 body 遵循标准规则（内容距卡片上缘 60px、下 16px、左右 20px），**不额外加 `padding-top`** |
@@ -182,8 +184,8 @@
 .dash-metric-cards--v2 { grid-template-rows: minmax(48px, auto); }
 .dash-metric-card--v2 { padding-left: 34px; }
 .dash-metric-card--v2 .dash-metric-card__text { height: calc(100% - 24px); row-gap: clamp(0px, calc((100% - 36px) / 2), 8px); }
-.dash-metric-card--v2 .dash-metric-card__label { display: flex; align-items: center; gap: 8px; overflow: visible; }
-.dash-metric-card__bullet { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 1px; background: #69A5FA; margin-left: -14px; }
+.dash-metric-card--v2 .dash-metric-card__label { display: flex; align-items: center; gap: 12px; overflow: visible; }
+.dash-metric-card__bullet { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 1px; background: #69A5FA; margin-left: -18px; }
 .dash-metric-card__label-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 ```
 
