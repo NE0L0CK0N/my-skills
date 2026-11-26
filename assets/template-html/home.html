@@ -272,7 +272,7 @@
      图例行靠右固定（距卡片右 20px、上 24px），图例间 24px */
   .dash-legend--chart { gap: 8px; font-size: 14px; color: rgba(255, 255, 255, .7); }
   .dash-legend--chart .dash-legend__swatch { width: 14px; height: 14px; flex: 0 0 14px; }
-  .dash-panel__extra--legend { position: absolute; right: 20px; top: 24px; margin-left: 0; gap: 24px; }
+  .dash-panel__extra--legend { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); margin-left: 0; gap: 24px; }
 
   /* 环状图模块：dash-metrics 一排两列等分 .dash-panel__body（容器占满 body，左右各 1/2）——
      左列环图居中（单元上下内边距 12px，外径随短边自适应）、右列图例靠左竖排（项距 4–16px 随环图大小自适应，样式沿用曲线图例规范） */
@@ -759,7 +759,12 @@
         grid: { left: 0, right: 0, top: 10, bottom: 0, containLabel: true },
         tooltip: { trigger: 'axis', backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 } },
         xAxis: { type: 'category', boundaryGap: false, data: hours,
-          axisLine: { lineStyle: { color: AXIS_BASELINE } }, axisTick: { show: false }, axisLabel: { color: AXIS_TEXT, fontSize: 14, margin: 8 } },
+          axisLine: { lineStyle: { color: AXIS_BASELINE } }, axisTick: { show: false },
+          axisLabel: {
+            color: AXIS_TEXT, fontSize: 14, margin: 8,
+            formatter: (v, i) => i === 0 ? '{el|' + v + '}' : (i === hours.length - 1 ? '{er|' + v + '}' : v),
+            rich: { el: { color: AXIS_TEXT, fontSize: 14, width: 0, align: 'left' }, er: { color: AXIS_TEXT, fontSize: 14, width: 0, align: 'right' } }
+          } },
         yAxis: { type: 'value', splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXIS_TEXT, fontSize: 14, margin: 8 } },
         series: [mk('今日', '#69A5FA', wave(58, 26, 0)), mk('昨日', '#79F2D4', wave(40, 22, 2))]
       });
