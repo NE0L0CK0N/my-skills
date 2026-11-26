@@ -196,7 +196,7 @@
 | 项 | 值 |
 |---|---|
 | 容器 `.dash-metric-cards--v3` | 同模板二 grid 均分（`grid-template-rows: minmax(48px, auto)`） |
-| 名称行 | 矩形符号 + 指标名称 +「数值+单位」**同行**：数值/单位沿用模板一数值规格（20px/500 `#8CBCFF` 数字字体，单位 16px 白 70% 同行 2px）；数值 `margin-left: auto` **与容器靠右对齐、右边距 16px**（由 label 行 `padding-right: 16px` 提供），数值与名称 **Y 轴居中对齐**（label 行 `align-items: center`） |
+| 名称行 | 矩形符号 + 指标名称 +「数值+单位」**同行**：数值/单位沿用模板一数值规格（20px/500 `#8CBCFF` 数字字体，单位 16px 白 70% 同行 2px）；数值 `margin-left: auto` **与容器靠右对齐、右边距 16px**（由 label 行 `padding-right: 16px` 提供），数值与名称 **Y 轴居中对齐**（label 行 `align-items: center`）。文字块须 `flex: 1 1 auto` 占满单元宽度、名称文字 `flex: 0 1 auto` 不抢占剩余空间，否则 `margin-left: auto` 不生效、数值无法贴右 |
 | 时间行 | 第二行：**具体日期 + 具体时间**两个数值（各占一段、间距 8px），**12px `#FFFFFF` 35%**（`rgba(255, 255, 255, .35)`），**与容器靠右对齐、右边距 16px** |
 | 行距 | 第一、二行间距遵循模板二规则：文字块高度 `calc(100% - 24px)`，`row-gap: clamp(0px, calc((100% - 36px) / 2), 8px)` |
 | 名称截断 | 同模板二 `__label-text`；数值靠右固定、不参与截断 |
@@ -215,8 +215,9 @@
 ```css
 .dash-metric-cards--v3 { grid-template-rows: minmax(48px, auto); }
 .dash-metric-card--v3 { padding-left: 34px; }
-.dash-metric-card--v3 .dash-metric-card__text { height: calc(100% - 24px); row-gap: clamp(0px, calc((100% - 36px) / 2), 8px); }
+.dash-metric-card--v3 .dash-metric-card__text { flex: 1 1 auto; height: calc(100% - 24px); row-gap: clamp(0px, calc((100% - 36px) / 2), 8px); }
 .dash-metric-card--v3 .dash-metric-card__label { display: flex; align-items: center; gap: 12px; overflow: visible; padding-right: 16px; }
+.dash-metric-card--v3 .dash-metric-card__label-text { flex: 0 1 auto; }
 .dash-metric-card--v3 .dash-metric-card__value { margin-left: auto; flex: 0 0 auto; }  /* 数值靠右（右边距 16px 由 label padding-right 提供）、与名称 Y 轴居中 */
 .dash-metric-card--v3 .dash-metric-card__time { display: flex; justify-content: flex-end; gap: 8px; padding-right: 16px; font-size: 12px; line-height: 1; color: rgba(255, 255, 255, .35); }
 ```
