@@ -159,8 +159,8 @@
 |---|---|
 | 布置 | 图标（60×60px）在上，名称行、「数值+单位」行依次在下；整组垂直居中于单元 |
 | 图标—名称间距 | **20px**（纵向长方形容器，`.dash-metric-card--stack`）／ **16px**（近似 1:1 容器，`.dash-metric-card--stack--sq`） |
-| 名称—数值行距 | 4px（同上） |
-| 单元最小高度 | 约 124px（60 图标 + 20 间距 + 16 名称 + 4 行距 + 20 数值，留余量取 124px） |
+| 名称—数值行距 | **8px**（仅纵排布置，覆盖基础的 4px） |
+| 单元最小高度 | 约 128px（60 图标 + 20 间距 + 16 名称 + 8 行距 + 20 数值，留余量取 128px） |
 
 ```html
 <div class="dash-metric-cards">
@@ -177,7 +177,7 @@
 ```css
 .dash-metric-card--stack { flex-direction: column; justify-content: center; padding-left: 0; gap: 0; }
 .dash-metric-card--stack > img { width: 60px; height: 60px; }
-.dash-metric-card--stack .dash-metric-card__text { align-items: center; margin-top: 20px; }  /* 纵向长方形：图标—名称 20px */
+.dash-metric-card--stack .dash-metric-card__text { align-items: center; margin-top: 20px; row-gap: 8px; }  /* 纵向长方形：图标—名称 20px、名称—数值 8px */
 .dash-metric-card--stack--sq .dash-metric-card__text { margin-top: 16px; }                    /* 近似 1:1：图标—名称 16px */
 ```
 
@@ -256,14 +256,14 @@
 | 语义 | 颜色（文字；底色为其 25%） | 场景 |
 |---|---|---|
 | 正常 / 达标 / 成功 / 已执行 | `#79F2D4` | 运行正常、达标、执行成功 |
-| 待启动 / 未解锁 / 已结束 | `#FFFFFF`（底色白 20%） | 中性态 |
+| 待启动 / 未解锁 / 已结束 | 文字 `#FFFFFF` 90%（`rgba(255, 255, 255, .9)`）；底色 `rgba(255, 255, 255, .15)`（白 15%） | 中性态 |
 | 警告 / 待处置 | `#F7BC63` | 待处理态 |
 | 故障 / 越限 / 告警 | `#F26193` | 异常态 |
 | 进行中 / 已启动 | `#8CBCFF` | 过程态 |
 
-标签使用上表**专用色板**，不等同于 `--el-color-*` 语义色（后者仍用于按钮、进度条等）；中性态（info）文字纯白、底色白 20%。
+标签使用上表**专用色板**，不等同于 `--el-color-*` 语义色（后者仍用于按钮、进度条等）；中性态（info）文字 `#FFFFFF` 90%、底色白 15%。
 
-规格：字号 16px，圆角 8px，无描边，底色取对应专用色 25%（info 为白 20%）；内边距**上下 5px、左右 18px**（高随文字自适应）——实现为 `padding: 4px 18px 6px`，因中文字体（Noto Sans SC）墨迹中心相对行盒中心**偏下 1px**（canvas 实测），上下不对称内边距作光学修正，视觉等效上下各 5px；`line-height: 1`（不继承单元格 23px 行高）、`vertical-align: middle`。
+规格：字号 16px，圆角 8px，无描边，底色取对应专用色 25%（info 为白 15%、文字白 90%）；内边距**上下 5px、左右 18px**（高随文字自适应）——实现为 `padding: 4px 18px 6px`，因中文字体（Noto Sans SC）墨迹中心相对行盒中心**偏下 1px**（canvas 实测），上下不对称内边距作光学修正，视觉等效上下各 5px；`line-height: 1`（不继承单元格 23px 行高）、`vertical-align: middle`。
 
 表格内使用约束：
 
