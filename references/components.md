@@ -366,12 +366,10 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
 }
 .el-select__popper .el-select-dropdown__item.hover,
 .el-select__popper .el-select-dropdown__item:hover { background: rgba(150, 192, 250, .12); color: #FFFFFF; }
-/* 单选选中项：96C0FA 12%，悬浮 15%，文字白 100% */
-.el-select__popper .el-select-dropdown__item.is-selected { color: #FFFFFF; background: rgba(150, 192, 250, .12); }
-.el-select__popper .el-select-dropdown__item.is-selected.hover { background: rgba(150, 192, 250, .15); }
-/* 多选选中项/标签：唯一的 69A5FA 应用范围（.is-multiple 作用域，须置于单选规则之后） */
-.el-select__popper .el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected { color: #8CBCFF; background: rgba(105, 165, 250, .25); }
-.el-select__popper .el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected.hover { background: rgba(105, 165, 250, .35); }
+/* 选中项（单选与多选统一，同多选规范）：底 69A5FA 25%、悬浮 35%、文字 8CBCFF；不加粗（EP 默认 is-selected 为 700，须覆写 400） */
+.el-select__popper .el-select-dropdown__item.is-selected { color: #8CBCFF; background: rgba(105, 165, 250, .25); font-weight: 400; }
+.el-select__popper .el-select-dropdown__item.is-selected.hover { background: rgba(105, 165, 250, .35); }
+/* 多选勾选图标（✓ 随选中项文字色） */
 .el-select__popper .el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected .el-icon { color: #8CBCFF; }
 .el-select__popper .el-select__empty { color: rgba(255, 255, 255, .35); }
 .el-select__popper .el-select-group__title { font-size: 14px; color: rgba(255, 255, 255, .35); }
@@ -384,7 +382,7 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
 .el-form-item__error { color: #F26193; }
 ```
 
-注：多选与单选的选中项样式在 `.is-selected` 上重叠——单选选择器作用于非 multiple 菜单，多选规则带 `.is-multiple` 作用域（多选选中项是**唯一**使用 `#69A5FA` 的场景：选中项底 25%/悬浮 35%、文字与勾选图标 `#8CBCFF`）；实现时多选规则须放在单选规则之后以正确覆盖。
+注：选中项样式（单选与多选）**统一采用多选规范**——底色 69A5FA 25%/悬浮 35%、文字 `#8CBCFF`、**不加粗**（EP 默认 `.is-selected` 为 `font-weight: 700`，须覆写 400）；`.is-selected` 规则作用于单选与多选菜单，多选仅额外保留勾选图标着色规则。
 
 箭头实现要点（1.5px 粗细）：EP 自带 `ArrowDown` 为填充式 SVG，CSS 无法改粗细；注册一个 `stroke-width: 1.5` 的 chevron 组件作 `suffix-icon`（`fill: none` + `currentColor`，颜色随 `.el-select__suffix` 状态变化，展开旋转由 el-icon 的 `is-reverse` 保留）：
 
@@ -414,21 +412,19 @@ app.component('DashCaret', {
 | 下拉菜单底色 | — | — | — | 96C0FA 12% + blur 150 | 96C0FA 12% + blur 150 | — |
 | 菜单内选项字体颜色 | — | — | — | FFFFFF 70% | FFFFFF 100% | — |
 | 菜单内选项框底色 | — | — | — | 96C0FA 0%（透明） | 96C0FA 12% | — |
-| 菜单内选中项（单选）底色 | — | — | — | 96C0FA 12% | 96C0FA 15% | — |
-| 菜单内选中项（单选）字体颜色 | — | — | — | FFFFFF 100% | FFFFFF 100% | — |
+| 菜单内选中项底色（单选与多选统一） | — | — | — | 69A5FA 25% | 69A5FA 35% | — |
+| 菜单内选中项字体颜色（单选与多选统一，不加粗） | — | — | — | 8CBCFF 100% | 8CBCFF 100% | — |
 | 菜单外描边/阴影 | — | — | — | 无 | — | — |
 | 菜单空态文字颜色 | — | — | — | FFFFFF 35% | — | — |
 | 菜单加载中文字/图标颜色 | — | — | — | FFFFFF 35% | — | — |
 | 菜单分组标题文字颜色（14px） | — | — | — | FFFFFF 35% | FFFFFF 70% | — |
 | 表单错误提示文字颜色 | #F26193（危险色，恒定） | | | | | |
 
-**多选专属（唯一使用 `#69A5FA` 的场景，其余一律 `#96C0FA` 系）**：
+**多选专属补充**（选中项底色/文字已与单选统一为 69A5FA/8CBCFF 规范——见上表；以下为多选模式独有的元素）：
 
 | 多选元素 | 下拉展开 | 选项悬浮 |
 |---|---|---|
 | 选中项勾选图标 ✓ | `#8CBCFF` | `#8CBCFF` |
-| 选中项底色 | 69A5FA 25% | 69A5FA 35% |
-| 选中项文字颜色 | `#8CBCFF` | `#8CBCFF` |
 | 标签（tag）底色 | 69A5FA 25% | 69A5FA 35% |
 | 标签文字颜色 | `#8CBCFF` | `#8CBCFF` |
 | 标签关闭按钮 ×（默认/悬浮） | FFFFFF 35% / FFFFFF 70% | — |
