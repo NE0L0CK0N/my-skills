@@ -26,6 +26,43 @@
 | 标题 | 20px / 500 / `#FFFFFF`，左缘距面板 48px（紧跟图标帧之后），垂直居中于标题区并**视觉居中于左侧圆环图标**（`translateY(-1px)` 补偿思源黑体度量偏下，圆环几何中心 = 标题区中心 32px） |
 | 标题右侧 | 图例或轻量操作，12px / `#8090A0`；曲线面板图例与其他操作**共存**时按第 10 节规则——图例绝对定位右上，其余元素在图例左侧依次排布 |
 
+### 标题栏右侧统计标签 dash-stat-tag
+
+模块卡片标题栏右上角的**统计类键值标签**（如「总计：3480 kW」），位于标题栏右侧、与标题同轴垂直居中；图标按钮等其他操作位于标签块右侧（间距 16px，不受标签影响）。
+
+| 项 | 值 |
+|---|---|
+| 容器（色块） | 高 **32px**，宽随标签文本自适应；文字距色块左右边缘 **16px**；填充 `#96C0FA` 8%（`rgba(150, 192, 250, .08)`） |
+| 文字字号 | 指标名称、数值、数值单位**均为 16px**，单行不换行 |
+| 指标名称 | `#FFFFFF` 100%，与数值以「**：**」分隔（冒号属名称部分，随名称色） |
+| 数值 | `#8CBCFF` 100%（数字字体 `--dash-font-numeric`） |
+| 数值单位 | `#FFFFFF` 70%，紧随数值之后（间距 2px） |
+| 多键值组 | 多个键值组**共用同一个色块容器**（不各组独立成块），组间间距 **12px** |
+
+```html
+<!-- 单键值组 -->
+<div class="dash-panel__extra">
+  <span class="dash-stat-tag">
+    <span class="dash-stat-tag__item">
+      <span class="dash-stat-tag__label">全站最高：</span><span class="dash-stat-tag__value">1374</span><span class="dash-stat-tag__unit">kW</span>
+    </span>
+  </span>
+</div>
+<!-- 多键值组：共用一个色块，组间 12px -->
+<span class="dash-stat-tag">
+  <span class="dash-stat-tag__item"><span class="dash-stat-tag__label">总计：</span><span class="dash-stat-tag__value">3480</span><span class="dash-stat-tag__unit">kW</span></span>
+  <span class="dash-stat-tag__item"><span class="dash-stat-tag__label">峰值：</span><span class="dash-stat-tag__value">521</span><span class="dash-stat-tag__unit">kW</span></span>
+</span>
+```
+
+```css
+.dash-stat-tag { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; background: rgba(150, 192, 250, .08); gap: 12px; }
+.dash-stat-tag__item { display: inline-flex; align-items: baseline; font-size: 16px; white-space: nowrap; }
+.dash-stat-tag__label { color: #FFFFFF; }
+.dash-stat-tag__value { color: #8CBCFF; font-family: var(--dash-font-numeric); }
+.dash-stat-tag__unit { color: rgba(255, 255, 255, .7); margin-left: 2px; }
+```
+
 状态：
 
 | 状态 | 表现 |
