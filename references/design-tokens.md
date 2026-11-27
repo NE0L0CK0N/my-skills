@@ -139,8 +139,8 @@ body {
 | `--dash-space-4` | 16px | 卡片间距、栅格 gutter |
 | `--dash-space-5` | 24px | 面板内边距 |
 | `--dash-space-6` | 32px | 页面外边距 |
-| `--dash-radius-sm` | 4px | 标签、输入框 |
-| `--dash-radius-md` | 8px | 面板、按钮 |
+| `--dash-radius-sm` | 4px | 标签 |
+| `--dash-radius-md` | 8px | 面板、按钮、选择器/输入框 |
 | `--dash-radius-lg` | 12px | 弹窗、大卡片 |
 
 间距一律取 4 的倍数。

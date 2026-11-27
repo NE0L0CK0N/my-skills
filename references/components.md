@@ -296,16 +296,42 @@
 
 表头不居中、列宽按内容分配；数值列右对齐并开启 `tabular-nums`。
 
-## 5. 表单控件
+## 5. 表单控件（选择器 / 输入框及其变体）
 
-| 控件 | 变量 / 规格 |
+`el-select`、`el-input` 及以其为基础的变体（`el-date-picker` 等）统一以下规格。**仅调整样式，交互逻辑（悬浮、聚焦、清除、下拉展开、键盘导航等）一律遵循 Element Plus 组件规范，不做自定义交互**：
+
+| 项 | 值 |
 |---|---|
-| `el-input` | `--el-input-bg-color: rgba(8,28,60,.6)`、`--el-input-border-color: rgba(104,160,248,.2)`、`--el-input-text-color: #C0C8D0`、`--el-input-placeholder-color: #5C6B82`；高 32px；圆角 4px |
-| `el-select` | 同上；下拉面板用 `--el-bg-color-overlay: #0B2344`，描边同面板 |
-| `el-date-picker` | 同上；快捷选项文字 12px |
-| `el-form` 行内 | label 12px `#8090A0`，label 与控件间距 8px，行间距 12px |
-| 悬浮/聚焦 | 描边提升到 `rgba(104,160,248,.6)`，不加外发光 |
-| disabled | 底 `rgba(255,255,255,.03)`，文字 `#5C6B82`，描边 `rgba(104,160,248,.08)` |
+| 尺寸 | 默认宽 **200px**、高 **32px**（显式声明，不依赖 EP 默认宽度） |
+| 填充 | `#050E1A` 15%（`rgba(5, 14, 26, .15)`） |
+| 描边 | `#96C0FA` 25%（`rgba(150, 192, 250, .25)`），圆角 **8px** |
+| 框内文字 | 16px；**默认态（占位/未选择）`#FFFFFF` 35%**（`rgba(255, 255, 255, .35)`）；选择器小箭头同 `#FFFFFF` 35% |
+| 选中值文字 | 16px，沿用 `--el-input-text-color`（当前 `#C0C8D0`） |
+| 名称（label） | 位于文本框前（左），**16px `#FFFFFF` 100%**，与文本框间距 **16px**；行内表单行间距仍 12px |
+| 悬浮/聚焦 | 描边提升到 `rgba(104, 160, 248, .6)`，不加外发光 |
+| disabled | 底 `rgba(255, 255, 255, .03)`，文字 `#5C6B82`，描边 `rgba(104, 160, 248, .08)` |
+| 下拉面板 | `--el-bg-color-overlay: #0B2344`，描边同面板 |
+
+EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shadow` 绘制，`--el-input-border-color` 等变量不生效，须直接覆盖（已登记于 `element-plus-mapping.md` 例外登记）：
+
+```css
+.dash-panel .el-select { width: 200px; }
+.dash-panel .el-select .el-select__wrapper,
+.dash-panel .el-input .el-input__wrapper {
+  min-height: 32px;
+  background: rgba(5, 14, 26, .15);
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(150, 192, 250, .25) inset;
+  font-size: 16px;
+}
+.dash-panel .el-select .el-select__placeholder,
+.dash-panel .el-input .el-input__inner::placeholder { color: rgba(255, 255, 255, .35); }
+.dash-panel .el-select .el-select__suffix { color: rgba(255, 255, 255, .35); }
+.dash-panel .el-select .el-select__wrapper.is-hovering,
+.dash-panel .el-select .el-select__wrapper.is-focused,
+.dash-panel .el-input .el-input__wrapper:hover,
+.dash-panel .el-input .el-input__wrapper.is-focus { box-shadow: 0 0 0 1px rgba(104, 160, 248, .6) inset; }
+```
 
 ## 6. 按钮 button
 

@@ -109,3 +109,4 @@ Element Plus 在 CSS 变量模式下不会自动计算 `light-3/5/7/8/9` 与 `da
 | 日期 | 位置 | 覆盖内容 | 原因 |
 |---|---|---|---|
 | 2026-11-23 | `.dash-panel .el-table`（th/td 单元格、`tr.el-table__row--striped`） | 表头填充/文字色、行高 40px、斑马纹底色 `rgba(150,192,250,.03)`、取消行分隔横线 | EP 变量无法表达斑马纹双色交替与去横线；行高/字号经内部 class 控制密度 |
+| 2026-11-27 | `.dash-panel .el-select .el-select__wrapper`（含 `.is-hovering/.is-focused`、`.el-select__placeholder`、`.el-select__suffix`） | 填充 `rgba(5,14,26,.15)`、描边（box-shadow inset 1px `rgba(150,192,250,.25)`）、圆角 8px、占位文字/箭头白 35% | EP 2.9 选择器边框由 box-shadow 绘制，`--el-input-*` 变量不生效，须直接覆盖以统一表单控件新规格（见 components.md 第 5 节） |
