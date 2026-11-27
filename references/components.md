@@ -32,7 +32,7 @@
 
 | 项 | 值 |
 |---|---|
-| 容器（色块） | 高 **32px**，宽随标签文本自适应；文字距色块左右边缘 **16px**；填充 `#96C0FA` 8%（`rgba(150, 192, 250, .08)`） |
+| 容器（色块） | 高 **32px**，宽随标签文本自适应，**圆角 8px**；文字距色块左右边缘 **16px**；填充 `#96C0FA` 8%（`rgba(150, 192, 250, .08)`） |
 | 文字字号 | 指标名称、数值、数值单位**均为 16px**，单行不换行 |
 | 指标名称 | `#FFFFFF` 100%，与数值以「**：**」分隔（冒号属名称部分，随名称色） |
 | 数值 | `#8CBCFF` 100%（数字字体 `--dash-font-numeric`） |
@@ -56,12 +56,25 @@
 ```
 
 ```css
-.dash-stat-tag { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; background: rgba(150, 192, 250, .08); gap: 12px; }
+.dash-stat-tag { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 8px; background: rgba(150, 192, 250, .08); gap: 12px; }
 .dash-stat-tag__item { display: inline-flex; align-items: baseline; font-size: 16px; white-space: nowrap; }
 .dash-stat-tag__label { color: #FFFFFF; }
 .dash-stat-tag__value { color: #8CBCFF; font-family: var(--dash-font-numeric); }
 .dash-stat-tag__unit { color: rgba(255, 255, 255, .7); margin-left: 2px; }
 ```
+
+### 标题栏右上组件通用规则（统计标签、下拉、图标按钮、图例等）
+
+模块卡片标题栏（60px 标题区）右侧的所有组件统一遵循：
+
+| 项 | 值 |
+|---|---|
+| 距卡片右缘 | **一律 20px**——标题区右内边距取 20px（`.dash-panel__header { padding: 0 20px 0 24px }`，左侧仍 24px 供标题定位）；图例的绝对定位 `right: 20px` 与此一致 |
+| Y 轴位置 | **一律与标题文字垂直居中对齐**——标题区内 `align-items: center`；图例因绝对定位改用 `top: 50%; transform: translateY(-50%)` 同轴 |
+| 水平对齐 | 组件**统一靠右对齐**（`.dash-panel__extra { margin-left: auto }`） |
+| 组件间距 | 默认 **24px**（`.dash-panel__extra { gap: 24px }`）；**按钮与按钮之间 12px**；**图例与图例之间 24px**（`.dash-panel__extra--legend`） |
+
+实现要点：EP 自带 `.el-button + .el-button { margin-left: 12px }`，会与 flex `gap` 叠加成 36px，须以 `.dash-panel__extra .el-button + .el-button { margin-left: -12px }` 抵消（净 12px）。
 
 状态：
 
@@ -524,7 +537,7 @@ app.component('DashCaret', {
 - 统一用 ECharts，容器 `height: 100%`，`background: transparent`
 - **曲线图表主体填满 body 内的 `.dash-metrics`**：`.dash-panel__body` 遵循模块卡片布局规范（距卡片上缘 60px、下 16px、左右 20px，不做豁免）；`.dash-metrics` 遵循第 1 节规范（网格间距 12px），曲线场景取单列 `grid-template-columns: minmax(0, 1fr)`、`height: 100%`，图表作为网格单元 `width/height: 100%` 填满；ECharts `grid: { left: 0, right: 0, top: 10, bottom: 0, containLabel: true }`（绘图区左右下边距 0；**顶部须预留 10px ≈ 最高刻度标签半高**——`top: 0` 时 y 轴最大值标签以顶部刻度线为中心，文字上半会被容器裁切，如「100」显示不全）
 - **图例**（`.dash-legend--chart` + `.dash-panel__extra--legend`）：靠右固定，**距模块卡片右边 20px**；**Y 轴方向居中对齐模块卡片标题字体**（`top: 50%; transform: translateY(-50%)`，与 60px 标题栏内垂直居中的标题同轴，不再用固定 `top: 24px`）；图例间距 **24px**；色块 **14×14px 矩形、圆角 2px**；说明文字 **14px `#FFFFFF` 70%**，与色块间距 **8px**。**图表向量（系列）只有 1 个时不显示图例**（序列信息已由标题或数据类型下拉表达）。给曲线面板的图例专用修饰类，不影响通用图例/环图图例
-- **图例与其他标题栏元素共存**（曲线面板）：图例仍按上条**绝对定位右上（距右 20px、垂直居中于标题）不变**；其余元素（下拉、图标按钮等，**不含单位标注**——已取消，见下方纵坐标规则）保持 `margin-left: auto` 靠右、在图例**左侧**依次排布（元素间距 16px），并给操作区设置 `padding-right = 图例宽度 + 24px` 预留空间避免与图例重叠（图例宽度按项数估算：单项 ≈ 色块 14px + 间距 8px + 文字宽度，图例间距 24px）：
+- **图例与其他标题栏元素共存**（曲线面板）：图例仍按上条**绝对定位右上（距右 20px、垂直居中于标题）不变**；其余元素（下拉、图标按钮等，**不含单位标注**——已取消，见下方纵坐标规则）保持 `margin-left: auto` 靠右、在图例**左侧**依次排布（组件间距 24px，见第 1 节「标题栏右上组件通用规则」），并给操作区设置 `padding-right = 图例宽度 + 24px` 预留空间避免与图例重叠（图例宽度按项数估算：单项 ≈ 色块 14px + 间距 8px + 文字宽度，图例间距 24px）：
   
   ```html
   <!-- 曲线面板标题栏：其他操作靠右排布于图例左侧，图例绝对定位右上 -->
