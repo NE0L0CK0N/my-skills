@@ -304,8 +304,8 @@
 |---|---|
 | 尺寸 | 默认宽 **200px**、高 **32px**（显式声明，不依赖 EP 默认宽度） |
 | 填充 | `#050E1A` 15%（`rgba(5, 14, 26, .15)`） |
-| 描边 | `#96C0FA` 25%（`rgba(150, 192, 250, .25)`），圆角 **8px** |
-| 框内文字 | 16px；**默认态（占位/未选择）`#FFFFFF` 35%**（`rgba(255, 255, 255, .35)`）；选择器小箭头同 `#FFFFFF` 35% |
+| 描边 | `#96C0FA` 25%（`rgba(150, 192, 250, .25)`），**粗细 1.5px**，圆角 **8px** |
+| 框内文字 | 16px；**默认态（占位/未选择）`#FFFFFF` 35%**（`rgba(255, 255, 255, .35)`）；选择器小箭头同 `#FFFFFF` 35%、**粗细 1.5px**（EP 默认箭头为填充式图标、粗细不可调，须以 `stroke-width: 1.5` 的自定义 chevron SVG 作 `suffix-icon`，见下方实现要点） |
 | 选中值文字 | 16px，沿用 `--el-input-text-color`（当前 `#C0C8D0`） |
 | 名称（label） | 位于文本框前（左），**16px `#FFFFFF` 100%**，与文本框间距 **16px**；行内表单行间距仍 12px |
 | 悬浮/聚焦 | 描边提升到 `rgba(104, 160, 248, .6)`，不加外发光 |
@@ -321,7 +321,7 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
   min-height: 32px;
   background: rgba(5, 14, 26, .15);
   border-radius: 8px;
-  box-shadow: 0 0 0 1px rgba(150, 192, 250, .25) inset;
+  box-shadow: 0 0 0 1.5px rgba(150, 192, 250, .25) inset;
   font-size: 16px;
 }
 .dash-panel .el-select .el-select__placeholder,
@@ -330,8 +330,39 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
 .dash-panel .el-select .el-select__wrapper.is-hovering,
 .dash-panel .el-select .el-select__wrapper.is-focused,
 .dash-panel .el-input .el-input__wrapper:hover,
-.dash-panel .el-input .el-input__wrapper.is-focus { box-shadow: 0 0 0 1px rgba(104, 160, 248, .6) inset; }
+.dash-panel .el-input .el-input__wrapper.is-focus { box-shadow: 0 0 0 1.5px rgba(104, 160, 248, .6) inset; }
 ```
+
+箭头实现要点（1.5px 粗细）：EP 自带 `ArrowDown` 为填充式 SVG，CSS 无法改粗细；注册一个 `stroke-width: 1.5` 的 chevron 组件作 `suffix-icon`（`fill: none` + `currentColor`，颜色随 `.el-select__suffix` 状态变化，展开旋转由 el-icon 的 `is-reverse` 保留）：
+
+```js
+app.component('DashCaret', {
+  render() {
+    return Vue.h('svg', { viewBox: '0 0 12 12', width: '12', height: '12' }, [
+      Vue.h('path', { d: 'M2.5 4.5L6 8l3.5-3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+    ]);
+  }
+});
+// 模板：<el-select suffix-icon="DashCaret">…</el-select>
+```
+
+### 交互状态颜色登记表（待补全）
+
+选择器/输入框会随交互状态变化颜色的元素罗列如下，具体色值**留空待补**（`______` 为填空位；补全后请将值写回本表并同步上方 CSS 示例）。状态定义：**状态1 默认**（未交互）、**状态2 悬浮**（鼠标悬停框体）、**状态3 聚焦**（点击获得焦点）、**状态4 下拉展开**（选择器菜单打开时框体及菜单内各元素）、**状态5 选项悬浮**（菜单内选项悬停）、**状态6 禁用**。线框粗细与箭头粗细不随状态变化，固定 **1.5px**。
+
+| 会变化的元素 | 状态1 默认 | 状态2 悬浮 | 状态3 聚焦 | 状态4 下拉展开 | 状态5 选项悬浮 | 状态6 禁用 |
+|---|---|---|---|---|---|---|
+| 文本字体颜色（框内） | ______ | ______ | ______ | ______ | ______ | ______ |
+| 文本框底色 | ______ | ______ | ______ | ______ | — | ______ |
+| 文本框边框颜色 | ______ | ______ | ______ | ______ | — | ______ |
+| 文本框内控件颜色（箭头/清除按钮/前后缀图标） | ______ | ______ | ______ | ______ | — | ______ |
+| 下拉菜单底色 | — | — | — | ______ | ______ | — |
+| 菜单内选项字体颜色 | — | — | — | ______ | ______ | — |
+| 菜单内选项框底色 | — | — | — | ______ | ______ | — |
+| 菜单内选中项字体颜色 | — | — | — | ______ | ______ | — |
+| 菜单内选中项底色 | — | — | — | ______ | ______ | — |
+
+（`—` 表示该元素在此状态下不存在、无需取值；如另有需要登记的元素——如清除按钮悬浮、空态文字、多选标签底色等——可自行增加行。）
 
 ## 6. 按钮 button
 
