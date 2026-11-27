@@ -353,7 +353,9 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
   backdrop-filter: blur(150px);
   border-radius: 8px;
   border: none; box-shadow: none;
-  margin-top: 8px;                       /* 与文本框间距 8px */
+  width: 200px;                          /* 与文本框同宽，避免按内容收缩成 198px */
+  /* EP popper 默认在触发器下方 12px 处定位，须以 -4px 负外边距补偿，最终间距 8px */
+  margin-top: -4px;
 }
 .el-select__popper.el-popper .el-popper__arrow { display: none; }   /* 无描边无阴影，箭头一并隐藏 */
 .el-select__popper .el-select-dropdown__list { padding: 8px 0; }    /* 首/末选项距弹窗上下边 8px */
