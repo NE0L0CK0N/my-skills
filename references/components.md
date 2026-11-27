@@ -487,15 +487,15 @@ app.component('DashCaret', {
 - 统一用 ECharts，容器 `height: 100%`，`background: transparent`
 - **曲线图表主体填满 body 内的 `.dash-metrics`**：`.dash-panel__body` 遵循模块卡片布局规范（距卡片上缘 60px、下 16px、左右 20px，不做豁免）；`.dash-metrics` 遵循第 1 节规范（网格间距 12px），曲线场景取单列 `grid-template-columns: minmax(0, 1fr)`、`height: 100%`，图表作为网格单元 `width/height: 100%` 填满；ECharts `grid: { left: 0, right: 0, top: 10, bottom: 0, containLabel: true }`（绘图区左右下边距 0；**顶部须预留 10px ≈ 最高刻度标签半高**——`top: 0` 时 y 轴最大值标签以顶部刻度线为中心，文字上半会被容器裁切，如「100」显示不全）
 - **图例**（`.dash-legend--chart` + `.dash-panel__extra--legend`）：靠右固定，**距模块卡片右边 20px**；**Y 轴方向居中对齐模块卡片标题字体**（`top: 50%; transform: translateY(-50%)`，与 60px 标题栏内垂直居中的标题同轴，不再用固定 `top: 24px`）；图例间距 **24px**；色块 **14×14px 矩形、圆角 2px**；说明文字 **14px `#FFFFFF` 70%**，与色块间距 **8px**。**图表向量（系列）只有 1 个时不显示图例**（序列信息已由标题或数据类型下拉表达）。给曲线面板的图例专用修饰类，不影响通用图例/环图图例
-- **图例与其他标题栏元素共存**（曲线面板）：图例仍按上条**绝对定位右上（距右 20px、垂直居中于标题）不变**；其余元素（单位标注、下拉、图标按钮等）保持 `margin-left: auto` 靠右、在图例**左侧**依次排布（元素间距 16px），并给操作区设置 `padding-right = 图例宽度 + 24px` 预留空间避免与图例重叠（图例宽度按项数估算：单项 ≈ 色块 14px + 间距 8px + 文字宽度，图例间距 24px）：
+- **图例与其他标题栏元素共存**（曲线面板）：图例仍按上条**绝对定位右上（距右 20px、垂直居中于标题）不变**；其余元素（下拉、图标按钮等，**不含单位标注**——已取消，见下方纵坐标规则）保持 `margin-left: auto` 靠右、在图例**左侧**依次排布（元素间距 16px），并给操作区设置 `padding-right = 图例宽度 + 24px` 预留空间避免与图例重叠（图例宽度按项数估算：单项 ≈ 色块 14px + 间距 8px + 文字宽度，图例间距 24px）：
   
   ```html
   <!-- 曲线面板标题栏：其他操作靠右排布于图例左侧，图例绝对定位右上 -->
   <div class="dash-panel__header">
     <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
     <span class="dash-panel__title">负荷曲线样例</span>
-    <div class="dash-panel__extra" style="padding-right: 148px;">  <!-- 148px = 图例宽度（约 124px）+ 24px 间距 -->
-      <span class="dash-unit">单位：kW</span>
+    <div class="dash-panel__extra" style="padding-right: 148px;">  <!-- 148px = 图例宽度（约 124px）+ 24px 间距；不放「单位：xx」标注 -->
+      <!-- 数据类控件（下拉、图标按钮等） -->
     </div>
     <div class="dash-panel__extra dash-panel__extra--legend">
       <span class="dash-legend dash-legend--chart"><i class="dash-legend__swatch" style="background: var(--chart-1)"></i>今日</span>
@@ -504,6 +504,7 @@ app.component('DashCaret', {
   </div>
   ```
 - **坐标轴**：横/纵刻度文字 **14px `#FFFFFF` 70%**，`axisLabel.margin: 8`（字体距图表基线 8px）
+- **纵坐标单位**：**取消标题栏的「单位：xx」文字标注**（置于模块卡片上方碍眼、与图例/控件争夺空间）；单位以 `yAxis.axisLabel.formatter` **直接追加于纵坐标数值后**（如 `formatter: v => v + ' kW'`，右轴百分比等 `{value}%` 同理）；标题栏仅保留数据类控件与图例
 - **横轴首尾标签贴边对齐 + 刻度均匀分布**：category 轴 `boundaryGap: false` 时两端标签默认以刻度为中心，会各溢出半个标签宽度到绘图区（基线）外；必须用 `axisLabel.formatter` + `rich` 让**首标签左缘对齐基线左端、尾标签右缘对齐基线右端**，中间标签仍以刻度为中心，**不得隐藏末标签规避溢出**。同时**显示出来的刻度标签必须均匀分布**——相邻显示标签的间距相等，不允许出现末尾两标签间距突变：`interval` 取固定步长 `k` 且 `(数据点数 − 1) % k === 0`（如 25 点取 `interval: 3`），或数据点较少（≤ 13）时 `interval: 0` 全显示；**禁止**用「偶数位 + 末索引」这类回调造成间距不均：
   
   ```js
