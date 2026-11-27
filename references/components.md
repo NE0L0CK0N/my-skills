@@ -304,13 +304,10 @@
 |---|---|
 | 尺寸 | 默认宽 **200px**、高 **32px**（显式声明，不依赖 EP 默认宽度） |
 | 填充 | `#050E1A` 15%（`rgba(5, 14, 26, .15)`） |
-| 描边 | `#96C0FA` 25%（`rgba(150, 192, 250, .25)`），**粗细 1.5px**，圆角 **8px** |
-| 框内文字 | 16px；**默认态（占位/未选择）`#FFFFFF` 35%**（`rgba(255, 255, 255, .35)`）；选择器小箭头同 `#FFFFFF` 35%、**粗细 1.5px**（EP 默认箭头为填充式图标、粗细不可调，须以 `stroke-width: 1.5` 的自定义 chevron SVG 作 `suffix-icon`，见下方实现要点） |
-| 选中值文字 | 16px，沿用 `--el-input-text-color`（当前 `#C0C8D0`） |
+| 描边 | **白色系**：默认 `#FFFFFF` 25%（`rgba(255, 255, 255, .25)`），悬浮/聚焦/下拉展开 50%，禁用 25%；**粗细 1.5px**，圆角 **8px** |
+| 框内文字 | 16px；**占位（默认/悬浮/禁用）`#FFFFFF` 35%**、聚焦 100%、下拉展开 70%；**选中值/已输入文字 `#FFFFFF` 100%**（禁用 35%）；选择器小箭头同框内控件色、**粗细 1.5px**（EP 默认箭头为填充式图标、粗细不可调，须以 `stroke-width: 1.5` 的自定义 chevron SVG 作 `suffix-icon`，见下方实现要点） |
 | 名称（label） | 位于文本框前（左），**16px `#FFFFFF` 100%**，与文本框间距 **16px**；行内表单行间距仍 12px |
-| 悬浮/聚焦 | 描边提升到 `rgba(104, 160, 248, .6)`，不加外发光 |
-| disabled | 底 `rgba(255, 255, 255, .03)`，文字 `#5C6B82`，描边 `rgba(104, 160, 248, .08)` |
-| 下拉面板 | `--el-bg-color-overlay: #0B2344`，描边同面板 |
+| 下拉面板 | **无描边、无阴影**；底色 `#96C0FA` 12%（`rgba(150, 192, 250, .12)`）+ `backdrop-filter: blur(150px)` 毛玻璃；圆角 **8px**、宽 **200px**（与文本框同宽）、与文本框间距 **8px** |
 
 EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shadow` 绘制，`--el-input-border-color` 等变量不生效，须直接覆盖（已登记于 `element-plus-mapping.md` 例外登记）：
 
@@ -321,17 +318,71 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
   min-height: 32px;
   background: rgba(5, 14, 26, .15);
   border-radius: 8px;
-  box-shadow: 0 0 0 1.5px rgba(150, 192, 250, .25) inset;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25) inset;
   font-size: 16px;
 }
-.dash-panel .el-select .el-select__placeholder,
-.dash-panel .el-input .el-input__inner::placeholder { color: rgba(255, 255, 255, .35); }
-.dash-panel .el-select .el-select__suffix { color: rgba(255, 255, 255, .35); }
+/* 悬浮/聚焦：边框白 50% */
 .dash-panel .el-select .el-select__wrapper.is-hovering,
 .dash-panel .el-select .el-select__wrapper.is-focused,
 .dash-panel .el-input .el-input__wrapper:hover,
-.dash-panel .el-input .el-input__wrapper.is-focus { box-shadow: 0 0 0 1.5px rgba(104, 160, 248, .6) inset; }
+.dash-panel .el-input .el-input__wrapper.is-focus { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .5) inset; }
+/* 禁用：底 96C0FA 15%、边框白 25%、文字与控件白 35% */
+.dash-panel .el-select .el-select__wrapper.is-disabled,
+.dash-panel .el-input .el-input__wrapper.is-disabled {
+  background: rgba(150, 192, 250, .15);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25) inset;
+  color: rgba(255, 255, 255, .35);
+}
+/* 占位 35%（聚焦 100%、展开 70% 由 --el-input-text-color 承担选中值 100%） */
+.dash-panel .el-select .el-select__placeholder { color: rgba(255, 255, 255, .35); }
+.dash-panel .el-select .el-select__wrapper.is-focused .el-select__placeholder { color: rgba(255, 255, 255, 1); }
+.dash-panel .el-input .el-input__inner { color: #FFFFFF; }
+.dash-panel .el-input .el-input__inner::placeholder { color: rgba(255, 255, 255, .35); }
+/* 框内控件：默认 35%，悬浮/聚焦/展开 70%；清除按钮悬浮 70% */
+.dash-panel .el-select .el-select__suffix { color: rgba(255, 255, 255, .35); }
+.dash-panel .el-select .el-select__wrapper.is-hovering .el-select__suffix,
+.dash-panel .el-select .el-select__wrapper.is-focused .el-select__suffix { color: rgba(255, 255, 255, .7); }
+.dash-panel .el-select .el-select__suffix .el-icon:hover { color: rgba(255, 255, 255, .7); }
 ```
+
+下拉菜单（popper 传送至 body，样式须写在全局作用域）：
+
+```css
+.el-select__popper.el-popper {
+  background: rgba(150, 192, 250, .12);
+  backdrop-filter: blur(150px);
+  border-radius: 8px;
+  border: none; box-shadow: none;
+  margin-top: 8px;                       /* 与文本框间距 8px */
+}
+.el-select__popper.el-popper .el-popper__arrow { display: none; }   /* 无描边无阴影，箭头一并隐藏 */
+.el-select__popper .el-select-dropdown__list { padding: 8px 0; }    /* 首/末选项距弹窗上下边 8px */
+.el-select__popper .el-select-dropdown__item {
+  height: 32px; line-height: 32px; width: 192px; margin: 0 auto;     /* 192×32、与弹窗水平居中（左右各 4px） */
+  border-radius: 6px; padding: 0 10px;                               /* 文字 16px、左边距 10px、上下居中 */
+  font-size: 16px; color: rgba(255, 255, 255, .7); background: transparent;
+}
+.el-select__popper .el-select-dropdown__item.hover,
+.el-select__popper .el-select-dropdown__item:hover { background: rgba(150, 192, 250, .12); color: #FFFFFF; }
+/* 单选选中项：96C0FA 12%，悬浮 15%，文字白 100% */
+.el-select__popper .el-select-dropdown__item.is-selected { color: #FFFFFF; background: rgba(150, 192, 250, .12); }
+.el-select__popper .el-select-dropdown__item.is-selected.hover { background: rgba(150, 192, 250, .15); }
+/* 多选选中项/标签：唯一的 69A5FA 应用范围（.is-multiple 作用域，须置于单选规则之后） */
+.el-select__popper .el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected { color: #8CBCFF; background: rgba(105, 165, 250, .25); }
+.el-select__popper .el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected.hover { background: rgba(105, 165, 250, .35); }
+.el-select__popper .el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected .el-icon { color: #8CBCFF; }
+.el-select__popper .el-select__empty { color: rgba(255, 255, 255, .35); }
+.el-select__popper .el-select-group__title { font-size: 14px; color: rgba(255, 255, 255, .35); }
+/* 多选标签 */
+.el-select__selection .el-tag { background: rgba(105, 165, 250, .25); color: #8CBCFF; }
+.el-select__selection .el-tag:hover { background: rgba(105, 165, 250, .35); }
+.el-select__selection .el-tag .el-tag__close { color: rgba(255, 255, 255, .35); }
+.el-select__selection .el-tag .el-tag__close:hover { color: rgba(255, 255, 255, .7); background: transparent; }
+/* 表单校验错误提示文字（危险色） */
+.el-form-item__error { color: #F26193; }
+```
+
+注：多选与单选的选中项样式在 `.is-selected` 上重叠——单选选择器作用于非 multiple 菜单，多选规则带 `.is-multiple` 作用域（多选选中项是**唯一**使用 `#69A5FA` 的场景：选中项底 25%/悬浮 35%、文字与勾选图标 `#8CBCFF`）；实现时多选规则须放在单选规则之后以正确覆盖。
 
 箭头实现要点（1.5px 粗细）：EP 自带 `ArrowDown` 为填充式 SVG，CSS 无法改粗细；注册一个 `stroke-width: 1.5` 的 chevron 组件作 `suffix-icon`（`fill: none` + `currentColor`，颜色随 `.el-select__suffix` 状态变化，展开旋转由 el-icon 的 `is-reverse` 保留）：
 
@@ -346,23 +397,43 @@ app.component('DashCaret', {
 // 模板：<el-select suffix-icon="DashCaret">…</el-select>
 ```
 
-### 交互状态颜色登记表（待补全）
+### 交互状态颜色登记表（已补全）
 
-选择器/输入框会随交互状态变化颜色的元素罗列如下，具体色值**留空待补**（`______` 为填空位；补全后请将值写回本表并同步上方 CSS 示例）。状态定义：**状态1 默认**（未交互）、**状态2 悬浮**（鼠标悬停框体）、**状态3 聚焦**（点击获得焦点）、**状态4 下拉展开**（选择器菜单打开时框体及菜单内各元素）、**状态5 选项悬浮**（菜单内选项悬停）、**状态6 禁用**。线框粗细与箭头粗细不随状态变化，固定 **1.5px**。
+选择器/输入框会随交互状态变化颜色的元素登记如下。状态定义：**状态1 默认**（未交互）、**状态2 悬浮**（鼠标悬停框体）、**状态3 聚焦**（点击获得焦点）、**状态4 下拉展开**（选择器菜单打开时框体及菜单内各元素）、**状态5 选项悬浮**（菜单内选项悬停）、**状态6 禁用**。线框粗细与箭头粗细不随状态变化，固定 **1.5px**；`—` 表示该元素在此状态下不存在、无需取值。
 
 | 会变化的元素 | 状态1 默认 | 状态2 悬浮 | 状态3 聚焦 | 状态4 下拉展开 | 状态5 选项悬浮 | 状态6 禁用 |
 |---|---|---|---|---|---|---|
-| 文本字体颜色（框内） | ______ | ______ | ______ | ______ | ______ | ______ |
-| 文本框底色 | ______ | ______ | ______ | ______ | — | ______ |
-| 文本框边框颜色 | ______ | ______ | ______ | ______ | — | ______ |
-| 文本框内控件颜色（箭头/清除按钮/前后缀图标） | ______ | ______ | ______ | ______ | — | ______ |
-| 下拉菜单底色 | — | — | — | ______ | ______ | — |
-| 菜单内选项字体颜色 | — | — | — | ______ | ______ | — |
-| 菜单内选项框底色 | — | — | — | ______ | ______ | — |
-| 菜单内选中项字体颜色 | — | — | — | ______ | ______ | — |
-| 菜单内选中项底色 | — | — | — | ______ | ______ | — |
+| 文本字体颜色（框内·占位） | FFFFFF 35% | FFFFFF 35% | FFFFFF 100% | FFFFFF 70% | — | FFFFFF 35% |
+| 框内选中值/已输入文字颜色（非占位） | FFFFFF 100% | FFFFFF 100% | FFFFFF 100% | FFFFFF 100% | — | FFFFFF 35% |
+| 文本框底色 | 050E1A 15% | 050E1A 15% | 050E1A 15% | 050E1A 15% | — | 96C0FA 15% |
+| 文本框边框颜色 | FFFFFF 25% | FFFFFF 50% | FFFFFF 50% | FFFFFF 50% | — | FFFFFF 25% |
+| 文本框内控件颜色（箭头/前后缀图标） | FFFFFF 35% | FFFFFF 70% | FFFFFF 70% | FFFFFF 70% | — | FFFFFF 35% |
+| 清除按钮颜色 | FFFFFF 35% | FFFFFF 70%（图标悬浮） | | | | |
+| 下拉菜单底色 | — | — | — | 96C0FA 12% + blur 150 | 96C0FA 12% + blur 150 | — |
+| 菜单内选项字体颜色 | — | — | — | FFFFFF 70% | FFFFFF 100% | — |
+| 菜单内选项框底色 | — | — | — | 96C0FA 0%（透明） | 96C0FA 12% | — |
+| 菜单内选中项（单选）底色 | — | — | — | 96C0FA 12% | 96C0FA 15% | — |
+| 菜单内选中项（单选）字体颜色 | — | — | — | FFFFFF 100% | FFFFFF 100% | — |
+| 菜单外描边/阴影 | — | — | — | 无 | — | — |
+| 菜单空态文字颜色 | — | — | — | FFFFFF 35% | — | — |
+| 菜单加载中文字/图标颜色 | — | — | — | FFFFFF 35% | — | — |
+| 菜单分组标题文字颜色（14px） | — | — | — | FFFFFF 35% | FFFFFF 70% | — |
+| 表单错误提示文字颜色 | #F26193（危险色，恒定） | | | | | |
 
-（`—` 表示该元素在此状态下不存在、无需取值；如另有需要登记的元素——如清除按钮悬浮、空态文字、多选标签底色等——可自行增加行。）
+**多选专属（唯一使用 `#69A5FA` 的场景，其余一律 `#96C0FA` 系）**：
+
+| 多选元素 | 下拉展开 | 选项悬浮 |
+|---|---|---|
+| 选中项勾选图标 ✓ | `#8CBCFF` | `#8CBCFF` |
+| 选中项底色 | 69A5FA 25% | 69A5FA 35% |
+| 选中项文字颜色 | `#8CBCFF` | `#8CBCFF` |
+| 标签（tag）底色 | 69A5FA 25% | 69A5FA 35% |
+| 标签文字颜色 | `#8CBCFF` | `#8CBCFF` |
+| 标签关闭按钮 ×（默认/悬浮） | FFFFFF 35% / FFFFFF 70% | — |
+
+**菜单几何规格**：弹窗圆角 8px、宽 200px（与文本框同宽）、与文本框间距 8px、无描边无阴影；选项容器 192×32px、圆角 6px、与弹窗水平居中对齐（左右各 4px）、选项间无纵向间距、首/末选项距弹窗上下边 8px；选项文字 16px、上下居中、左边距 10px。
+
+**未登记项的处理**：只读态边框、校验错误底色未另行登记 → 维持默认态表现；菜单滚动条 → 沿用面板滚动条规范（默认 15%/悬浮 25% `#96C0FA`）；日期选择器面板专属配色（单元格文字/今日标记/切换按钮等）**暂缓登记**，待有界面实例后再补充。
 
 ## 6. 按钮 button
 
