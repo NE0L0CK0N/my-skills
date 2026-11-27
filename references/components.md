@@ -333,9 +333,10 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25) inset;
   color: rgba(255, 255, 255, .35);
 }
-/* 占位 35%（聚焦 100%、展开 70% 由 --el-input-text-color 承担选中值 100%） */
+/* 占位 35%；占位变色须限定空态（.is-transparent）——EP 选中值与占位共用同一元素切换 class，不限定时聚焦期间会盖住选中值 100% */
 .dash-panel .el-select .el-select__placeholder { color: rgba(255, 255, 255, .35); }
-.dash-panel .el-select .el-select__wrapper.is-focused .el-select__placeholder { color: rgba(255, 255, 255, 1); }
+.dash-panel .el-select .el-select__wrapper.is-focused .el-select__placeholder.is-transparent { color: rgba(255, 255, 255, .7); }
+.dash-panel .el-select .el-select__selected-item { color: #FFFFFF; }  /* 选中值恒定 100%（含聚焦/展开，选中即生效） */
 .dash-panel .el-input .el-input__inner { color: #FFFFFF; }
 .dash-panel .el-input .el-input__inner::placeholder { color: rgba(255, 255, 255, .35); }
 /* 框内控件：默认 35%，悬浮/聚焦/展开 70%；清除按钮悬浮 70% */
@@ -364,11 +365,14 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
   border-radius: 6px; padding: 0 10px;                               /* 文字 16px、左边距 10px、上下居中 */
   font-size: 16px; color: rgba(255, 255, 255, .7); background: transparent;
 }
+/* 选项悬浮/键盘导航：EP 2.9 悬浮类名为 is-hovering（不是 hover），须与 :hover 一并覆盖 */
 .el-select__popper .el-select-dropdown__item.hover,
+.el-select__popper .el-select-dropdown__item.is-hovering,
 .el-select__popper .el-select-dropdown__item:hover { background: rgba(150, 192, 250, .12); color: #FFFFFF; }
 /* 选中项（单选与多选统一，同多选规范）：底 69A5FA 25%、悬浮 35%、文字 8CBCFF；不加粗（EP 默认 is-selected 为 700，须覆写 400） */
 .el-select__popper .el-select-dropdown__item.is-selected { color: #8CBCFF; background: rgba(105, 165, 250, .25); font-weight: 400; }
-.el-select__popper .el-select-dropdown__item.is-selected.hover { background: rgba(105, 165, 250, .35); }
+.el-select__popper .el-select-dropdown__item.is-selected.is-hovering,
+.el-select__popper .el-select-dropdown__item.is-selected:hover { background: rgba(105, 165, 250, .35); }
 /* 多选勾选图标（✓ 随选中项文字色） */
 .el-select__popper .el-select-dropdown.is-multiple .el-select-dropdown__item.is-selected .el-icon { color: #8CBCFF; }
 .el-select__popper .el-select__empty { color: rgba(255, 255, 255, .35); }
@@ -382,7 +386,7 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
 .el-form-item__error { color: #F26193; }
 ```
 
-注：选中项样式（单选与多选）**统一采用多选规范**——底色 69A5FA 25%/悬浮 35%、文字 `#8CBCFF`、**不加粗**（EP 默认 `.is-selected` 为 `font-weight: 700`，须覆写 400）；`.is-selected` 规则作用于单选与多选菜单，多选仅额外保留勾选图标着色规则。
+注：选中项样式（单选与多选）**统一采用多选规范**——底色 69A5FA 25%/悬浮 35%、文字 `#8CBCFF`、**不加粗**（EP 默认 `.is-selected` 为 `font-weight: 700`，须覆写 400）；`.is-selected` 规则作用于单选与多选菜单，多选仅额外保留勾选图标着色规则。另两处 EP 2.9 实现陷阱：① 选项悬浮/键盘导航类名为 **`.is-hovering`**（非 `.hover`），且 `:hover` 与 `.is-selected` 同为 (0,3,0) 时后写的选中项规则会盖住悬浮效果，故选中项悬浮须显式写 `.is-selected.is-hovering` / `.is-selected:hover`；② 框内占位与选中值**共用同一元素切换 class**（空态带 `.is-transparent`），占位变色规则必须限定 `.is-transparent`，否则聚焦期间会盖住选中值 100%（表现为选中后要点空白处才变白）。
 
 箭头实现要点（1.5px 粗细）：EP 自带 `ArrowDown` 为填充式 SVG，CSS 无法改粗细；注册一个 `stroke-width: 1.5` 的 chevron 组件作 `suffix-icon`（`fill: none` + `currentColor`，颜色随 `.el-select__suffix` 状态变化，展开旋转由 el-icon 的 `is-reverse` 保留）：
 
