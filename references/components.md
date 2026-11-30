@@ -167,13 +167,47 @@
 | `.dash-panel__body` | `padding: 12px 0`——上下 12px、左右 0px |
 | `.dash-metrics` | 在 body 内**按卡片长度自适应分割相应数量**（等分：`flex: 1 1 auto` / `repeat(auto-fit, minmax(0, 1fr))`），放几个由可用长度决定，不固定列数 |
 | 指标内容 | 在 `.dash-metrics` 内**靠左对齐**布置；指标内容与 `.dash-metric` 左边距 **32px** |
-| 底座图标 | 指标内容**左侧**引用 `assets/icons/metric-base.svg`，**56×56**（玻璃数据卡片专用值，区别于指标条的 60×60），禁止 CSS 重绘 |
+| 底座图标 | 指标内容**左侧**采用「底座资源 + 中心图标」组合（见本节开头通用规格）：底座引用 `assets/icons/metric-base-shell.svg`，**56×56**（玻璃数据卡片专用值，区别于指标条的 60×60），中心图标按语义取 Heroicons Solid；禁止 CSS 重绘 |
 | 指标文字 | 仅两行，**不含第三行状态类信息**：名称 **18px** `#FFFFFF` 100%；数值 **28px** / 500 / `#8CBCFF` 100%，单位 16px `#FFFFFF` 70% 与数值同行内联（2px）；名称行与「数值+单位」行间距 **4px**；文字块**上下居中**于 56px 底座图标；名称/数值超出以省略号截断（文字块距 `.dash-metrics` 右缘 24px） |
 | 编组左右间距 | 玻璃数据卡片与**左右相邻模块卡片的间距均为 36px**（编组间距 16px 基础上，卡片两侧 `margin: 0 20px`）；通栏玻璃卡左右无相邻卡片时该规则不适用，保持通栏 |
 | 指标过多 | 超出自适应容量时，改用 `el-carousel`（走马灯）分页轮播，每页容纳容量个指标 |
 | 交接分割线 | 相邻 `.dash-metrics` 交接处：宽 1px、高 36px、`rgba(255, 255, 255, .35)`（`--dash-metric-divider`），垂直居中 |
 
 ## 2. 指标条 indicator
+
+### 带底座指标图标（通用规格）
+
+所有「带底座图标的指标」（指标条、玻璃数据卡片、指标类模块卡片模板一）统一由**底座资源 + 中心图标**组合实现，禁止用单个固定图标资源代替：
+
+| 项 | 值 |
+|---|---|
+| 底座 | 引用 `assets/icons/metric-base-shell.svg`（60×60 纯底座：圆角 8px、`#69A5FA` 25% 填充），**禁止 CSS 重绘**；常见尺寸 60×60（指标条 / 模板一）、56×56（玻璃数据卡片） |
+| 中心图标 | Heroicons **Solid**（面性）静态 SVG，按指标名称语义选择（告警 `bell`、设备 `cpu-chip`、统计 `chart-bar`、总览 `presentation-chart-line`、预测/功率 `bolt`、互济/网络 `globe-alt`）；经 CSS `mask` 引入，不用 `el-icon` |
+| 图标—底座比例 | 中心图标视觉尺寸约为底座的 **75%**：60px 底座 → 45px 图标；用百分比（`inset: 12.5%` / `width: 75%; height: 75%`）实现，任意缩放时比例固定 |
+| 图标填充 | 左上→右下线性渐变 `linear-gradient(135deg, #8CECFF 0%, #508EE5 100%)` |
+| 图标外阴影 | `filter: drop-shadow(0 0 20px rgba(105, 165, 250, .35))`（#69A5FA 35%，模糊 20px） |
+| 资产约束 | SVG 内部禁止 `<mask>` / `<filter>`；渐变与外阴影在 HTML/CSS 层实现，SVG 资源保持纯路径/纯色块 |
+
+```html
+<div class="dash-metric__base" style="--metric-icon: url('icons/heroicons/bell.svg')">
+  <span class="dash-metric__glyph"></span>
+</div>
+```
+
+```css
+.dash-metric__base {
+  position: relative;
+  width: 60px; height: 60px; flex: 0 0 60px;
+  background: url('icons/metric-base-shell.svg') center / contain no-repeat;
+}
+.dash-metric__glyph {
+  position: absolute; inset: 12.5%;        /* 75% = 45/60，底座缩放时比例不变 */
+  background: linear-gradient(135deg, #8CECFF 0%, #508EE5 100%);
+  -webkit-mask: var(--metric-icon) center / contain no-repeat;
+  mask: var(--metric-icon) center / contain no-repeat;
+  filter: drop-shadow(0 0 20px rgba(105, 165, 250, .35));
+}
+```
 
 ```html
 <div class="dash-metrics">
@@ -190,7 +224,7 @@
 | 项 | 值 |
 |---|---|
 | 布局 | 4 列等宽，间距 12px（上下左右均 12px） |
-| 图标底座 | 引用 `assets/icons/metric-base.svg`，60×60，禁止 CSS 重绘；**仅用于「重要指标」**，重要指标清单待补充，新底座图标待补充 |
+| 图标底座 | 采用「底座资源 + 中心图标」组合（见本节开头通用规格）：底座引用 `assets/icons/metric-base-shell.svg`，60×60；中心图标按指标语义取 Heroicons Solid；禁止 CSS 重绘。**仅用于「重要指标」**，重要指标清单待补充 |
 | 标签 | 12px `#8090A0` |
 | 数值 | 20px / 500 / `#FFFFFF`，单位 12px 同基线 |
 | 数值变化 | 上升用 `--el-color-danger`，下降用 `--el-color-success`（电力行业惯例：涨红跌绿），带 12px 箭头 |
@@ -199,12 +233,12 @@
 
 与玻璃数据卡片（`dash-metric-strip`）**不是同一组件**：玻璃数据卡片是独立模块卡片（80px 高、渐变描边、blur 200），模板一是**面板内**的指标单元（带 8px 圆角底部图层），用于面板 body 内 2×2 / 自适应网格布局。样例页为工作区 `home-template.html` 左列底部面板（Skill 模板 `assets/template-html/home.html`）。
 
-**适用范围**：面板内**带大图标的指标类模块卡片**一律采用模板一并引用 `metric-base.svg` 底座图标（禁止 CSS 自绘彩色圆形/方形图标容器）；**无底座图标**的指标单元一律采用模板二（矩形符号），指标名称前**不得再加任何其他图标**（底座图标、el-icon 等均不允许——符号与图标二选一）；指标需**标注发生时间**（如峰值负荷及其出现时间）时采用模板三。
+**适用范围**：面板内**带大图标的指标类模块卡片**一律采用模板一的「底座资源 + 中心图标」组合（`metric-base-shell.svg` + Heroicons Solid 语义图标，禁止 CSS 自绘彩色圆形/方形图标容器）；**无底座图标**的指标单元一律采用模板二（矩形符号），指标名称前**不得再加任何其他图标**（底座图标、el-icon 等均不允许——符号与图标二选一）；指标需**标注发生时间**（如峰值负荷及其出现时间）时采用模板三。
 
 ```html
 <div class="dash-metric-cards">
   <div class="dash-metric-card">
-    <img src="icons/metric-base.svg" alt="" />
+    <div class="dash-metric__base" style="--metric-icon: url('icons/heroicons/globe-alt.svg')"><span class="dash-metric__glyph"></span></div>
     <div class="dash-metric-card__text">
       <div class="dash-metric-card__label">自平衡率</div>
       <div class="dash-metric-card__value">97<span class="dash-metric-card__unit">%</span></div>
@@ -217,7 +251,7 @@
 |---|---|
 | 容器 `.dash-metric-cards` | `display: grid`，按面板 body 大小自适应等分（如 `repeat(2, minmax(0,1fr))`），间距 12px；单个单元高度控制在 **48–80px** |
 | 底部图层 | 单元 `::before`，`inset: 0`（上下左右边距 0）、圆角 `8px`、填充 `rgba(150, 192, 250, .05)`（`#96C0FA` 5% 不透明度） |
-| 带底座图标 | 引用 `assets/icons/metric-base.svg`，固定 **60×60px**；横排布置时与单元左边距 **16px**、与文字横向间距 12px；纵排布置时水平居中、与名称行间距 **20px**（纵向长方形容器）或 **16px**（近似 1:1 容器，见下方纵排变体） |
+| 带底座图标 | 采用「底座资源 + 中心图标」组合（见本节开头通用规格）：底座引用 `assets/icons/metric-base-shell.svg`，固定 **60×60px**；中心图标按语义取 Heroicons Solid、视觉约 45px；横排布置时与单元左边距 **16px**、与文字横向间距 12px；纵排布置时水平居中、与名称行间距 **20px**（纵向长方形容器）或 **16px**（近似 1:1 容器，见下方纵排变体） |
 | 名称 | 16px `#FFFFFF` 100% |
 | 数值 | 20px / 500 / `#8CBCFF` 100%（数字字体 `--dash-font-numeric`），**单位不与数值分行**：单位 16px `#FFFFFF` 70%，与数值同行内联、间距 2px |
 | 文字行距 | 名称行与「数值+单位」行间距 **4px**；横排布置时文字块与图标垂直居中对齐 |
@@ -235,7 +269,7 @@
   background: rgba(150, 192, 250, .05);
   pointer-events: none;
 }
-.dash-metric-card > img {
+.dash-metric-card > .dash-metric__base {
   position: relative;
   width: 60px; height: 60px; flex: 0 0 auto; align-self: center;
 }
@@ -263,7 +297,7 @@
 ```html
 <div class="dash-metric-cards">
   <div class="dash-metric-card dash-metric-card--stack">  <!-- 纵向长方形；近似 1:1 追加 dash-metric-card--stack--sq -->
-    <img src="icons/metric-base.svg" alt="" />
+    <div class="dash-metric__base" style="--metric-icon: url('icons/heroicons/bell.svg')"><span class="dash-metric__glyph"></span></div>
     <div class="dash-metric-card__text">
       <div class="dash-metric-card__label">告警总数</div>
       <div class="dash-metric-card__value">4897<span class="dash-metric-card__unit">条</span></div>
@@ -274,7 +308,7 @@
 
 ```css
 .dash-metric-card--stack { flex-direction: column; justify-content: center; padding-left: 0; gap: 0; }
-.dash-metric-card--stack > img { width: 60px; height: 60px; }
+.dash-metric-card--stack > .dash-metric__base { width: 60px; height: 60px; }
 .dash-metric-card--stack .dash-metric-card__text { align-items: center; margin-top: 20px; row-gap: 8px; }  /* 纵向长方形：图标—名称 20px、名称—数值 8px */
 .dash-metric-card--stack--sq .dash-metric-card__text { margin-top: 16px; }                    /* 近似 1:1：图标—名称 16px */
 ```
@@ -718,7 +752,8 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 文件 | 内容 | 尺寸 | 位置规则 | 状态 |
 |---|---|---|---|---|
 | `interface-bg.svg` | 界面背景（静态资源，存放于 `assets/bg/`，工作区/模板 `bg/`） | 1920×1080 | 页面根背景：`background: url(...) center / cover no-repeat` 铺满视口，底色兜底 `--dash-bg-deep`。内容为 #1A4480 底 + 中心径向渐变（#002B66@0.5 → #001A40@0.75 → #001026），置于光带、内容层之下 | 无状态变化 |
-| `metric-base.svg` | 指标底座图标 | 60×60 | 指标条左侧（60×60）/ 玻璃数据卡片指标左侧（56×56），布局见「指标条」与「玻璃数据卡片」；伴随重要指标使用。**资产约束：SVG 内部禁止内嵌 `<mask>` / `<filter>`**——实测 Chromium GPU 光栅化下含 alpha 蒙版/滤镜的 SVG 会整图丢弃（软件渲染正常，表现为浏览器内图标空白、resize 时偶现），交付前须确认资产为纯路径+渐变 | 无状态变化 |
+| `metric-base-shell.svg` | 指标底座（**仅底座，不含中心图标**） | 60×60 | 指标条 / 玻璃数据卡片 / 模板一左侧的 `.dash-metric__base` 背景，圆角 8px、`#69A5FA` 25% 填充；中心图标另由 `heroicons/*.svg` 经 CSS mask 叠加（见第 2 节通用规格）。**资产约束：SVG 内部禁止 `<mask>` / `<filter>`**——Chromium GPU 光栅化下含 alpha 蒙版/滤镜的 SVG 会整图丢弃（软件渲染正常，表现为浏览器内图标空白、resize 时偶现），渐变与外阴影须在 HTML/CSS 层实现 | 无状态变化 |
+| `metric-base.svg` | 旧版合成底座图标（底座 + 固定中心图标，已不再用于新指标） | 60×60 | 仅为已有页面保留兼容；新指标一律改用 `metric-base-shell.svg` + Heroicons Solid 语义图标的组合 | 无状态变化 |
 | `panel-ring.svg` | 面板标题圆环 | 40×40 | 面板左上角 `(7, 12)`，面板坐标系 | 无状态变化 |
 | `nav-wave.svg` | 系统导航光带 | 1920×200（源帧） | 界面左上角 `(0, 0)`，**横向拉伸铺满视口宽度**（根节点已加 `preserveAspectRatio="none"`，高度恒 200px），伴随系统标题，置于内容层之下。斜线分割带位于视口宽度 29%–40%：左侧 0–29% 为系统名称分散对齐区（左缘 ≥48px，默认 40px、≥14 字降为 36px，折行均衡），右侧 40%–100% 为一级菜单均匀分布区（右缘 ≥48px，28px），见 layout-rules.md 第 7 节 | 无状态变化 |
 | `menu-band-active.svg` | 一级菜单光带（选中） | 189×68 | 与选中一级菜单水平居中，`top: 44px`（界面坐标系） | 选中态 |

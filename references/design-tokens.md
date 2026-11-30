@@ -42,6 +42,14 @@ body {
 | `--dash-metric-border` | `linear-gradient(150deg, rgba(150, 192, 250, 0.15) 0%, rgba(150, 192, 250, 0.10) 15%, rgba(150, 192, 250, 0) 50%, rgba(150, 192, 250, 0.10) 85%, rgba(150, 192, 250, 0.25) 100%)` | 玻璃数据卡片 1px 渐变描边：#96C0FA，渐变线左上→右下 60° 倾斜并与图形居中（CSS 150deg），两端亮、中段全隐 |
 | `--dash-metric-divider` | `rgba(255, 255, 255, 0.35)` | 玻璃数据卡片内相邻指标交接分割线（白 35%） |
 
+带底座指标图标专用值（见 `components.md` 第 2 节「带底座指标图标」）：
+
+| Token | 值 | 用途 |
+|---|---|---|
+| `--dash-metric-icon-bg` | `rgba(105, 165, 250, .25)` | 底座填充（#69A5FA 25%） |
+| `--dash-metric-icon-gradient` | `linear-gradient(135deg, #8CECFF 0%, #508EE5 100%)` | 中心图标填充，左上→右下 |
+| `--dash-metric-icon-shadow` | `0 0 20px rgba(105, 165, 250, .35)` | 中心图标外阴影（drop-shadow，#69A5FA 35%、模糊 20px） |
+
 ## 3. 主色
 
 主强调色是**亮蓝**（不是青色）。青色仅用于图表序列，不要拿去当按钮色。

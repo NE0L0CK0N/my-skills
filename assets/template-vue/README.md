@@ -32,7 +32,7 @@ import bandHover from './assets/icons/menu-band-hover.svg'    // 菜单悬浮光
 
 面板标题圆环不需要手动引用——`.dash-panel__dot` 已通过 `theme.css` 的 `background: url(...)` 指向 `panel-ring.svg`，按 `<i class="dash-panel__dot" />` 使用即可（定位 (7,12) 已内置）。
 
-指标底座用 `<img class="dash-metric__base" :src="metricBase" />`，60×60，仅用于重要指标。
+指标底座用 `<div class="dash-metric__base" :style="{ '--metric-icon': iconUrl }"><span class="dash-metric__glyph"></span></div>`，60×60，底座由 `theme.css` 指向 `metric-base-shell.svg`；中心图标按指标语义取 Heroicons Solid，经 CSS mask 叠加并保持 75% 比例。仅用于重要指标。
 
 ## 页面写法
 
