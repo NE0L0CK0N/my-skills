@@ -354,7 +354,7 @@
 |---|---|
 | 尺寸 | 默认宽 **200px**、高 **32px**（显式声明，不依赖 EP 默认宽度） |
 | 填充 | `#050E1A` 15%（`rgba(5, 14, 26, .15)`） |
-| 描边 | **白色系**：默认 `#FFFFFF` 25%（`rgba(255, 255, 255, .25)`），悬浮/聚焦/下拉展开 50%，禁用 25%；**粗细 1.5px**，圆角 **8px** |
+| 描边 | **白色系**：默认 `#FFFFFF` 25%（`rgba(255, 255, 255, .25)`），悬浮 / 下拉展开 50%，禁用 25%；**选中新选项后下拉关闭即恢复 25%**（即使焦点仍留在文本框）；**粗细 1.5px**，圆角 **8px** |
 | 框内文字 | 16px；**占位（默认/悬浮/禁用）`#FFFFFF` 35%**、聚焦 100%、下拉展开 70%；**选中值/已输入文字 `#FFFFFF` 100%**（禁用 35%）；选择器小箭头同框内控件色、**粗细 1.5px**（EP 默认箭头为填充式图标、粗细不可调，须以 `stroke-width: 1.5` 的自定义 chevron SVG 作 `suffix-icon`，见下方实现要点） |
 | 名称（label） | 位于文本框前（左），**16px `#FFFFFF` 100%**，与文本框间距 **16px**；行内表单行间距仍 12px |
 | 下拉面板 | **无描边、无阴影**；底色 `#96C0FA` 12%（`rgba(150, 192, 250, .12)`）+ `backdrop-filter: blur(150px)` 毛玻璃；圆角 **8px**、宽 **200px**（与文本框同宽）、与文本框间距 **8px** |
@@ -371,11 +371,16 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25) inset;
   font-size: 16px;
 }
-/* 悬浮/聚焦：边框白 50% */
+/* 悬浮 / 聚焦 / 下拉展开：边框白 50% */
 .dash-panel .el-select .el-select__wrapper.is-hovering,
 .dash-panel .el-select .el-select__wrapper.is-focused,
+.dash-panel .el-select .el-select__wrapper:hover,
 .dash-panel .el-input .el-input__wrapper:hover,
 .dash-panel .el-input .el-input__wrapper.is-focus { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .5) inset; }
+/* 下拉展开：EP 2.9+ 焦点态可能不落在 wrapper 上，须按 input[aria-expanded] 显式判定 */
+.dash-panel .el-select .el-select__wrapper:has(input[aria-expanded="true"]) { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .5) inset; }
+/* 选中后下拉关闭：恢复白 25%（焦点仍在文本框也不保持 50%；悬浮时仍走上面的 50%） */
+.dash-panel .el-select .el-select__wrapper:not(.is-hovering):not(:hover):has(input[aria-expanded="false"]) { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25) inset; }
 /* 禁用：底 96C0FA 15%、边框白 25%、文字与控件白 35% */
 .dash-panel .el-select .el-select__wrapper.is-disabled,
 .dash-panel .el-input .el-input__wrapper.is-disabled {
@@ -437,6 +442,8 @@ EP 2.9 实现要点：`el-select` 边框由 `.el-select__wrapper` 的 `box-shado
 ```
 
 注：选中项样式（单选与多选）**统一采用多选规范**——底色 69A5FA 25%/悬浮 35%、文字 `#8CBCFF`、**不加粗**（EP 默认 `.is-selected` 为 `font-weight: 700`，须覆写 400）；`.is-selected` 规则作用于单选与多选菜单，多选仅额外保留勾选图标着色规则。另两处 EP 2.9 实现陷阱：① 选项悬浮/键盘导航类名为 **`.is-hovering`**（非 `.hover`），且 `:hover` 与 `.is-selected` 同为 (0,3,0) 时后写的选中项规则会盖住悬浮效果，故选中项悬浮须显式写 `.is-selected.is-hovering` / `.is-selected:hover`；② 框内占位与选中值**共用同一元素切换 class**（空态带 `.is-transparent`），占位变色规则必须限定 `.is-transparent`，否则聚焦期间会盖住选中值 100%（表现为选中后要点空白处才变白）。
+
+另：选中新选项后边框须立即由 50% 回到 25%；EP 选中后焦点可能仍停留在文本框（wrapper 是否带 `.is-focused` 随版本变化），因此边框状态改以 `input[aria-expanded]` 判定——展开 50%、关闭 25%，悬浮仍 50%。
 
 箭头实现要点（1.5px 粗细）：EP 自带 `ArrowDown` 为填充式 SVG，CSS 无法改粗细；注册一个 `stroke-width: 1.5` 的 chevron 组件作 `suffix-icon`（`fill: none` + `currentColor`，颜色随 `.el-select__suffix` 状态变化，展开旋转由 el-icon 的 `is-reverse` 保留）：
 
