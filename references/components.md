@@ -118,9 +118,9 @@
   mask: var(--btn-icon) center / contain no-repeat;
 }
 .dash-icon-btn:hover,
-.el-button.dash-icon-btn:hover { background-color: var(--dash-icon-btn-bg-hover); }
+.el-button.dash-icon-btn:hover { background-color: var(--dash-icon-btn-bg-hover); color: var(--el-text-color-primary); }
 .dash-icon-btn:active,
-.el-button.dash-icon-btn:active { background-color: var(--dash-icon-btn-bg-active); }
+.el-button.dash-icon-btn:active { background-color: var(--dash-icon-btn-bg-active); color: var(--el-text-color-primary); }
 .dash-icon-btn.is-disabled,
 .dash-icon-btn:disabled,
 .el-button.dash-icon-btn.is-disabled,
@@ -131,7 +131,7 @@
 }
 ```
 
-交互仍由 `el-button` 提供（点击、禁用、键盘可达性）；仅覆盖视觉，不自建交互。基于 `el-button` 时，禁用态必须用 `.el-button.dash-icon-btn.is-disabled` 提高特异性并写 `background-color` 长写法，否则 EP 的 `.el-button.is-disabled` 会盖住项目色。已登记的按钮图标：`arrow-down-tray`（导出）、`chart-bar-square`（数据视图）、`arrow-trending-up`（切换图表）、`arrow-path`（刷新），见第 11 节。
+交互仍由 `el-button` 提供（点击、禁用、键盘可达性）；仅覆盖视觉，不自建交互。基于 `el-button` 时，禁用态必须用 `.el-button.dash-icon-btn.is-disabled` 提高特异性并写 `background-color` 长写法，否则 EP 的 `.el-button.is-disabled` 会盖住项目色；悬浮/点击也必须显式写 `color`，否则 EP 的 `.el-button:hover` / `.el-button:active` 会把 `currentColor` 改成主题蓝，使线性图标变蓝——图标仅在禁用态变为白 35%。已登记的按钮图标：`arrow-down-tray`（导出）、`chart-bar-square`（数据视图）、`arrow-trending-up`（切换图表）、`arrow-path`（刷新），见第 11 节。
 
 ### 变体：玻璃数据卡片 dash-metric-strip（单独显示数据指标的模块卡片）
 
