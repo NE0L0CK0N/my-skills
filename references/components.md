@@ -87,7 +87,7 @@
 
 ### 图标按钮 dash-icon-btn
 
-模块卡片标题栏右上角的单图标操作（导出、刷新、切换图表等），尺寸 **32×32px**、圆角 **8px**、无边框。
+模块卡片标题栏右上角的单图标操作（导出、刷新、切换图表等），尺寸 **28×28px**、圆角 **8px**、无边框。
 
 | 项 | 值 |
 |---|---|
@@ -96,6 +96,7 @@
 | 悬浮 | 底座 `#8CBCFF`，图标仍 `#FFFFFF` 100% |
 | 点击 / 按下 | 底座 `#4F85D1`，图标仍 `#FFFFFF` 100% |
 | 禁用 | 底座 `#96C0FA` 15%（`rgba(150, 192, 250, .15)`），图标 `#FFFFFF` 35%（`rgba(255, 255, 255, .35)`） |
+| 垂直对齐 | 按钮上下与模块卡片标题文字**垂直居中对齐**：由标题区 `.dash-panel__header { align-items: center }` 与按钮自身 flex 居中实现（按钮中心 Y = 标题区中心 30px）；标题的 `translateY(-1px)` 仅为字形光学补偿，按钮不再叠加偏移 |
 
 ```html
 <el-button class="dash-icon-btn" title="导出">
@@ -105,7 +106,7 @@
 
 ```css
 .dash-icon-btn {
-  width: 32px; height: 32px; padding: 0;
+  width: 28px; height: 28px; padding: 0;
   border: none; border-radius: 8px;
   background-color: var(--dash-icon-btn-bg); color: var(--el-text-color-primary);
   display: inline-flex; align-items: center; justify-content: center;
