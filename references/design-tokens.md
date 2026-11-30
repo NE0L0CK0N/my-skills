@@ -64,6 +64,16 @@ body {
 | `--dash-primary-darker` | `#284F88` |
 | `--dash-primary-glow` | `rgba(104, 160, 248, 0.22)` |
 
+标题栏图标按钮专用色（见 `components.md`「图标按钮 dash-icon-btn」）：
+
+| Token | 值 | 用途 |
+|---|---|---|
+| `--dash-icon-btn-bg` | `#69A5FA` | 底座 default |
+| `--dash-icon-btn-bg-hover` | `#8CBCFF` | 底座 hover |
+| `--dash-icon-btn-bg-active` | `#4F85D1` | 底座 active / 点击 |
+| `--dash-icon-btn-bg-disabled` | `rgba(150, 192, 250, .15)` | 底座 disabled（#96C0FA 15%） |
+| `--dash-icon-btn-fg-disabled` | `rgba(255, 255, 255, .35)` | 图标 disabled（白 35%）；常态图标用 `--el-text-color-primary` |
+
 ## 4. 图表序列色
 
 按顺序取用，不跳色。图表底色透明，只描边/填充渐变。

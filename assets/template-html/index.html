@@ -59,6 +59,11 @@
     --dash-primary: #68A0F8;
     --dash-primary-deep: #4070B8;
     --dash-primary-darker: #284F88;
+    --dash-icon-btn-bg: #69A5FA;
+    --dash-icon-btn-bg-hover: #8CBCFF;
+    --dash-icon-btn-bg-active: #4F85D1;
+    --dash-icon-btn-bg-disabled: rgba(150, 192, 250, .15);
+    --dash-icon-btn-fg-disabled: rgba(255, 255, 255, .35);
 
     --dash-font-display: "优设标题黑", "YouSheBiaoTiHei", "PingFang SC", "Microsoft YaHei", sans-serif;
     /* 数字字体：与默认字体一致（思源黑体），独立 Token 便于日后单独替换数字字体 */
@@ -310,6 +315,31 @@
   /* 标题 20px；translateY(-1px) 补偿思源黑体度量偏下，使其视觉居中于左侧圆环图标（几何中心 30px） */
   .dash-panel__title { position: relative; margin-left: 24px; font-size: 20px; font-weight: 500; color: #fff; transform: translateY(-1px); }
   .dash-panel__extra { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--dash-text-3); }
+  /* 标题栏右上角图标按钮：32×32 实心底座 + Heroicons Outline 2px 描边图标 */
+  .dash-icon-btn {
+    width: 32px; height: 32px; padding: 0;
+    border: none; border-radius: var(--dash-radius-md);
+    background-color: var(--dash-icon-btn-bg); color: var(--dash-text-1);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .dash-icon-btn__icon {
+    width: 24px; height: 24px; flex: 0 0 24px;
+    background-color: currentColor;
+    -webkit-mask: var(--btn-icon) center / contain no-repeat;
+    mask: var(--btn-icon) center / contain no-repeat;
+  }
+  .dash-icon-btn:hover,
+  .el-button.dash-icon-btn:hover { background-color: var(--dash-icon-btn-bg-hover); }
+  .dash-icon-btn:active,
+  .el-button.dash-icon-btn:active { background-color: var(--dash-icon-btn-bg-active); }
+  .dash-icon-btn.is-disabled,
+  .dash-icon-btn:disabled,
+  .el-button.dash-icon-btn.is-disabled,
+  .el-button.dash-icon-btn:disabled {
+    background-color: var(--dash-icon-btn-bg-disabled);
+    color: var(--dash-icon-btn-fg-disabled);
+    cursor: not-allowed;
+  }
   /* body 与卡片边缘间距：上（经标题区）60px、下 16px、左右 20px */
   .dash-panel__body { flex: 1 1 auto; min-height: 0; padding: 0 20px 16px; overflow: hidden; }
   /* 表格滚动容器：滚动由内层 <el-scrollbar> 组件接管（遵循 Element Plus 组件内建滚动交互逻辑，不自建交互）；

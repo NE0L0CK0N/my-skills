@@ -85,6 +85,53 @@
 | selected | 描边主色 + 内阴影 `inset 0 0 0 1px rgba(104,160,248,.25)` |
 | disabled | 整体 `opacity: .55`，不改变色相 |
 
+### 图标按钮 dash-icon-btn
+
+模块卡片标题栏右上角的单图标操作（导出、刷新、切换图表等），尺寸 **32×32px**、圆角 **8px**、无边框。
+
+| 项 | 值 |
+|---|---|
+| 底座 | `#69A5FA` 100% |
+| 图标 | Heroicons **Outline**（`24/outline`）静态 SVG；**24px 图标盒**、可视内容约 **20px**，`stroke-width: 2`（屏幕线宽 2px），`#FFFFFF` 100%；经 CSS `mask` 引入，`background-color: currentColor` 随状态变色，不为每种状态准备多份图标 |
+| 悬浮 | 底座 `#8CBCFF`，图标仍 `#FFFFFF` 100% |
+| 点击 / 按下 | 底座 `#4F85D1`，图标仍 `#FFFFFF` 100% |
+| 禁用 | 底座 `#96C0FA` 15%（`rgba(150, 192, 250, .15)`），图标 `#FFFFFF` 35%（`rgba(255, 255, 255, .35)`） |
+
+```html
+<el-button class="dash-icon-btn" title="导出">
+  <span class="dash-icon-btn__icon" style="--btn-icon: url('icons/heroicons/outline/arrow-down-tray.svg')"></span>
+</el-button>
+```
+
+```css
+.dash-icon-btn {
+  width: 32px; height: 32px; padding: 0;
+  border: none; border-radius: 8px;
+  background-color: var(--dash-icon-btn-bg); color: var(--el-text-color-primary);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.dash-icon-btn__icon {
+  width: 24px; height: 24px; flex: 0 0 24px;
+  background-color: currentColor;
+  -webkit-mask: var(--btn-icon) center / contain no-repeat;
+  mask: var(--btn-icon) center / contain no-repeat;
+}
+.dash-icon-btn:hover,
+.el-button.dash-icon-btn:hover { background-color: var(--dash-icon-btn-bg-hover); }
+.dash-icon-btn:active,
+.el-button.dash-icon-btn:active { background-color: var(--dash-icon-btn-bg-active); }
+.dash-icon-btn.is-disabled,
+.dash-icon-btn:disabled,
+.el-button.dash-icon-btn.is-disabled,
+.el-button.dash-icon-btn:disabled {
+  background-color: var(--dash-icon-btn-bg-disabled);
+  color: var(--dash-icon-btn-fg-disabled);
+  cursor: not-allowed;
+}
+```
+
+交互仍由 `el-button` 提供（点击、禁用、键盘可达性）；仅覆盖视觉，不自建交互。基于 `el-button` 时，禁用态必须用 `.el-button.dash-icon-btn.is-disabled` 提高特异性并写 `background-color` 长写法，否则 EP 的 `.el-button.is-disabled` 会盖住项目色。已登记的按钮图标：`arrow-down-tray`（导出）、`chart-bar-square`（数据视图）、`arrow-trending-up`（切换图表）、`arrow-path`（刷新），见第 11 节。
+
 ### 变体：玻璃数据卡片 dash-metric-strip（单独显示数据指标的模块卡片）
 
 适用：顶排单行展示数据指标的模块卡片——**无标题区、无圆环图标**，卡片直接承载 `.dash-metrics` 指标内容。视觉参数与标准面板不同时，以本节为准。
@@ -676,6 +723,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | `menu-band-active.svg` | 一级菜单光带（选中） | 189×68 | 与选中一级菜单水平居中，`top: 44px`（界面坐标系） | 选中态 |
 | `menu-band-hover.svg` | 一级菜单光带（悬浮） | 189×68 | 与悬浮一级菜单水平居中，`top: 44px`（界面坐标系） | 悬浮态 |
 | `heroicons/*.svg` | 页面标签图标（Heroicons Solid 静态资源） | viewBox 24×24，图标盒 24×24（关闭按钮 17.6×17.6） | 页面标签内左侧图标位；经 CSS `mask` 引用，颜色随标签文字色。已下载：`home`（首页固定）、`bell`、`cpu-chip`、`chart-bar`、`presentation-chart-line`、`bolt`（预测页签）、`globe-alt`（兜底）、`x-mark`（关闭）、`arrow-trending-up`（已由 `bolt` 替代，保留备用）。字形实占 viewBox 81%–88%，故 24px 盒子下可视内容约 20px；`x-mark` 为**描边版**，`stroke-width` 按盒子缩放补偿取 2.05（24 格），屏幕实际线宽 1.5px、可视内容约 10px | 随标签状态变色 |
+| `heroicons/outline/*.svg` | 图标按钮图标（Heroicons Outline 静态资源） | viewBox 24×24，图标盒 24×24，可视内容约 20px | 模块卡片标题栏右上角 `.dash-icon-btn` 内，经 CSS `mask` 引用、`background-color: currentColor` 随按钮状态变色；`stroke-width="2"` 直接按 24px 盒渲染，屏幕线宽 2px。已登记：`arrow-down-tray`（导出）、`chart-bar-square`（数据视图）、`arrow-trending-up`（切换图表）、`arrow-path`（刷新） | 随按钮状态变色（白 100% / 禁用白 35%） |
 | `avatar-base.svg` | 用户头像底图 | 32×32 | 工具条右侧 `.dash-avatar` 背景（原始尺寸 32px）：渐变圆底（#808AFF→#3388FF→#309BBF）+ 白色内描边环。头像文字由 HTML 叠加 `.dash-avatar__letter`：16px / `font-weight: 700` / 白色，flex 居中，`translateY(-1px)` 补偿思源黑体度量偏下；示例文字 `XJ`（Vue 模板经 `avatarText` 属性传入） | 固定色 |
 
 引用规则：
