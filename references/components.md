@@ -663,7 +663,46 @@ app.component('DashCaret', {
 - **柱状图柱宽与圆角**：柱顶圆角 **2px**（`itemStyle.borderRadius: [2, 2, 0, 0]`，仅左上/右上，底部直角）。柱宽与柱间距随向量数（系列数）变化——**1 或 2 个向量**：柱宽 **16px**（`barWidth: 16`）、柱间距 **12px**（单系列用 `barCategoryGap: 12`，多系列用 `barGap: 12`）；**≥ 3 个向量**：柱宽 **12px**（`barWidth: 12`）、柱间距 **8px**（`barGap: 8`），圆角不变
 - **柱状图单向量渐变**：单一向量时柱体用**纵向渐变（下→上）`#5A76E5 → #85EDF3`**（`new echarts.graphic.LinearGradient(0, 1, 0, 0, [{ offset: 0, color: '#5A76E5' }, { offset: 1, color: '#85EDF3' }])`，色值固定、不随面板序列色变化）；多向量时仍按向量取 `--chart-*` 序列色、不做渐变
 - **柱顶数值标签**：**12px `#FFFFFF` 100%**，与柱顶间距 **4px**（`label: { show: true, position: 'top', distance: 4, color: '#FFFFFF', fontSize: 12 }`），数字字体 `--dash-font-numeric`
-- Tooltip：底 `#0B2344`，描边 `rgba(104,160,248,.3)`，文字 12px
+- Tooltip：
+  - **防裁切**：必须 `appendToBody: true` + `confine: false`，并给 `extraCssText: 'z-index: 9999;'`。ECharts 默认把弹窗挂在图表容器内，会被 `.dash-panel__body { overflow: hidden }` 遮盖；挂到 body 后可正常溢出图表边界
+  - **弹窗图例色**：弹窗内色点必须与模块卡片右上角 `.dash-legend--chart` 的 `--chart-*` 序列色一致。序列除 `lineStyle.color` 外**必须同时写 `itemStyle.color`**（取 `--chart-*` 经 `getComputedStyle` 读取），否则 ECharts marker 会回落到默认调色板，与右上角图例不一致
+  - **弹窗卡片 `.dash-chart-tooltip`**：沿用玻璃数据卡片 `--dash-metric-border` 的 **1px 渐变线框**（伪元素 + mask 排除法，不用透明 border 双背景）；填充改为 `--dash-chart-tooltip-bg`：`linear-gradient(135deg, rgba(5,14,26,.15) 0%, rgba(5,14,26,.20) 100%)`（#050E1A 15%→20%）；圆角 8px、无阴影、`backdrop-filter: blur(200px)`
+  - 文字仍为 12px `#C0C8D0`
+
+```js
+const TOOLTIP = {
+  trigger: 'axis',
+  appendToBody: true,
+  confine: false,
+  className: 'dash-chart-tooltip',
+  backgroundColor: 'transparent',
+  borderWidth: 0,
+  borderColor: 'transparent',
+  borderRadius: 8,
+  extraCssText: 'z-index: 9999;',
+  textStyle: { color: '#C0C8D0', fontSize: 12 }
+};
+// 序列色：itemStyle.color 必须取 --chart-*（经 getComputedStyle 读取），与右上角图例同源
+```
+
+```css
+.dash-chart-tooltip {
+  border-radius: var(--dash-radius-md);
+  background: var(--dash-chart-tooltip-bg) !important;
+  border: none !important; box-shadow: none !important;
+  backdrop-filter: blur(200px);
+}
+.dash-chart-tooltip::before {
+  content: ""; position: absolute; inset: 0;
+  border-radius: inherit; padding: 1px;
+  background: var(--dash-metric-border);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+```
 
 ```js
 // 曲线图表 option 关键项（样例：工作区 home-template.html / Skill 模板 assets/template-html/home.html）

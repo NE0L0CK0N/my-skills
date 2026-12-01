@@ -75,6 +75,9 @@
     --chart-4: #62DCF5;
     --chart-5: #8E6DF2;
 
+    --dash-metric-border: linear-gradient(150deg, rgba(150, 192, 250, .15) 0%, rgba(150, 192, 250, .10) 15%, rgba(150, 192, 250, 0) 50%, rgba(150, 192, 250, .10) 85%, rgba(150, 192, 250, .25) 100%);
+    --dash-chart-tooltip-bg: linear-gradient(135deg, rgba(5, 14, 26, .15) 0%, rgba(5, 14, 26, .20) 100%);
+
     --dash-text-1: #FFFFFF;
     --dash-text-2: #C0C8D0;
     --dash-text-3: #8090A0;
@@ -356,6 +359,23 @@
 
   .dash-legend { display: flex; align-items: center; gap: 6px; }
   .dash-legend__swatch { width: 8px; height: 8px; border-radius: 2px; }
+  /* 图表悬浮弹窗：挂 body 防裁切；1px 玻璃卡片渐变线框 + #050E1A 15%→20% 填充 */
+  .dash-chart-tooltip {
+    border-radius: var(--dash-radius-md);
+    background: var(--dash-chart-tooltip-bg) !important;
+    border: none !important; box-shadow: none !important;
+    backdrop-filter: blur(200px);
+  }
+  .dash-chart-tooltip::before {
+    content: ""; position: absolute; inset: 0;
+    border-radius: inherit; padding: 1px;
+    background: var(--dash-metric-border);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 
   .dash-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .dash-metric { display: flex; align-items: center; gap: 12px; }
@@ -635,16 +655,18 @@
 <script>
   const AXIS_LINE = 'rgba(104,160,248,.12)';
   const AXIS_TEXT = '#5C6B82';
+  const TOOLTIP = {
+    trigger: 'axis', appendToBody: true, confine: false,
+    className: 'dash-chart-tooltip',
+    backgroundColor: 'transparent', borderWidth: 0, borderColor: 'transparent', borderRadius: 8,
+    extraCssText: 'z-index: 9999;',
+    textStyle: { color: '#C0C8D0', fontSize: 12 }
+  };
 
   function baseOption(categories, series) {
     return {
       grid: { left: 40, right: 16, top: 16, bottom: 28 },
-      tooltip: {
-        trigger: 'axis',
-        backgroundColor: '#0B2344',
-        borderColor: 'rgba(104,160,248,.3)',
-        textStyle: { color: '#C0C8D0', fontSize: 12 }
-      },
+      tooltip: { ...TOOLTIP, trigger: 'axis' },
       xAxis: {
         type: 'category',
         boundaryGap: false,
@@ -669,6 +691,7 @@
       smooth: true,
       symbol: 'none',
       lineStyle: { width: 2, color: color },
+      itemStyle: { color },  /* tooltip marker 与右上角图例同源 */
       areaStyle: {
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
           { offset: 0, color: color + '59' },

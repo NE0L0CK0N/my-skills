@@ -60,5 +60,6 @@ import bandHover from './assets/icons/menu-band-hover.svg'    // 菜单悬浮光
 ## 注意
 
 - 图表容器必须有确定高度（父级 flex + `min-height: 0`），否则 ECharts 不出图
+- ECharts tooltip 必须 `appendToBody: true` + `confine: false` + `className: 'dash-chart-tooltip'`，序列 `itemStyle.color` 取 `var(--chart-n)`，与右上角图例同源（见 `components.md` 第 10 节）
 - 不要在每个组件里重复定义颜色，统一取 `var(--chart-n)`
 - 新增的面板骨架样式写进 `theme.css`，不要散落在组件 `<style scoped>` 中

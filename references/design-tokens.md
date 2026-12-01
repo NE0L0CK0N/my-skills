@@ -49,6 +49,7 @@ body {
 | `--dash-metric-icon-bg` | `rgba(105, 165, 250, .25)` | 底座填充（#69A5FA 25%） |
 | `--dash-metric-icon-gradient` | `linear-gradient(135deg, #8CECFF 0%, #508EE5 100%)` | 中心图标填充，左上→右下 |
 | `--dash-metric-icon-shadow` | `0 0 20px rgba(105, 165, 250, .35)` | 中心图标外阴影（drop-shadow，#69A5FA 35%、模糊 20px） |
+| `--dash-chart-tooltip-bg` | `linear-gradient(135deg, rgba(5, 14, 26, .15) 0%, rgba(5, 14, 26, .20) 100%)` | 图表悬浮弹窗填充：#050E1A 左上 15% → 右下 20%；线框沿用 `--dash-metric-border` |
 
 ## 3. 主色
 

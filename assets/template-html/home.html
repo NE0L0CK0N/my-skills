@@ -46,6 +46,7 @@
     --dash-metric-bg: linear-gradient(135deg, rgba(150, 192, 250, 0.04) 0%, rgba(150, 192, 250, 0.08) 100%);
     --dash-metric-border: linear-gradient(150deg, rgba(150, 192, 250, 0.15) 0%, rgba(150, 192, 250, 0.10) 15%, rgba(150, 192, 250, 0) 50%, rgba(150, 192, 250, 0.10) 85%, rgba(150, 192, 250, 0.25) 100%);
     --dash-metric-divider: rgba(255, 255, 255, 0.35);
+    --dash-chart-tooltip-bg: linear-gradient(135deg, rgba(5, 14, 26, .15) 0%, rgba(5, 14, 26, .20) 100%);
 
     --dash-primary: #68A0F8;
     --dash-primary-deep: #4070B8;
@@ -302,6 +303,23 @@
   .dash-legend--chart { gap: 8px; font-size: 14px; color: rgba(255, 255, 255, .7); }
   .dash-legend--chart .dash-legend__swatch { width: 14px; height: 14px; flex: 0 0 14px; }
   .dash-panel__extra--legend { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); margin-left: 0; gap: 24px; }
+  /* 图表悬浮弹窗：1px 玻璃卡片渐变线框 + #050E1A 15%→20% 填充；挂 body 避免被面板 overflow 裁切 */
+  .dash-chart-tooltip {
+    border-radius: var(--dash-radius-md);
+    background: var(--dash-chart-tooltip-bg) !important;
+    border: none !important; box-shadow: none !important;
+    backdrop-filter: blur(200px);
+  }
+  .dash-chart-tooltip::before {
+    content: ""; position: absolute; inset: 0;
+    border-radius: inherit; padding: 1px;
+    background: var(--dash-metric-border);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 
   /* 环状图模块：dash-metrics 一排两列等分 .dash-panel__body（容器占满 body，左右各 1/2）——
      左列环图居中（单元上下内边距 12px，外径随短边自适应）、右列图例靠左竖排（项距 4–16px 随环图大小自适应，样式沿用曲线图例规范） */
@@ -691,6 +709,13 @@
   const AXIS_TEXT = 'rgba(255, 255, 255, .7)';
   const AXIS_BASELINE = 'rgba(255, 255, 255, .7)';
   const AXIS_GRID = 'rgba(255, 255, 255, .15)';
+  const TOOLTIP = {
+    trigger: 'axis', appendToBody: true, confine: false,
+    className: 'dash-chart-tooltip',
+    backgroundColor: 'transparent', borderWidth: 0, borderColor: 'transparent', borderRadius: 8,
+    extraCssText: 'z-index: 9999;',
+    textStyle: { color: '#C0C8D0', fontSize: 12 }
+  };
 
   const { createApp } = Vue;
   const app = createApp({
@@ -784,6 +809,7 @@
       const mk = (name, color, data) => ({
         name, type: 'line', smooth: true, symbol: 'none',
         lineStyle: { width: 2, color },
+        itemStyle: { color },  /* tooltip marker 与右上角图例同源 */
         areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
           { offset: 0, color: color + '59' }, { offset: 1, color: color + '05' }
         ]) },
@@ -792,7 +818,7 @@
 
       echarts.init(document.getElementById('chart-demo')).setOption({
         grid: { left: 0, right: 0, top: 10, bottom: 0, containLabel: true },
-        tooltip: { trigger: 'axis', backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 } },
+        tooltip: { ...TOOLTIP, trigger: 'axis' },
         xAxis: { type: 'category', boundaryGap: false, data: hours,
           axisLine: { lineStyle: { color: AXIS_BASELINE } }, axisTick: { show: false },
           axisLabel: {
@@ -837,7 +863,7 @@
         }) });
       };
       ringInst.setOption({
-        tooltip: { trigger: 'item', backgroundColor: '#0B2344', borderColor: 'rgba(104,160,248,.3)', textStyle: { color: '#C0C8D0', fontSize: 12 }, formatter: p => p.data.name ? p.marker + p.data.name + '：' + p.data.value : '' },
+        tooltip: { ...TOOLTIP, trigger: 'item', formatter: p => p.data.name ? p.marker + p.data.name + '：' + p.data.value : '' },
         series: ringSeries
       });
       this.fitRing();
