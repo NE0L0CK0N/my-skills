@@ -530,6 +530,9 @@
     --dash-menu-color: #4B71A6;
     --dash-wave-opacity: .65;
     --dash-band-opacity: .65;
+    --dash-tab-icon-color: #C2C6CC;
+    --dash-tab-icon-color-hover: #2F7DE1;
+    --dash-tab-icon-color-active: #69A5FA;
   }
   body.dash-light { background: radial-gradient(1200px 700px at 50% 35%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #F4F7FB 0%, #EAF1FA 50%, #F4F7FB 100%); }
   body.dash-light .dash-header__wave { opacity: var(--dash-wave-opacity); }
@@ -544,11 +547,18 @@
   body.dash-light .dash-tab { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px rgba(74,122,184,.30); color: rgba(27,42,65,.40); }
   body.dash-light .dash-tab:hover { background: rgba(235,243,253,.95); box-shadow: inset 0 0 0 1.5px rgba(47,125,225,.65); color: #2F7DE1; }
   body.dash-light .dash-tab.is-active { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px rgba(47,125,225,.60); color: #1B2A41; }
+  body.dash-light .dash-tab__icon { background-color: var(--dash-tab-icon-color); }
+  body.dash-light .dash-tab:hover .dash-tab__icon { background-color: var(--dash-tab-icon-color-hover); }
+  body.dash-light .dash-tab.is-active .dash-tab__icon { background-color: var(--dash-tab-icon-color-active); }
   body.dash-light .dash-main { grid-template-columns: 454px 884px 454px; column-gap: 36px; }
   body.dash-light .dash-metric-strip { width: 884px; justify-self: center; }
   body.dash-light .home-col--mid { grid-template-columns: minmax(0, 1fr); }  /* 固定隐式列，避免 924px 卡片撑开后玻璃卡偏移 */
-  /* 中列可视化模块卡片（如异常分布）：884 中列左右各外扩 20 → 924，与左右模块卡片净距 16；底色 0% */
-  body.dash-light .home-col--mid > .dash-panel--map { width: 924px; justify-self: center; background: rgba(255, 255, 255, 0); }
+  /* 中列可视化模块卡片（如异常分布）：884 中列左右各外扩 20 → 924，与左右模块卡片净距 16；卡片完全隐藏 */
+  body.dash-light .home-col--mid > .dash-panel--map {
+    width: 924px; justify-self: center;
+    background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: none; border: 0;
+  }
 </style>
 </head>
 <body>
