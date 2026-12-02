@@ -857,6 +857,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 页面标签 | 填充 `rgba(255,255,255,.85)`、悬浮 `rgba(235,243,253,.95)`；内部描边 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#1B2A41` |
 | 玻璃数据卡片 | 中列顶部，宽 **884px**、高 80px；渐变填充 `rgba(255,255,255,.92) → rgba(235,243,253,.92)`，描边取 `rgba(74,122,184,.22/.14/0/.14/.30)`，分隔线 `rgba(74,122,184,.18)` |
 | 首页三列 | `454px / 884px / 454px`，列间距 **36px**；模块卡片编组上缘 **178px**，底部通栏卡片 `grid-column: 1 / -1` |
+| 中列可视化模块卡片（如异常分布） | 加 `dash-panel--map`：宽 **924px**（中列 884px 左右各外扩 20px）、居中，与左右模块卡片净距 **16px**；底色 `rgba(255,255,255,0)`（不透明度 **0%**）；玻璃数据卡片仍为 884px / 36px |
 
 实现变量建议在 `:root` 增加 `--dash-title-color`、`--dash-menu-color`、`--dash-wave-opacity`、`--dash-band-opacity`，并在对应选择器中引用；参考实现为 `C:/Users/Administrator/WorkBuddy/2026-12-02-09-54-14/deep-dash/index.html`。
 

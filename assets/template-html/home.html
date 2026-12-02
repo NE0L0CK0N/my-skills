@@ -546,6 +546,8 @@
   body.dash-light .dash-tab.is-active { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px rgba(47,125,225,.60); color: #1B2A41; }
   body.dash-light .dash-main { grid-template-columns: 454px 884px 454px; column-gap: 36px; }
   body.dash-light .dash-metric-strip { width: 884px; justify-self: center; }
+  /* 中列可视化模块卡片（如异常分布）：884 中列左右各外扩 20 → 924，与左右模块卡片净距 16；底色 0% */
+  body.dash-light .home-col--mid > .dash-panel--map { width: 924px; justify-self: center; background: rgba(255, 255, 255, 0); }
 </style>
 </head>
 <body>

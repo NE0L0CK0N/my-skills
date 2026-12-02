@@ -295,6 +295,7 @@ body {
 | 三列宽度 | **454px / 884px / 454px** |
 | 列间距 | **36px**（中列玻璃卡与左右模块卡片的间距） |
 | 玻璃数据卡片 | 中列顶部，高 80px、宽 **884px**，与中列等宽居中 |
+| 中列可视化模块卡片（如异常分布） | 宽 **924px**（884px 中列左右各外扩 20px），与左右模块卡片净距 **16px**；底色不透明度 **0%**（`rgba(255, 255, 255, 0)`） |
 | 底部通栏卡片 | `grid-column: 1 / -1`，高 264px（见 `layout-rules.md` §10） |
 
 实现片段（`home.html` 结构：玻璃卡在中列容器内）：
@@ -304,5 +305,6 @@ body {
 .home-grid { display: grid; grid-template-columns: 454px 884px 454px; gap: 36px; }
 .home-col--center { grid-template-rows: 80px minmax(0, 1fr); }
 .dash-metric-strip { width: 884px; justify-self: center; }
+.home-col--mid > .dash-panel--map, .home-col--center > .dash-panel--map { width: 924px; justify-self: center; background: rgba(255, 255, 255, 0); }
 .dash-main > .dash-panel { grid-column: 1 / -1; }
 ```
