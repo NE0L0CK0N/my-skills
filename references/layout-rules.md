@@ -104,12 +104,12 @@
 
 | 元素 | 规格 |
 |---|---|
-| 系统名称 `dash-header__title` | 字体 `--dash-font-display`（优设标题黑）+ bold，**默认 40px；系统名 ≥14 字时自动降为 36px**（`is-long`）；占左侧区域 `0 – 29%`，**左缘至少 48px**（`left: 48px; width: calc(29% - 48px)`）；名称按长短**分散对齐**（`text-align: justify; text-align-last: justify`）均匀铺满该区域；**当分散对齐字距将超 14px（标题过短，1920 宽下即 ≤9 字 @40px）时，锁死字距为 14px 并在区域内居中**（`is-locked`：`letter-spacing: 14px; text-indent: 14px`，indent 抵消末字符后的字距空隙实现光学居中），档位由 `titleClass` 计算属性按 `title.length` 与视口宽度动态判定；行高 32px 且纵向整体居中（flex column + center）——**折行时行距收紧、首行自动抬高**，全部文字保持在 96px 头部高度内、位于光带光晕之上；**`text-wrap: balance` 使折行时上下行字量均衡**，不出现末行只有两三个字的情况 |
-| 一级菜单 `dash-header__nav` | 字体 `--dash-font-display`（优设标题黑）+ bold，**28px**；占右侧区域 `40% – 100%`，**右缘至少 48px**（`right: 48px`），`justify-content: space-evenly` 均匀布置；**文字全部状态纯白 `#FFFFFF`、100% 不透明度**，不同状态仅靠下方光带识别（选中 `menu-band-active`、悬浮 `menu-band-hover`，其余隐藏），不做文字颜色/透明度变化 |
+| 系统名称 `dash-header__title` | 字体 `--dash-font-display`（优设标题黑）+ bold，**默认 40px；系统名 ≥14 字时自动降为 36px**（`is-long`）；占左侧区域 `0 – 29%`，**左缘至少 48px**（`left: 48px; width: calc(29% - 48px)`）；名称按长短**分散对齐**（`text-align: justify; text-align-last: justify`）均匀铺满该区域；**当分散对齐字距将超 14px（标题过短，1920 宽下即 ≤9 字 @40px）时，锁死字距为 14px 并在区域内居中**（`is-locked`：`letter-spacing: 14px; text-indent: 14px`，indent 抵消末字符后的字距空隙实现光学居中），档位由 `titleClass` 计算属性按 `title.length` 与视口宽度动态判定；行高 32px 且纵向整体居中（flex column + center）——**折行时行距收紧、首行自动抬高**，全部文字保持在 96px 头部高度内、位于光带光晕之上；**`text-wrap: balance` 使折行时上下行字量均衡**，不出现末行只有两三个字的情况；**颜色**：默认 `#FFFFFF`，白色变体 `#4B71A6`（`--dash-title-color`，见 `design-tokens.md` §12） |
+| 一级菜单 `dash-header__nav` | 字体 `--dash-font-display`（优设标题黑）+ bold，**28px**；占右侧区域 `40% – 100%`，**右缘至少 48px**（`right: 48px`），`justify-content: space-evenly` 均匀布置；**文字颜色**默认全部状态纯白 `#FFFFFF`，白色变体 `#4B71A6`（`--dash-menu-color`），均 100% 不透明度；不同状态仅靠下方光带识别（选中 `menu-band-active`、悬浮 `menu-band-hover`，其余隐藏），不做文字颜色/透明度变化；**光带不透明度**默认 100%，白色变体 **65%**（`--dash-band-opacity`） |
 | 主导航项颜色 | 未选中 `#8090A0`，选中 `#FFFFFF` |
-| 选中态 | 引用 `assets/icons/menu-band-active.svg`（189×68），与菜单项水平居中，`top: 44px`（界面坐标系） |
-| 悬浮态 | 引用 `assets/icons/menu-band-hover.svg`，同位替换，仅 opacity 过渡 |
-| 顶部装饰 | 引用 `assets/icons/nav-wave.svg`（1920×200），定位界面 `(0, 0)`，仅装饰不承载信息 |
+| 选中态 | 引用 `assets/icons/menu-band-active.svg`（189×68），与菜单项水平居中，`top: 44px`（界面坐标系）；opacity 默认 1，白色变体 `.65`（`--dash-band-opacity`） |
+| 悬浮态 | 引用 `assets/icons/menu-band-hover.svg`，同位替换，仅 opacity 过渡，取值同选中态 |
+| 顶部装饰 | 引用 `assets/icons/nav-wave.svg`（1920×200），定位界面 `(0, 0)`，仅装饰不承载信息；opacity 默认 1，白色变体 `.65`（`--dash-wave-opacity`） |
 | 次级页签 | 正文页签用胶囊形（选中为主色底 20% + 主色文字） |
 
 ## 8. 不要做的事
@@ -140,8 +140,8 @@
 
 | 项 | 规格 |
 |---|---|
-| 三列结构 | `grid-template-columns: 454px minmax(0, 1fr) 454px`——左右模块卡片列宽均为 **454px**，中列为首页可视化内容布局区域（宽度随视口自适应，1920 下约 924px） |
-| 编组边距 | 模块卡片组距界面上缘 **178px**（96 头部 + 56 工具条 + 26，`padding-top: 26px`），左右及下 **28px**，卡片间距 **16px**，一屏无滚动 |
+| 三列结构 | 默认 `grid-template-columns: 454px minmax(0, 1fr) 454px`——左右模块卡片列宽均为 **454px**，中列为首页可视化内容布局区域（宽度随视口自适应，1920 下约 924px）；**白色变体 light-white：`454px 884px 454px`，列间距 36px**（见 `design-tokens.md` §12.5） |
+| 编组边距 | 模块卡片组距界面上缘 **178px**（96 头部 + 56 工具条 + 26，`padding-top: 26px`），左右及下 **28px**，卡片间距 **16px**，一屏无滚动；白色变体同值 |
 | 左右列卡片数 | **默认各三个**模块卡片：上面两个自适应等分（`minmax(0, 1fr)`），最底下一个定高 **240px**（视卡片内具体内容而定） |
 | 中列结构 | 上→下三行：**玻璃数据卡片 80px**（可有可无，视界面内容要求）→ **可视化内容布局区域**（自适应，暂空，为首页可视化主体预留）→ **底部模块卡片 240px** |
 | 合并规则 | 中列底部 240px 卡片可与左右两侧同 Y 轴、同为 240px 的卡片**合并为一个模块卡片**：给该卡片加 `grid-column: 1 / -1` 并将三列改为外层统一行轨道（`80px 1fr 240px`）布局 |
@@ -149,3 +149,9 @@
 | 标签默认规则 | 首页模板中的**表格与模块卡片样例**，在**未指明具体内容**时，状态标签默认仅使用主色（`dash-tag--primary`）与成功色（`dash-tag--success`）两种；warning / danger / info 等其余色板仅在真实业务内容明确语义后使用 |
 
 实现要点：三列各为一个 `grid` 容器（`.home-col`，`gap: 16px`），左右列 `grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 240px`，中列 `grid-template-rows: 80px minmax(0, 1fr) 240px`。
+
+### 白色变体首页（light-white）
+
+- 三列 `454px / 884px / 454px`，列间距 **36px**；玻璃数据卡片位于中列顶部，宽 **884px**、高 80px，与左右模块卡片相距 36px。
+- 模块卡片编组上缘仍为 **178px**；左右列各两个自适应卡片，底部通栏卡片 `grid-column: 1 / -1`、高 264px。
+- `.dash-main` 行轨道改为 `minmax(0, 1fr) 264px`，`.home-grid` 行轨道 `80px minmax(0, 1fr)`；实现片段见 `design-tokens.md` §12.5。

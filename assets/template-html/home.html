@@ -485,6 +485,67 @@
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-thumb { background: rgba(150, 192, 250, .15); border-radius: 2px; }  /* #96C0FA 15% */
   ::-webkit-scrollbar-track { background: transparent; }
+
+  /* ===== 白色变体 light-white：在 <body class="dash-light"> 启用，见 design-tokens.md §12 ===== */
+  body.dash-light {
+    --dash-bg-deep: #F4F7FB;
+    --dash-bg-base: #EAF1FA;
+    --dash-bg-mid: #DCE8F6;
+    --dash-glow-center: #FFFFFF;
+    --dash-panel-bg: rgba(255, 255, 255, .82);
+    --dash-panel-bg-solid: #FFFFFF;
+    --dash-panel-border: rgba(74, 122, 184, .18);
+    --dash-panel-border-hover: rgba(74, 122, 184, .36);
+    --dash-panel-divider: rgba(74, 122, 184, .14);
+    --dash-metric-bg: linear-gradient(135deg, rgba(255,255,255,.92) 0%, rgba(235,243,253,.92) 100%);
+    --dash-metric-border: linear-gradient(150deg, rgba(74,122,184,.22) 0%, rgba(74,122,184,.14) 15%, rgba(74,122,184,0) 50%, rgba(74,122,184,.14) 85%, rgba(74,122,184,.30) 100%);
+    --dash-metric-divider: rgba(74, 122, 184, .18);
+    --dash-metric-icon-bg: rgba(47, 125, 225, .12);
+    --dash-metric-icon-gradient: linear-gradient(135deg, #5BC8F5 0%, #2F7DE1 100%);
+    --dash-metric-icon-shadow: 0 0 20px rgba(47, 125, 225, .28);
+    --dash-chart-tooltip-bg: linear-gradient(135deg, rgba(255,255,255,.94) 0%, rgba(240,246,253,.94) 100%);
+    --el-color-primary: #2F7DE1;
+    --el-color-primary-light-3: #5C9AE8;
+    --el-color-primary-light-5: #86B5EF;
+    --el-color-primary-light-7: #B4D2F5;
+    --el-color-primary-light-8: #D2E3F9;
+    --el-color-primary-light-9: #EDF4FD;
+    --el-color-primary-dark-2: #2264BC;
+    --el-color-success: #16A97A;
+    --el-color-warning: #D98A16;
+    --el-color-danger: #DC4659;
+    --el-color-info: #2F7DE1;
+    --el-text-color-primary: #1B2A41;
+    --el-text-color-regular: #3D4C60;
+    --el-text-color-secondary: #6B7A8F;
+    --el-text-color-placeholder: #9AA7B8;
+    --el-border-color: rgba(74, 122, 184, .20);
+    --el-border-color-light: rgba(74, 122, 184, .14);
+    --el-border-color-lighter: rgba(74, 122, 184, .10);
+    --el-fill-color: rgba(74, 122, 184, .08);
+    --el-fill-color-light: rgba(74, 122, 184, .05);
+    --dash-shadow-panel: 4px 4px 40px rgba(31, 55, 90, .06);
+    --dash-shadow-float: 0 6px 24px rgba(31, 55, 90, .14);
+    --dash-title-color: #4B71A6;
+    --dash-menu-color: #4B71A6;
+    --dash-wave-opacity: .65;
+    --dash-band-opacity: .65;
+  }
+  body.dash-light { background: radial-gradient(1200px 700px at 50% 35%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #F4F7FB 0%, #EAF1FA 50%, #F4F7FB 100%); }
+  body.dash-light .dash-header__wave { opacity: var(--dash-wave-opacity); }
+  body.dash-light .dash-header__title,
+  body.dash-light .dash-nav__item { color: var(--dash-title-color); }
+  body.dash-light .dash-nav__item.is-active .dash-nav__band--active,
+  body.dash-light .dash-nav__item:not(.is-active):hover .dash-nav__band--hover { opacity: var(--dash-band-opacity); }
+  body.dash-light .dash-panel__title,
+  body.dash-light .dash-metric__value,
+  body.dash-light .dash-metric-strip .dash-metric__label { color: #1B2A41; }
+  body.dash-light .dash-metric-strip .dash-metric__value { color: #2F7DE1; }
+  body.dash-light .dash-tab { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px rgba(74,122,184,.30); color: rgba(27,42,65,.40); }
+  body.dash-light .dash-tab:hover { background: rgba(235,243,253,.95); box-shadow: inset 0 0 0 1.5px rgba(47,125,225,.65); color: #2F7DE1; }
+  body.dash-light .dash-tab.is-active { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px rgba(47,125,225,.60); color: #1B2A41; }
+  body.dash-light .dash-main { grid-template-columns: 454px 884px 454px; column-gap: 36px; }
+  body.dash-light .dash-metric-strip { width: 884px; justify-self: center; }
 </style>
 </head>
 <body>

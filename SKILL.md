@@ -1,6 +1,6 @@
 ---
 name: deep-dash-ui
-description: 为配电网监控系统（deep-dash 暗色监控风格）生成或改造界面时使用的项目视觉规范。提供页面布局规则、Element Plus 组件的状态样式、字体与颜色 Token、项目自定义业务组件的视觉定义，并把 Token 映射到 Element Plus 主题变量。不定义交互行为、状态机、无障碍与响应式逻辑，这些一律遵循 Element Plus 官方最佳实践。
+description: 为配电网监控系统（deep-dash 暗色监控风格及其白色变体 light-white）生成或改造界面时使用的项目视觉规范。提供页面布局规则、Element Plus 组件的状态样式、字体与颜色 Token、项目自定义业务组件的视觉定义，并把 Token 映射到 Element Plus 主题变量。不定义交互行为、状态机、无障碍与响应式逻辑，这些一律遵循 Element Plus 官方最佳实践。
 ---
 
 # deep-dash-ui
@@ -14,6 +14,15 @@ description: 为配电网监控系统（deep-dash 暗色监控风格）生成或
 - **业务页面**：由本规范驱动的生成结果
 - **本规范（Skill）**：布局、状态样式、字体、颜色、业务组件
 - **Element Plus**：交互行为、无障碍、响应式、组件逻辑
+
+## 风格变体
+
+| 变体 | 标识 | 取值来源 | 关键差异 |
+|---|---|---|---|
+| 暗色（默认） | `deep-dash` | `design-tokens.md` §1–§11、`components.md` §1–§12 | 深蓝背景、白色文字、光带 100% |
+| 白色 | `light-white` | `design-tokens.md` §12、`components.md` §13、`layout-rules.md` §10 | 浅色背景、文字 `#1B2A41`、系统标题与一级菜单 `#4B71A6`、三条光带 65%；首页三列 `454 / 884 / 454`、列间距 36px、编组上缘 178px |
+
+两种变体整页统一，不混用 Token；未指明时按默认暗色输出。
 
 ## 使用时机
 
@@ -33,7 +42,7 @@ description: 为配电网监控系统（deep-dash 暗色监控风格）生成或
 
 ## 生成流程
 
-1. 读 `references/design-tokens.md`，取颜色、字体、间距、圆角、阴影。
+1. 读 `references/design-tokens.md`，先确认使用暗色默认还是白色变体 `light-white`（见「风格变体」），再取颜色、字体、间距、圆角、阴影；白色变体直接取 §12。
 2. 读 `references/element-plus-mapping.md`，确认 Token 到 `--el-*` 变量的映射方式。
 3. 读 `references/layout-rules.md`，选定页面骨架与栅格。
 4. 读 `references/components.md`，取组件结构与各状态样式。
@@ -47,17 +56,17 @@ description: 为配电网监控系统（deep-dash 暗色监控风格）生成或
 - [ ] 自定义样式收敛在变量层，没有大段覆盖 el 内部 class
 - [ ] 组件状态覆盖完整：default / hover / active / disabled / selected / danger
 - [ ] 没有引入规范之外的交互或动画
-- [ ] 暗色背景下的文字对比度满足可读性（正文不低于 4.5:1）
+- [ ] 暗色 / 白色变体背景下的文字对比度满足可读性（正文不低于 4.5:1）
 - [ ] 响应式直接使用 el 栅格与断点，没有自写媒体查询语义
 
 ## 资源索引
 
 | 文件 | 用途 |
 |---|---|
-| `references/design-tokens.md` | 颜色、字体、间距、圆角、阴影的精确值 |
+| `references/design-tokens.md` | 颜色、字体、间距、圆角、阴影的精确值；§12 为白色变体 `light-white` 全量 Token |
 | `references/element-plus-mapping.md` | Token → `--el-*` 变量映射与覆盖方式 |
-| `references/layout-rules.md` | 页面骨架、栅格、间距节奏、信息密度 |
-| `references/components.md` | 组件结构、状态样式矩阵、业务自定义组件 |
+| `references/layout-rules.md` | 页面骨架、栅格、间距节奏、信息密度；§10 含白色变体首页三列规则 |
+| `references/components.md` | 组件结构、状态样式矩阵、业务自定义组件；§13 为白色变体要点 |
 | `assets/template-html/` | HTML + Element Plus CDN 单文件原型模板（`index.html` 页面骨架、`home.html` 首页运行总览） |
 | `assets/template-vue/` | Vue 3 + Element Plus + Vite 工程模板 |
 | `assets/icons/` | 项目定制 SVG 静态资源（圆环/底座/光带），清单与位置规格见 `references/components.md` 第 11 节 |

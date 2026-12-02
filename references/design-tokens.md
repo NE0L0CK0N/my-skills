@@ -208,3 +208,101 @@ body {
 | `--dash-tab-close` | `rgba(255, 255, 255, .35)` | 关闭按钮（35%，悬浮 70%） |
 
 使用时必须与该等级文字标签同时出现，不允许仅靠颜色传达等级。
+
+## 12. 白色变体（light-white）
+
+默认风格为 §1–§11 的暗色 deep-dash；**白色变体 light-white** 用于明亮环境监控首页，整页统一覆盖，不与暗色 Token 混用。参考实现：`C:/Users/Administrator/WorkBuddy/2026-12-02-09-54-14/deep-dash/index.html`。
+
+### 12.1 背景与面板
+
+| Token | 值 | 说明 |
+|---|---|---|
+| `--dash-bg-deep` | `#F4F7FB` | 四角最浅底 |
+| `--dash-bg-base` | `#EAF1FA` | 页面基础底色 |
+| `--dash-bg-mid` | `#DCE8F6` | 渐变中段 |
+| `--dash-glow-center` | `#FFFFFF` | 中心高光 |
+| `--dash-panel-bg` | `rgba(255, 255, 255, .82)` | 面板半透明白 |
+| `--dash-panel-bg-solid` | `#FFFFFF` | 面板不透明等效色 |
+| `--dash-panel-border` | `rgba(74, 122, 184, .18)` | 默认描边 |
+| `--dash-panel-border-hover` | `rgba(74, 122, 184, .36)` | 悬浮/聚焦描边 |
+| `--dash-panel-divider` | `rgba(74, 122, 184, .14)` | 面板内分割线 |
+| `--dash-metric-bg` | `linear-gradient(135deg, rgba(255,255,255,.92) 0%, rgba(235,243,253,.92) 100%)` | 玻璃数据卡片填充 |
+| `--dash-metric-border` | `linear-gradient(150deg, rgba(74,122,184,.22) 0%, rgba(74,122,184,.14) 15%, rgba(74,122,184,0) 50%, rgba(74,122,184,.14) 85%, rgba(74,122,184,.30) 100%)` | 玻璃卡 1px 渐变描边 |
+| `--dash-metric-divider` | `rgba(74, 122, 184, .18)` | 指标分隔线 |
+| `--dash-metric-icon-bg` | `rgba(47, 125, 225, .12)` | 指标底座填充 |
+| `--dash-metric-icon-gradient` | `linear-gradient(135deg, #5BC8F5 0%, #2F7DE1 100%)` | 中心图标渐变 |
+| `--dash-metric-icon-shadow` | `0 0 20px rgba(47, 125, 225, .28)` | 中心图标外阴影 |
+| `--dash-chart-tooltip-bg` | `linear-gradient(135deg, rgba(255,255,255,.94) 0%, rgba(240,246,253,.94) 100%)` | 图表 tooltip 填充 |
+
+背景实现：
+
+```css
+body {
+  background:
+    radial-gradient(1200px 700px at 50% 35%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, #F4F7FB 0%, #EAF1FA 50%, #F4F7FB 100%);
+  background-color: var(--dash-bg-deep);
+}
+```
+
+### 12.2 主色、语义色与图表色
+
+| Token | 值 | Token | 值 |
+|---|---|---|---|
+| `--el-color-primary` | `#2F7DE1` | `--el-color-primary-light-3` | `#5C9AE8` |
+| `--el-color-primary-light-5` | `#86B5EF` | `--el-color-primary-light-7` | `#B4D2F5` |
+| `--el-color-primary-light-8` | `#D2E3F9` | `--el-color-primary-light-9` | `#EDF4FD` |
+| `--el-color-primary-dark-2` | `#2264BC` | `--el-color-info` | `#2F7DE1` |
+| `--el-color-success` / dark-2 | `#16A97A` / `#0F8A62` | success light-3/5/7/8/9 | `#43C397` / `#79D6B5` / `#A9E7D1` / `#CEF2E4` / `#ECFAF5` |
+| `--el-color-warning` / dark-2 | `#D98A16` / `#B26E0D` | warning light-3/5/7/8/9 | `#E5A743` / `#EEC273` / `#F5DAA3` / `#F9E9CA` / `#FDF6EA` |
+| `--el-color-danger` / dark-2 | `#DC4659` / `#B83446` | danger light-3/5/7/8/9 | `#E57382` / `#EDA0AA` / `#F5C6CD` / `#F9DEE2` / `#FDF1F3` |
+| `--dash-primary-deep` | `#1E5FB2` | `--dash-primary-darker` | `#154780` |
+| `--dash-primary-glow` | `rgba(47, 125, 225, .14)` | `--dash-icon-btn-bg` / hover / active | `#2F7DE1` / `#5C9AE8` / `#2264BC` |
+
+告警类型色：`--alarm-type-01` `#DC4659`、`--alarm-type-02` `#D98A16`、`--alarm-type-03` `#8B5CF6`、`--alarm-type-04` `#0EA5A4`。
+
+图表序列色：`--chart-1` `#3B82F6`、`--chart-2` `#10B981`、`--chart-3` `#6366F1`、`--chart-4` `#06B6D4`、`--chart-5` `#8B5CF6`。
+
+### 12.3 文字、描边、阴影与标签
+
+| Token | 值 | Token | 值 |
+|---|---|---|---|
+| `--el-text-color-primary` / `--dash-text-1` | `#1B2A41` | `--el-text-color-regular` / `--dash-text-2` | `#3D4C60` |
+| `--el-text-color-secondary` / `--dash-text-3` | `#6B7A8F` | `--el-text-color-placeholder` / `--dash-text-4` | `#9AA7B8` |
+| `--el-text-color-disabled` | `#9AA7B8` | `--el-disabled-text-color` | `rgba(27, 42, 65, .35)` |
+| `--el-bg-color-page` | `#F4F7FB` | `--el-bg-color-overlay` | `#FFFFFF` |
+| `--el-border-color` | `rgba(74, 122, 184, .20)` | `--el-border-color-light` / lighter | `rgba(74,122,184,.14)` / `rgba(74,122,184,.10)` |
+| `--el-fill-color` | `rgba(74, 122, 184, .08)` | `--el-fill-color-light` | `rgba(74, 122, 184, .05)` |
+| `--el-disabled-bg-color` | `rgba(74, 122, 184, .10)` | `--dash-shadow-panel` | `4px 4px 40px rgba(31, 55, 90, .06)` |
+| `--dash-shadow-float` | `0 6px 24px rgba(31, 55, 90, .14)` | `--dash-tab-fill` / hover | `rgba(255,255,255,.85)` / `rgba(235,243,253,.95)` |
+
+### 12.4 导航光带与标题（本次新增要点）
+
+| Token | 值 | 说明 |
+|---|---|---|
+| `--dash-title-color` | `#4B71A6` | 系统标题字体颜色 |
+| `--dash-menu-color` | `#4B71A6` | 一级菜单字体颜色 |
+| `--dash-wave-opacity` | `.65` | 系统导航光带 `nav-wave.svg` 不透明度 |
+| `--dash-band-opacity` | `.65` | 一级菜单光带（选中/悬浮）不透明度，默认隐藏态仍为 0 |
+
+页面标签内部描边随白色变体改为 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#1B2A41`；关闭按钮 `rgba(27,42,65,.35)`，悬浮 `.70`。
+
+### 12.5 首页布局（本次新增要点）
+
+| 项 | 值 |
+|---|---|
+| 模块卡片编组上缘 | **178px**（96 头部 + 56 工具条 + 26 `padding-top`），左右及下 28px |
+| 三列宽度 | **454px / 884px / 454px** |
+| 列间距 | **36px**（中列玻璃卡与左右模块卡片的间距） |
+| 玻璃数据卡片 | 中列顶部，高 80px、宽 **884px**，与中列等宽居中 |
+| 底部通栏卡片 | `grid-column: 1 / -1`，高 264px（见 `layout-rules.md` §10） |
+
+实现片段（`home.html` 结构：玻璃卡在中列容器内）：
+
+```css
+.dash-main { display: grid; grid-template-rows: minmax(0, 1fr) 264px; gap: 16px; padding: 26px 28px 28px; }
+.home-grid { display: grid; grid-template-columns: 454px 884px 454px; gap: 36px; }
+.home-col--center { grid-template-rows: 80px minmax(0, 1fr); }
+.dash-metric-strip { width: 884px; justify-self: center; }
+.dash-main > .dash-panel { grid-column: 1 / -1; }
+```

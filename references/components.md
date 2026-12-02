@@ -169,7 +169,7 @@
 | 指标内容 | 在 `.dash-metrics` 内**靠左对齐**布置；指标内容与 `.dash-metric` 左边距 **32px** |
 | 底座图标 | 指标内容**左侧**采用「底座资源 + 中心图标」组合（见本节开头通用规格）：底座引用 `assets/icons/metric-base-shell.svg`，**56×56**（玻璃数据卡片专用值，区别于指标条的 60×60），中心图标按语义取 Heroicons Solid；禁止 CSS 重绘 |
 | 指标文字 | 仅两行，**不含第三行状态类信息**：名称 **18px** `#FFFFFF` 100%；数值 **28px** / 500 / `#8CBCFF` 100%，单位 16px `#FFFFFF` 70% 与数值同行内联（2px）；名称行与「数值+单位」行间距 **4px**；文字块**上下居中**于 56px 底座图标；名称/数值超出以省略号截断（文字块距 `.dash-metrics` 右缘 24px） |
-| 编组左右间距 | 玻璃数据卡片与**左右相邻模块卡片的间距均为 36px**（编组间距 16px 基础上，卡片两侧 `margin: 0 20px`）；通栏玻璃卡左右无相邻卡片时该规则不适用，保持通栏 |
+| 编组左右间距 | 玻璃数据卡片与**左右相邻模块卡片的间距均为 36px**（编组间距 16px 基础上，卡片两侧 `margin: 0 20px`）；通栏玻璃卡左右无相邻卡片时该规则不适用，保持通栏。**白色变体首页**：玻璃卡固定 **884px** 并置于中列顶部，三列 `454px / 884px / 454px`、列间距 36px（见 `design-tokens.md` §12.5） |
 | 指标过多 | 超出自适应容量时，改用 `el-carousel`（走马灯）分页轮播，每页容纳容量个指标 |
 | 交接分割线 | 相邻 `.dash-metrics` 交接处：宽 1px、高 36px、`rgba(255, 255, 255, .35)`（`--dash-metric-divider`），垂直居中 |
 
@@ -794,9 +794,9 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | `metric-base-shell.svg` | 指标底座（**仅底座，不含中心图标**） | 60×60 | 指标条 / 玻璃数据卡片 / 模板一左侧的 `.dash-metric__base` 背景，圆角 8px、`#69A5FA` 25% 填充；中心图标另由 `heroicons/*.svg` 经 CSS mask 叠加（见第 2 节通用规格）。**资产约束：SVG 内部禁止 `<mask>` / `<filter>`**——Chromium GPU 光栅化下含 alpha 蒙版/滤镜的 SVG 会整图丢弃（软件渲染正常，表现为浏览器内图标空白、resize 时偶现），渐变与外阴影须在 HTML/CSS 层实现 | 无状态变化 |
 | `metric-base.svg` | 旧版合成底座图标（底座 + 固定中心图标，已不再用于新指标） | 60×60 | 仅为已有页面保留兼容；新指标一律改用 `metric-base-shell.svg` + Heroicons Solid 语义图标的组合 | 无状态变化 |
 | `panel-ring.svg` | 面板标题圆环 | 40×40 | 面板左上角 `(7, 12)`，面板坐标系 | 无状态变化 |
-| `nav-wave.svg` | 系统导航光带 | 1920×200（源帧） | 界面左上角 `(0, 0)`，**横向拉伸铺满视口宽度**（根节点已加 `preserveAspectRatio="none"`，高度恒 200px），伴随系统标题，置于内容层之下。斜线分割带位于视口宽度 29%–40%：左侧 0–29% 为系统名称分散对齐区（左缘 ≥48px，默认 40px、≥14 字降为 36px，折行均衡），右侧 40%–100% 为一级菜单均匀分布区（右缘 ≥48px，28px），见 layout-rules.md 第 7 节 | 无状态变化 |
-| `menu-band-active.svg` | 一级菜单光带（选中） | 189×68 | 与选中一级菜单水平居中，`top: 44px`（界面坐标系） | 选中态 |
-| `menu-band-hover.svg` | 一级菜单光带（悬浮） | 189×68 | 与悬浮一级菜单水平居中，`top: 44px`（界面坐标系） | 悬浮态 |
+| `nav-wave.svg` | 系统导航光带 | 1920×200（源帧） | 界面左上角 `(0, 0)`，**横向拉伸铺满视口宽度**（根节点已加 `preserveAspectRatio="none"`，高度恒 200px），伴随系统标题，置于内容层之下。斜线分割带位于视口宽度 29%–40%：左侧 0–29% 为系统名称分散对齐区（左缘 ≥48px，默认 40px、≥14 字降为 36px，折行均衡），右侧 40%–100% 为一级菜单均匀分布区（右缘 ≥48px，28px），见 layout-rules.md 第 7 节；opacity 默认 1，白色变体 `.65`（`--dash-wave-opacity`） | 无状态变化 |
+| `menu-band-active.svg` | 一级菜单光带（选中） | 189×68 | 与选中一级菜单水平居中，`top: 44px`（界面坐标系）；opacity 默认 1，白色变体 `.65`（`--dash-band-opacity`） | 选中态 |
+| `menu-band-hover.svg` | 一级菜单光带（悬浮） | 189×68 | 与悬浮一级菜单水平居中，`top: 44px`（界面坐标系）；opacity 同选中态 | 悬浮态 |
 | `heroicons/*.svg` | 页面标签图标（Heroicons Solid 静态资源） | viewBox 24×24，图标盒 24×24（关闭按钮 17.6×17.6） | 页面标签内左侧图标位；经 CSS `mask` 引用，颜色随标签文字色。已下载：`home`（首页固定）、`bell`、`cpu-chip`、`chart-bar`、`presentation-chart-line`、`bolt`（预测页签）、`globe-alt`（兜底）、`x-mark`（关闭）、`arrow-trending-up`（已由 `bolt` 替代，保留备用）。字形实占 viewBox 81%–88%，故 24px 盒子下可视内容约 20px；`x-mark` 为**描边版**，`stroke-width` 按盒子缩放补偿取 2.05（24 格），屏幕实际线宽 1.5px、可视内容约 10px | 随标签状态变色 |
 | `heroicons/outline/*.svg` | 图标按钮图标（Heroicons Outline 静态资源） | viewBox 24×24，图标盒 24×24，可视内容约 20px | 模块卡片标题栏右上角 `.dash-icon-btn` 内，经 CSS `mask` 引用、`background-color: currentColor` 随按钮状态变色；`stroke-width="2"` 直接按 24px 盒渲染，屏幕线宽 2px。已登记：`arrow-down-tray`（导出）、`chart-bar-square`（数据视图）、`arrow-trending-up`（切换图表）、`arrow-path`（刷新） | 随按钮状态变色（白 100% / 禁用白 35%） |
 | `avatar-base.svg` | 用户头像底图 | 32×32 | 工具条右侧 `.dash-avatar` 背景（原始尺寸 32px）：渐变圆底（#808AFF→#3388FF→#309BBF）+ 白色内描边环。头像文字由 HTML 叠加 `.dash-avatar__letter`：16px / `font-weight: 700` / 白色，flex 居中，`translateY(-1px)` 补偿思源黑体度量偏下；示例文字 `XJ`（Vue 模板经 `avatarText` 属性传入） | 固定色 |
@@ -804,7 +804,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 引用规则：
 
 1. HTML 模板用 `<img src="icons/xxx.svg">`，模板目录自带 `icons/` 副本；Vue 工程经 `import` 后绑定 `:src`。
-2. 选中/悬浮两个光带通过 `opacity` 切换，不做位移或缩放动画。
+2. 选中/悬浮两个光带通过 `opacity` 切换，不做位移或缩放动画；显示态默认 1，白色变体 `.65`（`--dash-band-opacity`），隐藏态恒为 0。
 3. 需要跟随主题换色的图形才改造为 `currentColor` 内联版本；当前 5 个资源均固定色，直接文件引用。
 4. 新增定制图形时，必须在此表登记文件名、尺寸、位置与状态，并同步补充到两个模板。
 5. **头部容器禁止 `overflow: hidden`**：系统导航光带（200px 高）与菜单光带（`top:44 + 68px`）的光晕均向下溢出 96px 头部，必须在工具条与内容区上设 `position: relative; z-index: 1` 保证内容在光晕之上，而光晕在背景之上正常可见。
@@ -842,7 +842,25 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 
 图标实现方式：图标作为静态资源经 CSS `mask` 引入，`background-color: currentColor` 使其自动继承标签文字色，无需为每种状态准备多份图标。
 
-## 13. 禁止
+## 13. 白色变体（light-white）
+
+白色变体是默认暗色 deep-dash 的**整页亮色对应风格**，颜色 Token 全量登记于 `design-tokens.md` §12，布局差异登记于 `layout-rules.md` §10。要点如下：
+
+| 项 | 白色变体规则 |
+|---|---|
+| 系统标题 / 一级菜单字体色 | 均由 `#FFFFFF` 改为 **`#4B71A6`**（`--dash-title-color` / `--dash-menu-color`） |
+| 系统导航光带 | `nav-wave.svg` opacity **65%**（`--dash-wave-opacity`） |
+| 一级菜单光带（选中/悬浮） | `menu-band-active.svg` / `menu-band-hover.svg` 显示态 opacity **65%**（`--dash-band-opacity`），隐藏态仍为 0；不新增位移或缩放动画 |
+| 面板与卡片 | 半透明白 `rgba(255,255,255,.82)`、描边 `rgba(74,122,184,.18)`、阴影 `4px 4px 40px rgba(31,55,90,.06)` |
+| 主色 / 语义色 | 主色 `#2F7DE1`；成功 `#16A97A`、警告 `#D98A16`、危险 `#DC4659`、告警 TYPE01–04 `#DC4659`/`#D98A16`/`#8B5CF6`/`#0EA5A4` |
+| 文字 | 主 `#1B2A41`、正文 `#3D4C60`、次要 `#6B7A8F`、占位 `#9AA7B8` |
+| 页面标签 | 填充 `rgba(255,255,255,.85)`、悬浮 `rgba(235,243,253,.95)`；内部描边 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#1B2A41` |
+| 玻璃数据卡片 | 中列顶部，宽 **884px**、高 80px；渐变填充 `rgba(255,255,255,.92) → rgba(235,243,253,.92)`，描边取 `rgba(74,122,184,.22/.14/0/.14/.30)`，分隔线 `rgba(74,122,184,.18)` |
+| 首页三列 | `454px / 884px / 454px`，列间距 **36px**；模块卡片编组上缘 **178px**，底部通栏卡片 `grid-column: 1 / -1` |
+
+实现变量建议在 `:root` 增加 `--dash-title-color`、`--dash-menu-color`、`--dash-wave-opacity`、`--dash-band-opacity`，并在对应选择器中引用；参考实现为 `C:/Users/Administrator/WorkBuddy/2026-12-02-09-54-14/deep-dash/index.html`。
+
+## 14. 禁止
 
 - 不用 `el-alert` 做常驻提示，改用面板内文本行
 - 不用 `el-divider` 做区块分隔，用间距
