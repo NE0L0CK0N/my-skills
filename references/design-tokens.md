@@ -284,7 +284,7 @@ body {
 | `--dash-menu-color` | `#4B71A6` | 一级菜单字体颜色 |
 | `--dash-wave-opacity` | `.65` | 系统导航光带 `nav-wave.svg` 不透明度 |
 | `--dash-band-opacity` | `.65` | 一级菜单光带（选中/悬浮）不透明度，默认隐藏态仍为 0 |
-| `--dash-tab-icon-color` | `#C2C6CC` | 页面标签内图标默认色 |
+| `--dash-tab-icon-color` | `#9DA1A6` | 页面标签内图标默认色 |
 | `--dash-tab-icon-color-hover` | `#2F7DE1` | 页面标签内图标悬浮色（沿用白色变体标签悬浮文字色） |
 | `--dash-tab-icon-color-active` | `#69A5FA` | 页面标签内图标选中色 |
 
@@ -298,7 +298,7 @@ body {
 | 三列宽度 | **454px / 884px / 454px** |
 | 列间距 | **36px**（中列玻璃卡与左右模块卡片的间距） |
 | 玻璃数据卡片 | 中列顶部，高 80px、宽 **884px**，与中列等宽居中 |
-| 中列可视化模块卡片（如异常分布） | 宽 **924px**（884px 中列左右各外扩 20px），与左右模块卡片净距 **16px**；卡片**完全隐藏**：`background: transparent`、`backdrop-filter: none`、`box-shadow: none`、`border: 0`（仅透明底色仍会留下毛玻璃/阴影痕迹） |
+| 中列可视化模块卡片（如异常分布） | 宽 **924px**（884px 中列左右各外扩 20px），与左右模块卡片净距 **16px**；卡片**完全隐藏**：`background: transparent`、`backdrop-filter: none`、`box-shadow: none`、`border: 0`（仅透明底色仍会留下毛玻璃/阴影痕迹）；内部浮层卡片（设备规模 / 临时保电设备 / 图例）的阴影不得被面板 body 裁切，须设 `overflow: visible` |
 | 底部通栏卡片 | `grid-column: 1 / -1`，高 264px（见 `layout-rules.md` §10） |
 
 实现片段（`home.html` 结构：玻璃卡在中列容器内）：
@@ -314,5 +314,6 @@ body {
   background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
   box-shadow: none; border: 0;
 }
+.dash-panel--map > .dash-panel__body { overflow: visible; }  /* 浮层卡片阴影完整显示，不被面板 body 裁切 */
 .dash-main > .dash-panel { grid-column: 1 / -1; }
 ```

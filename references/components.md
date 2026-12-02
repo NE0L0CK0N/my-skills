@@ -854,10 +854,10 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 面板与卡片 | 半透明白 `rgba(255,255,255,.82)`、描边 `rgba(74,122,184,.18)`、阴影 `4px 4px 40px rgba(31,55,90,.06)` |
 | 主色 / 语义色 | 主色 `#2F7DE1`；成功 `#16A97A`、警告 `#D98A16`、危险 `#DC4659`、告警 TYPE01–04 `#DC4659`/`#D98A16`/`#8B5CF6`/`#0EA5A4` |
 | 文字 | 主 `#1B2A41`、正文 `#3D4C60`、次要 `#6B7A8F`、占位 `#9AA7B8` |
-| 页面标签 | 填充 `rgba(255,255,255,.85)`、悬浮 `rgba(235,243,253,.95)`；内部描边 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#1B2A41`；**图标独立配色**：默认 `#C2C6CC`、悬浮 `#2F7DE1`（沿用现状）、选中 `#69A5FA`，不继承文字色 |
+| 页面标签 | 填充 `rgba(255,255,255,.85)`、悬浮 `rgba(235,243,253,.95)`；内部描边 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#1B2A41`；**图标独立配色**：默认 `#9DA1A6`、悬浮 `#2F7DE1`（沿用现状）、选中 `#69A5FA`，不继承文字色 |
 | 玻璃数据卡片 | 中列顶部，宽 **884px**、高 80px；渐变填充 `rgba(255,255,255,.92) → rgba(235,243,253,.92)`，描边取 `rgba(74,122,184,.22/.14/0/.14/.30)`，分隔线 `rgba(74,122,184,.18)` |
 | 首页三列 | `454px / 884px / 454px`，列间距 **36px**；模块卡片编组上缘 **178px**，底部通栏卡片 `grid-column: 1 / -1` |
-| 中列可视化模块卡片（如异常分布） | 加 `dash-panel--map`：宽 **924px**（中列 884px 左右各外扩 20px）、居中，与左右模块卡片净距 **16px**；卡片**完全隐藏**（`background: transparent`、`backdrop-filter: none`、`box-shadow: none`、`border: 0`）；玻璃数据卡片仍为 884px / 36px |
+| 中列可视化模块卡片（如异常分布） | 加 `dash-panel--map`：宽 **924px**（中列 884px 左右各外扩 20px）、居中，与左右模块卡片净距 **16px**；卡片**完全隐藏**（`background: transparent`、`backdrop-filter: none`、`box-shadow: none`、`border: 0`）；内部浮层卡片（设备规模 / 临时保电设备 / 图例）阴影需完整显示，模块 body 用 `overflow: visible`；玻璃数据卡片仍为 884px / 36px |
 
 实现变量建议在 `:root` 增加 `--dash-title-color`、`--dash-menu-color`、`--dash-wave-opacity`、`--dash-band-opacity`，并在对应选择器中引用；参考实现为 `C:/Users/Administrator/WorkBuddy/2026-12-02-09-54-14/deep-dash/index.html`。
 
