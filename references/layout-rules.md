@@ -154,5 +154,5 @@
 
 - 三列 `454px / 884px / 454px`，列间距 **36px**；玻璃数据卡片位于中列顶部，宽 **884px**、高 80px，与左右模块卡片相距 36px。
 - 模块卡片编组上缘仍为 **178px**；左右列各两个自适应卡片，底部通栏卡片 `grid-column: 1 / -1`、高 264px。
-- 中列可视化模块卡片（如异常分布）：加 `dash-panel--map`，宽 **924px**（884px 中列左右各外扩 20px）、居中，和左右模块卡片净距 **16px**；卡片须**完全隐藏**：`background: transparent`、`backdrop-filter: none`、`box-shadow: none`、`border: 0`——仅把底色设为透明仍会留下毛玻璃/阴影痕迹。玻璃数据卡片仍保持 884px 宽、与左右模块卡片 36px 间距。中列必须设 `grid-template-columns: minmax(0, 1fr)` 固定隐式列，否则 924px 卡片会撑开隐式列并把玻璃卡挤偏 20px。
+- 中列可视化模块卡片（如异常分布）：加 `dash-panel--map`，宽 **924px**（884px 中列左右各外扩 20px）、居中，和左右模块卡片净距 **16px**；卡片须**完全隐藏**：`background: transparent`、`backdrop-filter: none`、`box-shadow: none`、`border: 0`——仅把底色设为透明仍会留下毛玻璃/阴影痕迹。玻璃数据卡片仍保持 884px 宽、与左右模块卡片 36px 间距。卡片左下/右下的 `.dash-float--scale` / `.dash-float--power` 浮层也须完全隐藏容器（背景、毛玻璃、阴影、描边、标题分割线均去掉），只保留内容，否则底部两角仍会露出底色。中列必须设 `grid-template-columns: minmax(0, 1fr)` 固定隐式列，否则 924px 卡片会撑开隐式列并把玻璃卡挤偏 20px。
 - `.dash-main` 行轨道改为 `minmax(0, 1fr) 264px`，`.home-grid` 行轨道 `80px minmax(0, 1fr)`；实现片段见 `design-tokens.md` §12.5。
