@@ -303,7 +303,8 @@ body {
 ```css
 .dash-main { display: grid; grid-template-rows: minmax(0, 1fr) 264px; gap: 16px; padding: 26px 28px 28px; }
 .home-grid { display: grid; grid-template-columns: 454px 884px 454px; gap: 36px; }
-.home-col--center { grid-template-rows: 80px minmax(0, 1fr); }
+.home-col--center { grid-template-columns: minmax(0, 1fr); grid-template-rows: 80px minmax(0, 1fr); }
+.home-col--mid { grid-template-columns: minmax(0, 1fr); }  /* 固定隐式列，避免 924px 卡片撑开后玻璃卡偏移 */
 .dash-metric-strip { width: 884px; justify-self: center; }
 .home-col--mid > .dash-panel--map, .home-col--center > .dash-panel--map { width: 924px; justify-self: center; background: rgba(255, 255, 255, 0); }
 .dash-main > .dash-panel { grid-column: 1 / -1; }
