@@ -182,11 +182,12 @@
 | 项 | 值 |
 |---|---|
 | 底座 | 引用 `assets/icons/metric-base-shell.svg`（60×60 纯底座：圆角 8px、`#69A5FA` 25% 填充），**禁止 CSS 重绘**；常见尺寸 60×60（指标条 / 模板一）、56×56（玻璃数据卡片） |
-| 中心图标 | Heroicons **Solid**（面性）静态 SVG，按指标名称语义选择（告警 `bell`、设备 `cpu-chip`、统计 `chart-bar`、总览 `presentation-chart-line`、预测/功率 `bolt`、互济/网络 `globe-alt`）；经 CSS `mask` 引入，不用 `el-icon` |
+| 中心图标 | Heroicons **Solid**（面性）静态 SVG，按指标名称语义选择（告警 `bell`、设备 `cpu-chip`、统计 `chart-bar`、总览 `presentation-chart-line`、预测/功率 `bolt`、互济/网络 `globe-alt`、返回/回归 `home`）；经 CSS `mask` 引入，不用 `el-icon` |
 | 图标—底座比例 | 中心图标视觉尺寸约为底座的 **75%**：60px 底座 → 45px 图标；用百分比（`inset: 12.5%` / `width: 75%; height: 75%`）实现，任意缩放时比例固定 |
 | 图标填充 | 左上→右下线性渐变 `linear-gradient(135deg, #8CECFF 0%, #508EE5 100%)` |
 | 图标外阴影 | `filter: drop-shadow(0 0 20px rgba(105, 165, 250, .35))`（#69A5FA 35%，模糊 20px） |
 | 资产约束 | SVG 内部禁止 `<mask>` / `<filter>`；渐变与外阴影在 HTML/CSS 层实现，SVG 资源保持纯路径/纯色块 |
+| 视觉校验 | Solid 资源在 **45px** 显示尺寸下必须肉眼呈现块面感；若某 Solid 图标主要由细线/镂空构成而仍像线性图标（如 `arrow-path`），必须直接替换为块面更明确的 Solid 图标（如 `home` / `bolt` / `bell`），不得改用 outline 资源或自行重绘 |
 
 ```html
 <div class="dash-metric__base" style="--metric-icon: url('icons/heroicons/bell.svg')">
