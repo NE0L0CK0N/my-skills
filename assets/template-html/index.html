@@ -357,6 +357,20 @@
   .dash-panel .el-scrollbar__thumb { background-color: rgba(150, 192, 250, .15); }  /* #96C0FA 15% */
   .dash-panel .el-scrollbar__thumb:hover, .dash-panel .el-scrollbar__thumb:active { background-color: rgba(150, 192, 250, .25); }  /* 悬浮/点击 25% */
 
+  /* 列表模块卡片 dash-panel--list（带选择卡片列表的模块卡片，components.md §1）：宽 340px，容器完全透明——无底色、无毛玻璃、无阴影、无描边 */
+  .dash-panel.dash-panel--list {
+    width: 340px;
+    background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: none; border: 0;
+  }
+  .dash-panel.dash-panel--list .el-select { width: 300px; }          /* 选择器宽 300px：第 5 节默认 200px 的特例；提高特异性盖过 .dash-panel .el-select */
+  .dash-panel--list .el-select__popper.el-popper { width: 300px; }   /* 下拉面板与文本框同宽 */
+  /* 选择卡片：宽 300px；悬浮主色 6% 底，选中主色 12% 底（不加左侧主色条、不加描边）；
+     列表套 <el-scrollbar always>，滚动条沿用上方 .dash-panel .el-scrollbar__* 规则 */
+  .dash-select-card { width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
+  .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
+  .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
+
   .dash-legend { display: flex; align-items: center; gap: 6px; }
   .dash-legend__swatch { width: 8px; height: 8px; border-radius: 2px; }
   /* 图表悬浮弹窗：挂 body 防裁切；1px 玻璃卡片渐变线框 + #050E1A 15%→20% 填充 */

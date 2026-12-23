@@ -133,6 +133,54 @@
 
 交互仍由 `el-button` 提供（点击、禁用、键盘可达性）；仅覆盖视觉，不自建交互。基于 `el-button` 时，禁用态必须用 `.el-button.dash-icon-btn.is-disabled` 提高特异性并写 `background-color` 长写法，否则 EP 的 `.el-button.is-disabled` 会盖住项目色；悬浮/点击也必须显式写 `color`，否则 EP 的 `.el-button:hover` / `.el-button:active` 会把 `currentColor` 改成主题蓝，使线性图标变蓝——图标仅在禁用态变为白 35%。已登记的按钮图标：`arrow-down-tray`（导出）、`chart-bar-square`（数据视图）、`arrow-trending-up`（切换图表）、`arrow-path`（刷新），见第 11 节。
 
+### 变体：列表模块卡片 dash-panel--list（带选择卡片列表的模块卡片）
+
+适用：以「选择器 + 可点选的卡片列表」为内容的模块卡片（如「实时故障信息」）。结构与标准面板一致（60px 标题区 + 圆环图标 + 标题栏右上组件），差异以下表为准。
+
+| 项 | 值 |
+|---|---|
+| 卡片宽度 | **340px** |
+| 卡片容器 | **完全透明**——无底色、无线框、无阴影：`background: transparent`、`backdrop-filter: none`、`box-shadow: none`、`border: 0`（四项须同时设置，仅设透明底色仍会留下毛玻璃/阴影痕迹；做法同 `dash-panel--map`） |
+| 选择卡片 | 列表内可点选的卡片，宽 **300px**（= 340px − 左右内边距各 20px），圆角 8px，高度随内容自适应 |
+| 选择卡片 default | 透明，无底色、无描边 |
+| 选择卡片 hover | 主色 6% 底（`rgba(104,160,248,.06)`） |
+| 选择卡片 selected | 主色 12% 底（`rgba(104,160,248,.12)`）；**不加左侧主色条、不加描边**（区别于第 9 节树/导航列表的选中态） |
+| 选择器 | 位于列表上方，宽 **300px**（与选择卡片等宽），是第 5 节「默认宽 200px」的**特例**；下拉面板与文本框同宽；高度、描边、字号等其余规格不变 |
+| 列表滚动 | 列表套 `<el-scrollbar always>` 接管滚动（交互由组件内建，不自建）；滚动条遵循第 4 节规范：粗 6px、距边缘 4px、圆角 3px、默认 `#96C0FA` 15%、悬浮/点击 25% |
+
+```html
+<section class="dash-panel dash-panel--list">
+  <div class="dash-panel__header">
+    <img class="dash-panel__ring" src="icons/panel-ring.svg" alt="" />
+    <span class="dash-panel__title">实时故障信息</span>
+    <div class="dash-panel__extra"><!-- 统计标签 / 操作 --></div>
+  </div>
+  <div class="dash-panel__body">
+    <el-select suffix-icon="DashCaret" placeholder="全部处理状态"><!-- el-option… --></el-select>
+    <el-scrollbar always>
+      <div class="dash-select-list">
+        <div class="dash-select-card" :class="{ 'is-selected': selected }"><!-- 卡片内容 --></div>
+      </div>
+    </el-scrollbar>
+  </div>
+</section>
+```
+
+```css
+.dash-panel.dash-panel--list {
+  width: 340px;
+  background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: none; border: 0;
+}
+.dash-panel.dash-panel--list .el-select { width: 300px; }          /* 提高特异性，盖过第 5 节的 .dash-panel .el-select { width: 200px } */
+.dash-panel--list .el-select__popper.el-popper { width: 300px; }   /* 下拉面板与文本框同宽 */
+.dash-select-card { width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
+.dash-select-card:hover { background: rgba(104, 160, 248, .06); }
+.dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
+```
+
+选择卡片内部的排版（行数、行内元素、字号、内边距）、卡片之间的间距、选择器与列表之间的间距暂未登记，按页面内容排布，确定后再补充。模板实现见 `assets/template-html/index.html`（`.dash-panel--list` 样式块）。
+
 ### 变体：玻璃数据卡片 dash-metric-strip（单独显示数据指标的模块卡片）
 
 适用：顶排单行展示数据指标的模块卡片——**无标题区、无圆环图标**，卡片直接承载 `.dash-metrics` 指标内容。视觉参数与标准面板不同时，以本节为准。
@@ -435,7 +483,7 @@
 
 | 项 | 值 |
 |---|---|
-| 尺寸 | 默认宽 **200px**、高 **32px**（显式声明，不依赖 EP 默认宽度） |
+| 尺寸 | 默认宽 **200px**、高 **32px**（显式声明，不依赖 EP 默认宽度）；列表模块卡片内宽 **300px**（特例，见第 1 节「列表模块卡片」） |
 | 填充 | `#050E1A` 15%（`rgba(5, 14, 26, .15)`） |
 | 描边 | **白色系**：默认 `#FFFFFF` 25%（`rgba(255, 255, 255, .25)`），悬浮 / 下拉展开 50%，禁用 25%；**选中新选项后下拉关闭即恢复 25%**（即使焦点仍留在文本框）；**粗细 1.5px**，圆角 **8px** |
 | 框内文字 | 16px；**占位（默认/悬浮/禁用）`#FFFFFF` 35%**、聚焦 100%、下拉展开 70%；**选中值/已输入文字 `#FFFFFF` 100%**（禁用 35%）；选择器小箭头同框内控件色、**粗细 1.5px**（EP 默认箭头为填充式图标、粗细不可调，须以 `stroke-width: 1.5` 的自定义 chevron SVG 作 `suffix-icon`，见下方实现要点） |
