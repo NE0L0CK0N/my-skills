@@ -368,16 +368,17 @@
   .dash-panel--list .el-select__popper.el-popper { width: 300px; }   /* 下拉面板与文本框同宽 */
   .dash-panel--list .el-select__popper .el-select-dropdown__item { width: 292px; }  /* 下拉选项与弹窗左右间距各 4px；提高特异性盖过 192px */
   /* 选择卡片：宽 300px；悬浮主色 6% 底，选中主色 12% 底（不加左侧主色条、不加描边）；
-     选中态卡片内除标签内字体外均采用主题色——文字取字体主题色，图标等非文字元素取界面主题色（取值由下方两个变量给出，白色变体两者均为 #2F7DE1）；
-     :where 不计入特异性，整条为 (0,2,0)，可盖过卡片内单类名的文字颜色；标签及其内部元素被排除，保持自身配色；
+     选中态仅第一行文本采用主题色并加粗——第一行指卡片的第一个子元素，其内文字取字体主题色（取值由下方变量给出，白色变体为 #2F7DE1）；
+     其余行的文字、图标及标签内字体保持原样；
+     :where 不计入特异性，整条为 (0,3,0)，可盖过第一行内单类名的文字颜色与字重；
      列表套 <el-scrollbar>（仅悬浮时显现），滚动条沿用上方 .dash-panel .el-scrollbar__* 规则 */
-  .dash-select-card { --dash-select-card-text: #8CBCFF; --dash-select-card-icon: #69A5FA; width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
+  .dash-select-card { --dash-select-card-text: #8CBCFF; width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
   .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
   .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
-  .dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: var(--dash-select-card-text); font-weight: 700; }  /* 文字取字体主题色并加粗 */
-  .dash-select-card.is-selected :where(.dash-tag, .dash-tag *) { font-weight: 400; }  /* 字重会被标签继承，显式还原为常规字重（标签颜色由自身规则决定，不受影响） */
-  .dash-select-card.is-selected :where(svg, svg *) { color: var(--dash-select-card-icon); }  /* 图标等非文字元素（含 svg 内部元素）；写在文字规则之后，同特异性后者生效 */
-  body.dash-light .dash-select-card { --dash-select-card-text: #2F7DE1; --dash-select-card-icon: #2F7DE1; }  /* 白色变体：两者统一为主题色 */
+  .dash-select-card.is-selected > :first-child,
+  .dash-select-card.is-selected > :first-child :where(*:not(.dash-tag):not(.dash-tag *)) { color: var(--dash-select-card-text); font-weight: 700; }  /* 仅第一行内的文字取字体主题色并加粗 */
+  .dash-select-card.is-selected > :first-child :where(.dash-tag, .dash-tag *) { font-weight: 400; }  /* 字重会被标签继承，显式还原为常规字重（标签颜色由自身规则决定，不受影响） */
+  body.dash-light .dash-select-card { --dash-select-card-text: #2F7DE1; }  /* 白色变体：统一为主题色 */
   /* 选择卡片列表的滚动条位置（特例）：置于列表右侧外面，与列表右缘间距 4px——
      滚动容器比列表宽 10px（4px 间距 + 6px 滚动条），滚动条贴滚动容器右缘 */
   .dash-panel--list .dash-panel__body { padding-right: 10px; }

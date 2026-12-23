@@ -32,7 +32,7 @@
 
 | 项 | 值 |
 |---|---|
-| 容器（色块） | 高 **32px**，宽随标签文本自适应，**圆角 8px**；文字距色块左右边缘 **16px**；填充 `#96C0FA` 8%（`rgba(150, 192, 250, .08)`）；**白色变体底色为 `rgba(74, 122, 184, .12)`**（统计标签单独取值，不取 `--el-fill-color`，见第 13 节） |
+| 容器（色块） | 高 **32px**，宽随标签文本自适应，**圆角 8px**；文字距色块左右边缘 **16px**；填充 `#96C0FA` 8%（`rgba(150, 192, 250, .08)`）；**白色变体底色为 `rgba(74, 122, 184, .08)`**（统计标签单独取值，不随 `--el-fill-color` 变化，见第 13 节） |
 | 文字字号 | 指标名称、数值、数值单位**均为 16px**，单行不换行 |
 | 指标名称 | `#FFFFFF` 100%，与数值以「**：**」分隔（冒号属名称部分，随名称色） |
 | 数值 | `#8CBCFF` 100%（数字字体 `--dash-font-numeric`） |
@@ -144,7 +144,7 @@
 | 选择卡片 | 列表内可点选的卡片，宽 **300px**（= 340px − 左右内边距各 20px），圆角 8px，高度随内容自适应 |
 | 选择卡片 default | 透明，无底色、无描边 |
 | 选择卡片 hover | 主色 6% 底（`rgba(104,160,248,.06)`） |
-| 选择卡片 selected | 主色 12% 底（`rgba(104,160,248,.12)`）；**不加左侧主色条、不加描边**（区别于第 9 节树/导航列表的选中态）。**卡片内除标签内字体外均采用主题色**（主题色两档见 `design-tokens.md` §3）：文字（时间、名称、描述等）取**字体主题色 `#8CBCFF`** 并**加粗**（`font-weight: 700`），图标等非文字元素取**界面主题色 `#69A5FA`**；标签（`dash-tag`）内的字体不随选中态变色、不加粗，沿用标签自身配色。白色变体两者均为 `#2F7DE1`（见第 13 节） |
+| 选择卡片 selected | 主色 12% 底（`rgba(104,160,248,.12)`）；**不加左侧主色条、不加描边**（区别于第 9 节树/导航列表的选中态）。**选中态仅第一行文本采用主题色并加粗**：第一行指选择卡片的**第一个子元素**（主题色两档见 `design-tokens.md` §3），其内的文字取**字体主题色 `#8CBCFF`** 并**加粗**（`font-weight: 700`）；其余行的文字、图标等元素，以及标签（`dash-tag`）内的字体，均保持原样，不随选中态变化。白色变体第一行文字为 `#2F7DE1`（见第 13 节） |
 | 选择器 | 位于列表上方，宽 **300px**（与选择卡片等宽），是第 5 节「默认宽 200px」的**特例**；下拉面板与文本框同宽，下拉选项宽 **292px**（与弹窗左右间距各 **4px**，同第 5 节菜单几何规格）；高度、描边、字号等其余规格不变 |
 | 列表滚动 | 列表套 `<el-scrollbar>` 接管滚动（交互由组件内建，不自建；不加 `always`）；滚动条遵循第 4 节规范：**仅鼠标悬浮于列表时显现**，粗 6px、圆角 3px、滑块 `#96C0FA` 15%、悬浮/点击滑块 25%。**位置为特例**：滚动条**置于列表右侧（列表外面），与列表右缘间距 4px**，不叠在列表上——滚动容器比列表宽 10px（4px 间距 + 6px 滚动条），滚动条贴滚动容器右缘 |
 
@@ -175,20 +175,20 @@
 .dash-panel.dash-panel--list .el-select { width: 300px; }          /* 提高特异性，盖过第 5 节的 .dash-panel .el-select { width: 200px } */
 .dash-panel--list .el-select__popper.el-popper { width: 300px; }   /* 下拉面板与文本框同宽 */
 .dash-panel--list .el-select__popper .el-select-dropdown__item { width: 292px; } /* 下拉选项与弹窗左右间距各 4px；提高特异性盖过 .el-select__popper .el-select-dropdown__item 的 192px */
-.dash-select-card { --dash-select-card-text: #8CBCFF; --dash-select-card-icon: #69A5FA; width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }  /* 选中态主题色：文字 / 非文字元素 */
+.dash-select-card { --dash-select-card-text: #8CBCFF; width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }  /* 选中态第一行文字的主题色 */
 .dash-panel--list .dash-panel__body { padding-right: 10px; }          /* 滚动容器比列表宽 10px（4px 间距 + 6px 滚动条）；卡片与选择器宽度不变 */
 .dash-panel.dash-panel--list .el-scrollbar__bar.is-vertical { right: 0; } /* 滚动条置于列表右侧外面，与列表右缘间距 4px；提高特异性盖过 .dash-panel .el-scrollbar__bar.is-vertical 的 right: 4px */
 .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
-/* 选中态：文字取字体主题色并加粗（700），图标等非文字元素取界面主题色；:where 不计入特异性，整条为 (0,2,0)，可盖过卡片内单类名的文字颜色与字重；标签及其内部元素被排除，保持自身配色与字重 */
+/* 选中态：仅第一行（卡片的第一个子元素）内的文字取字体主题色并加粗（700）；:where 不计入特异性，整条为 (0,3,0)，可盖过第一行内单类名的文字颜色与字重 */
 .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
-.dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: var(--dash-select-card-text); font-weight: 700; }
-.dash-select-card.is-selected :where(.dash-tag, .dash-tag *) { font-weight: 400; }  /* 字重会被标签继承，须显式还原为常规字重；标签颜色由自身规则决定，不受影响 */
-.dash-select-card.is-selected :where(svg, svg *) { color: var(--dash-select-card-icon); }  /* 含 svg 内部元素；写在文字规则之后，同特异性后者生效 */
-/* 白色变体：两者统一为白色变体主题色，选中态规则无需改写 */
-body.dash-light .dash-select-card { --dash-select-card-text: #2F7DE1; --dash-select-card-icon: #2F7DE1; }
+.dash-select-card.is-selected > :first-child,
+.dash-select-card.is-selected > :first-child :where(*:not(.dash-tag):not(.dash-tag *)) { color: var(--dash-select-card-text); font-weight: 700; }
+.dash-select-card.is-selected > :first-child :where(.dash-tag, .dash-tag *) { font-weight: 400; }  /* 字重会被标签继承，须显式还原为常规字重；标签颜色由自身规则决定，不受影响 */
+/* 白色变体：统一为白色变体主题色，选中态规则无需改写 */
+body.dash-light .dash-select-card { --dash-select-card-text: #2F7DE1; }
 ```
 
-选中态颜色经 `.dash-select-card` 上的两个变量下发，白色变体只需覆盖这两个变量（均为 `#2F7DE1`），页面须实际写出这条覆盖规则。经 CSS `mask` 引入的图标颜色取自 `background-color`，不受 `color` 影响，需在选中态另行设为界面主题色（白色变体为 `#2F7DE1`）。
+选中态颜色经 `.dash-select-card` 上的变量 `--dash-select-card-text` 下发，白色变体只需覆盖该变量（`#2F7DE1`），页面须实际写出这条覆盖规则。第一行须是选择卡片的第一个子元素，第二行及以后的内容排在其后；第一行内用内联 `style` 写死的颜色和字重不会被该规则覆盖。
 
 选择卡片内部的排版（行数、行内元素、字号、内边距）、卡片之间的间距、选择器与列表之间的间距暂未登记，按页面内容排布，确定后再补充。模板实现见 `assets/template-html/index.html`（`.dash-panel--list` 样式块）。
 
@@ -922,7 +922,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 页面标签 | 填充 `rgba(255,255,255,.85)`、悬浮 `rgba(235,243,253,.95)`；内部描边 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#2F7DE1`（选中态文字取主题色）；**图标独立配色**：默认 `#C2C6CC`、悬浮 `#2F7DE1`（沿用现状）、选中 `#2F7DE1`，不继承文字色 |
 | 面板标题圆环 | 改用 `assets/icons/panel-ring-light.svg` 替代 `panel-ring.svg`，圆环位置不变（见第 11 节登记：帧 46.5×46.5，按原始尺寸显示，定位左移 3.25px、上移 2.25px）；禁止继续使用暗色版圆环，也禁止用 CSS 重绘 |
 | 选择器（默认态） | 填充 `rgba(74,122,184,.05)`、描边 `rgba(74,122,184,.20)`（线宽 1.5px；选中新选项、下拉关闭后恢复此值）；悬浮 / 聚焦 / 下拉展开、禁用等其余状态及尺寸沿用第 5 节 |
-| 数据统计标签（`dash-stat-tag`） | 底色 **`rgba(74, 122, 184, .12)`**——统计标签单独取值，不取 `--el-fill-color`（`.08`）；高度、圆角、内边距、字号沿用第 1 节 |
+| 数据统计标签（`dash-stat-tag`） | 底色 **`rgba(74, 122, 184, .08)`**——统计标签单独取值，不取 `--el-fill-color`；高度、圆角、内边距、字号沿用第 1 节 |
 | 玻璃数据卡片 | 中列顶部，宽 **884px**、高 80px；渐变填充 `rgba(255,255,255,.92) → rgba(235,243,253,.92)`，描边取 `rgba(74,122,184,.22/.14/0/.14/.30)`，分隔线 `rgba(74,122,184,.18)` |
 | 首页三列 | `454px / 884px / 454px`，列间距 **36px**；模块卡片编组上缘 **178px**，底部通栏卡片 `grid-column: 1 / -1` |
 | 中列可视化模块卡片（如异常分布） | 加 `dash-panel--map`：宽 **924px**（中列 884px 左右各外扩 20px）、居中，与左右模块卡片净距 **16px**；卡片**完全隐藏**（`background: transparent`、`backdrop-filter: none`、`box-shadow: none`、`border: 0`）；内部浮层卡片（设备规模 / 临时保电设备 / 图例）阴影需完整显示，模块 body 用 `overflow: visible`；玻璃数据卡片仍为 884px / 36px |
