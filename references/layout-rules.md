@@ -71,7 +71,7 @@
 | body 内指标网格间距 | `.dash-panel__body` 内的 `.dash-metrics` 网格间距为 **12px**（上下左右均 12px）；玻璃数据卡片除外 |
 | 标题区高度 | 60px（由圆环图标帧 10 + 40 + 10 推得）；body `padding-top: 0` |
 | 标题字号 | 20px / 500 / `#FFFFFF` |
-| 标题图标 | 引用 `assets/icons/panel-ring.svg`，40×40 帧，绝对定位于面板 `(7, 10)` |
+| 标题图标 | 引用 `assets/icons/panel-ring.svg`，40×40 帧，绝对定位于面板 `(7, 10)`；白色变体改用 `assets/icons/panel-ring-light.svg`，46.5×46.5 帧按原始尺寸显示，定位改为 `(3.75, 7.75)`，圆环位置不变 |
 | 标题左缘 | 距面板左边 48px |
 | 标题右侧 | 图例或操作按钮，字号 12px；图例距右 20px、Y 轴垂直居中对齐标题字体；单向量图表不显示图例；两者共存时其余元素在图例左侧依次排布（详见 components.md 第 10 节） |
 | 面板间距 | 16px |

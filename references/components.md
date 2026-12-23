@@ -21,7 +21,7 @@
 | 编组布局 | 卡片编组自适应界面：距界面上缘 178px、左右及下各 28px（`.dash-main` 内边距 `26px 28px 28px`，上 26px 补足 96+56=152 的头部+工具条）；卡片间距上下左右均 16px（`.dash-main` 与 `.dash-col` 的 `gap: 16px`） |
 | body 与卡片边缘间距 | `.dash-panel__body { padding: 0 20px 16px }`——内容距卡片**上缘 60px**（标题区 60px + body 上内边距 0）、下 16px、左右 20px；**玻璃数据卡片除外**（变体 body `padding: 12px 0`，以变体节为准） |
 | body 内指标网格间距 | `.dash-panel__body` 内的 `.dash-metrics` 网格间距（gap）为 **12px**（上下左右均 12px）；玻璃数据卡片除外（其 `.dash-metrics` 为 flex 等分横排，见变体节） |
-| 标题图标 | 必须引用 `assets/icons/panel-ring.svg`（40×40 帧），绝对定位于面板左上角 `(7, 10)`（随标题区 60px 重新居中）；禁止用 CSS 画圆替代 |
+| 标题图标 | 必须引用 `assets/icons/panel-ring.svg`（40×40 帧），绝对定位于面板左上角 `(7, 10)`（随标题区 60px 重新居中）；禁止用 CSS 画圆替代；**白色变体改用 `assets/icons/panel-ring-light.svg`**（见第 11 节与第 13 节） |
 | 标题区高度 | 60px（由图标帧 10 + 40 + 10 推得）；标题区高 = body 内容距卡片上缘的距离（body `padding-top: 0`） |
 | 标题 | 20px / 500 / `#FFFFFF`，左缘距面板 48px（紧跟图标帧之后），垂直居中于标题区并**视觉居中于左侧圆环图标**（`translateY(-1px)` 补偿思源黑体度量偏下，圆环几何中心 = 标题区中心 32px） |
 | 标题右侧 | 图例或轻量操作，12px / `#8090A0`；曲线面板图例与其他操作**共存**时按第 10 节规则——图例绝对定位右上，其余元素在图例左侧依次排布 |
@@ -846,6 +846,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | `metric-base-shell.svg` | 指标底座（**仅底座，不含中心图标**） | 60×60 | 指标条 / 玻璃数据卡片 / 模板一左侧的 `.dash-metric__base` 背景，圆角 8px、`#69A5FA` 25% 填充；中心图标另由 `heroicons/*.svg` 经 CSS mask 叠加（见第 2 节通用规格）。**资产约束：SVG 内部禁止 `<mask>` / `<filter>`**——Chromium GPU 光栅化下含 alpha 蒙版/滤镜的 SVG 会整图丢弃（软件渲染正常，表现为浏览器内图标空白、resize 时偶现），渐变与外阴影须在 HTML/CSS 层实现 | 无状态变化 |
 | `metric-base.svg` | 旧版合成底座图标（底座 + 固定中心图标，已不再用于新指标） | 60×60 | 仅为已有页面保留兼容；新指标一律改用 `metric-base-shell.svg` + Heroicons Solid 语义图标的组合 | 无状态变化 |
 | `panel-ring.svg` | 面板标题圆环 | 40×40 | 面板左上角 `(7, 12)`，面板坐标系 | 无状态变化 |
+| `panel-ring-light.svg` | 面板标题圆环——**白色变体专用**，启用 `light-white` 时替代 `panel-ring.svg` | 46.5×46.5 | 圆环图形与 `panel-ring.svg` 同大，在帧内右移 3.25px、下移 2.25px；按原始尺寸显示（不缩放到 40×40），定位在 `panel-ring.svg` 位置基础上左移 3.25px、上移 2.25px（模板 `(7, 10)` → `(3.75, 7.75)`）。渐变 `#2F7DE1 → #61A1F2 → #2F7DE1`，外发光 `#66A9FF` 80%、模糊 5px、向下 1px | 无状态变化（仅白色变体使用） |
 | `nav-wave.svg` | 系统导航光带 | 1920×200（源帧） | 界面左上角 `(0, 0)`，**横向拉伸铺满视口宽度**（根节点已加 `preserveAspectRatio="none"`，高度恒 200px），伴随系统标题，置于内容层之下。斜线分割带位于视口宽度 29%–40%：左侧 0–29% 为系统名称分散对齐区（左缘 ≥48px，默认 40px、≥14 字降为 36px，折行均衡），右侧 40%–100% 为一级菜单均匀分布区（右缘 ≥48px，28px），见 layout-rules.md 第 7 节；opacity 默认 1，白色变体 `.65`（`--dash-wave-opacity`） | 无状态变化 |
 | `menu-band-active.svg` | 一级菜单光带（选中） | 189×68 | 与选中一级菜单水平居中，`top: 44px`（界面坐标系）；opacity 默认 1，白色变体 `.65`（`--dash-band-opacity`） | 选中态 |
 | `menu-band-hover.svg` | 一级菜单光带（悬浮） | 189×68 | 与悬浮一级菜单水平居中，`top: 44px`（界面坐标系）；opacity 同选中态 | 悬浮态 |
@@ -859,8 +860,9 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 2. 选中/悬浮两个光带通过 `opacity` 切换，不做位移或缩放动画；显示态默认 1，白色变体 `.65`（`--dash-band-opacity`），隐藏态恒为 0。
 3. 需要跟随主题换色的图形才改造为 `currentColor` 内联版本；当前 5 个资源均固定色，直接文件引用。
 4. 新增定制图形时，必须在此表登记文件名、尺寸、位置与状态，并同步补充到两个模板。
-5. **头部容器禁止 `overflow: hidden`**：系统导航光带（200px 高）与菜单光带（`top:44 + 68px`）的光晕均向下溢出 96px 头部，必须在工具条与内容区上设 `position: relative; z-index: 1` 保证内容在光晕之上，而光晕在背景之上正常可见。
-6. 已知限制：菜单光带资源帧（189×68）边缘裁掉了部分光晕墨迹（MasterGo 导出帧偏小）。若需完整光晕，需在 MasterGo 加大导出帧后重新导出并更新本表尺寸，同时重新标定 `top` 偏移。
+5. 白色变体的面板标题圆环切换：HTML 保持 `<img class="dash-panel__ring" src="icons/panel-ring.svg">` 不变，由白色变体样式 `body.dash-light .dash-panel__ring { content: url("icons/panel-ring-light.svg"); left: 3.75px; top: 7.75px; width: 46.5px; height: 46.5px; }` 整体替换并修正定位（`content: url()` 的相对路径以所在样式表为准，样式写在独立 CSS 文件时按其位置改写路径）。
+6. **头部容器禁止 `overflow: hidden`**：系统导航光带（200px 高）与菜单光带（`top:44 + 68px`）的光晕均向下溢出 96px 头部，必须在工具条与内容区上设 `position: relative; z-index: 1` 保证内容在光晕之上，而光晕在背景之上正常可见。
+7. 已知限制：菜单光带资源帧（189×68）边缘裁掉了部分光晕墨迹（MasterGo 导出帧偏小）。若需完整光晕，需在 MasterGo 加大导出帧后重新导出并更新本表尺寸，同时重新标定 `top` 偏移。
 
 ## 12. 页面标签 tab
 
@@ -907,6 +909,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 主色 / 语义色 | 主色 `#2F7DE1`；成功 `#16A97A`、警告 `#D98A16`、危险 `#DC4659`、告警 TYPE01–04 `#DC4659`/`#D98A16`/`#8B5CF6`/`#0EA5A4` |
 | 文字 | 主 `#1B2A41`、正文 `#3D4C60`、次要 `#6B7A8F`、占位 `#9AA7B8` |
 | 页面标签 | 填充 `rgba(255,255,255,.85)`、悬浮 `rgba(235,243,253,.95)`；内部描边 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#1B2A41`；**图标独立配色**：默认 `#C2C6CC`、悬浮 `#2F7DE1`（沿用现状）、选中 `#2F7DE1`，不继承文字色 |
+| 面板标题圆环 | 改用 `assets/icons/panel-ring-light.svg` 替代 `panel-ring.svg`，圆环位置不变（见第 11 节登记：帧 46.5×46.5，按原始尺寸显示，定位左移 3.25px、上移 2.25px）；禁止继续使用暗色版圆环，也禁止用 CSS 重绘 |
 | 选择器（默认态） | 填充 `rgba(74,122,184,.05)`、描边 `rgba(74,122,184,.20)`（线宽 1.5px；选中新选项、下拉关闭后恢复此值）；悬浮 / 聚焦 / 下拉展开、禁用等其余状态及尺寸沿用第 5 节 |
 | 玻璃数据卡片 | 中列顶部，宽 **884px**、高 80px；渐变填充 `rgba(255,255,255,.92) → rgba(235,243,253,.92)`，描边取 `rgba(74,122,184,.22/.14/0/.14/.30)`，分隔线 `rgba(74,122,184,.18)` |
 | 首页三列 | `454px / 884px / 454px`，列间距 **36px**；模块卡片编组上缘 **178px**，底部通栏卡片 `grid-column: 1 / -1` |
