@@ -710,7 +710,7 @@ app.component('DashCaret', {
 .flow-node__status { align-self: flex-start; margin: var(--dash-space-2) 0 0 40px; }       /* dash-tag：与标题左对齐，上间距 8px */
 ```
 
-容器宽度由脚本在渲染后测量：先让容器按内容宽度（`width: max-content`）渲染，取最大值后统一下发；连接线按容器的实际位置绘制，窗口尺寸变化时重算；每条连线拆成独立线段后按坐标去重，保证发散 / 收拢处的公共线段只画一次。连线图层 `.flow-lines` 设 `transform-origin: 0 0`，由脚本设置 `transform: scale(1 / (k * dpr))`（`k` = 画布 `getBoundingClientRect().width / offsetWidth`，`dpr` = `devicePixelRatio`），使图层的一个单位对应一个物理像素；线宽 `stroke-width` 取 `dpr`（即 1px，箭头随线宽等比缩放）；坐标先换算为物理像素并对齐到像素中心：
+容器宽度由脚本在渲染后测量：先让容器按内容宽度（`width: max-content`）渲染，取最大值后统一下发；连接线按容器的实际位置绘制，窗口尺寸变化时重算——**必须监听窗口的 `resize` 事件**，不能只依赖画布的尺寸监听：页面带缩放壳体时（如按 1920×1080 等比缩放），切换全屏（F11）或拖动窗口只改变整体缩放比例，画布自身的布局尺寸不变，尺寸监听不会触发，连线图层会沿用旧的缩放比例而变粗、变深；重算须排在下一帧（`requestAnimationFrame`），以保证读取的是缩放壳体更新后的比例；每条连线拆成独立线段后按坐标去重，保证发散 / 收拢处的公共线段只画一次。连线图层 `.flow-lines` 设 `transform-origin: 0 0`，由脚本设置 `transform: scale(1 / (k * dpr))`（`k` = 画布 `getBoundingClientRect().width / offsetWidth`，`dpr` = `devicePixelRatio`），使图层的一个单位对应一个物理像素；线宽 `stroke-width` 取 `dpr`（即 1px，箭头随线宽等比缩放）；坐标先换算为物理像素并对齐到像素中心：
 
 ```js
 const k = canvas.offsetWidth ? base.width / canvas.offsetWidth : 1;
