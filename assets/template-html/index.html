@@ -371,6 +371,10 @@
   .dash-select-card { width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
   .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
   .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
+  /* 选择卡片列表的滚动条位置（特例）：置于列表右侧外面，与列表右缘间距 4px——
+     滚动容器比列表宽 10px（4px 间距 + 6px 滚动条），滚动条贴滚动容器右缘 */
+  .dash-panel--list .dash-panel__body { padding-right: 10px; }
+  .dash-panel.dash-panel--list .el-scrollbar__bar.is-vertical { right: 0; }  /* 提高特异性盖过上方 .dash-panel .el-scrollbar__bar.is-vertical 的 right: 4px */
 
   .dash-legend { display: flex; align-items: center; gap: 6px; }
   .dash-legend__swatch { width: 8px; height: 8px; border-radius: 2px; }

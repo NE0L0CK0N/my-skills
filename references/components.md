@@ -146,7 +146,7 @@
 | 选择卡片 hover | 主色 6% 底（`rgba(104,160,248,.06)`） |
 | 选择卡片 selected | 主色 12% 底（`rgba(104,160,248,.12)`）；**不加左侧主色条、不加描边**（区别于第 9 节树/导航列表的选中态） |
 | 选择器 | 位于列表上方，宽 **300px**（与选择卡片等宽），是第 5 节「默认宽 200px」的**特例**；下拉面板与文本框同宽，下拉选项宽 **292px**（与弹窗左右间距各 **4px**，同第 5 节菜单几何规格）；高度、描边、字号等其余规格不变 |
-| 列表滚动 | 列表套 `<el-scrollbar>` 接管滚动（交互由组件内建，不自建；不加 `always`）；滚动条遵循第 4 节规范：**仅鼠标悬浮于列表时显现**，粗 6px、距边缘 4px、圆角 3px、滑块 `#96C0FA` 15%、悬浮/点击滑块 25% |
+| 列表滚动 | 列表套 `<el-scrollbar>` 接管滚动（交互由组件内建，不自建；不加 `always`）；滚动条遵循第 4 节规范：**仅鼠标悬浮于列表时显现**，粗 6px、圆角 3px、滑块 `#96C0FA` 15%、悬浮/点击滑块 25%。**位置为特例**：滚动条**置于列表右侧（列表外面），与列表右缘间距 4px**，不叠在列表上——滚动容器比列表宽 10px（4px 间距 + 6px 滚动条），滚动条贴滚动容器右缘 |
 
 ```html
 <section class="dash-panel dash-panel--list">
@@ -176,6 +176,8 @@
 .dash-panel--list .el-select__popper.el-popper { width: 300px; }   /* 下拉面板与文本框同宽 */
 .dash-panel--list .el-select__popper .el-select-dropdown__item { width: 292px; } /* 下拉选项与弹窗左右间距各 4px；提高特异性盖过 .el-select__popper .el-select-dropdown__item 的 192px */
 .dash-select-card { width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
+.dash-panel--list .dash-panel__body { padding-right: 10px; }          /* 滚动容器比列表宽 10px（4px 间距 + 6px 滚动条）；卡片与选择器宽度不变 */
+.dash-panel.dash-panel--list .el-scrollbar__bar.is-vertical { right: 0; } /* 滚动条置于列表右侧外面，与列表右缘间距 4px；提高特异性盖过 .dash-panel .el-scrollbar__bar.is-vertical 的 right: 4px */
 .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
 .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
 ```
@@ -470,7 +472,7 @@
 | 列分布 | 列在表格内**均匀分布**：不写死 `width`，用 `min-width` 按内容估宽（保证 ≤20 字完整显示、不压缩列宽；估宽参考：时间列 192、状态列居中位 108 / 末列位 124=84px 标签+24px 内边距+24px 末列边距、首列须计入 24px 首列边距即 132、长文本列按内容估），剩余空间按比例均分；列间距至少 24px——`.cell` 内边距须显式设 `0 12px`（EP 2.9 起默认 8px，会导致列间距仅 16px 且末列内容溢出）；列内容总宽超出表格时 el-table 自动出**横向滚动条**，不压缩列宽。注意：表格所在模块卡片须设 `min-width: 0`，否则 grid 项会被表格 min-content 撑宽，横向滚动条与首末列边距都会失效 |
 | 首末列边距 | 第一列内容距表格左缘 24px、最后一列内容距表格右缘 24px（`.cell:first-child` 左 24px / `:last-child` 右 24px） |
 | 容器边距 | 表格组件同样遵循模块卡片容器规范：**表格距卡片右缘 20px、下缘 16px**——滚动容器 `.dash-panel__body--scroll { overflow: hidden }` 仅裁剪、沿用 `.dash-panel__body` 内边距（`0 20px 16px`），内部套 `<el-scrollbar>`（须设 `height: 100%`）接管滚动：竖向滚动整表（含表头）；横向溢出仍由 el-table 内建横向滚动处理 |
-| 滚动条 | **遵循 Element Plus `el-scrollbar` 组件的滚动交互逻辑**（拖拽、点击跳转、显隐过渡全由组件内建，禁止自建交互 JS——不重复造轮子）；包裹须用 `<el-scrollbar>`（**不加 `always`**：滚动条仅在鼠标悬浮于滚动容器时显现，离开后按 EP 内建过渡隐藏）。视觉仅做样式覆盖：粗细 **6px**（`.el-scrollbar__bar.is-horizontal` 高 6px / `.is-vertical` 宽 6px）、**距表格边缘 4px**（bar 自容器右/下缘内缩 `bottom/right: 4px`、叠于内容之上）、圆角 3px；配色 `#96C0FA`——**显现时滑块 15%**（`rgba(150, 192, 250, .15)`），**悬浮或点击/拖拽滑块时 25%**（`rgba(150, 192, 250, .25)`，thumb 为普通 div、`:hover/:active` 直接生效）。作用域 `.dash-panel`，同时覆盖面板级滚动条与 el-table 内建横向滚动条；非面板滚动条（下拉、弹层等）仍用全局 4px `::-webkit-scrollbar` 规格、色同步为 `rgba(150, 192, 250, .15)` |
+| 滚动条 | **遵循 Element Plus `el-scrollbar` 组件的滚动交互逻辑**（拖拽、点击跳转、显隐过渡全由组件内建，禁止自建交互 JS——不重复造轮子）；包裹须用 `<el-scrollbar>`（**不加 `always`**：滚动条仅在鼠标悬浮于滚动容器时显现，离开后按 EP 内建过渡隐藏）。视觉仅做样式覆盖：粗细 **6px**（`.el-scrollbar__bar.is-horizontal` 高 6px / `.is-vertical` 宽 6px）、**距表格边缘 4px**（bar 自容器右/下缘内缩 `bottom/right: 4px`、叠于内容之上）、圆角 3px；配色 `#96C0FA`——**显现时滑块 15%**（`rgba(150, 192, 250, .15)`），**悬浮或点击/拖拽滑块时 25%**（`rgba(150, 192, 250, .25)`，thumb 为普通 div、`:hover/:active` 直接生效）。作用域 `.dash-panel`，同时覆盖面板级滚动条与 el-table 内建横向滚动条（列表模块卡片内选择卡片列表的滚动条位置为特例：置于列表右侧外面、与列表间距 4px，见第 1 节）；非面板滚动条（下拉、弹层等）仍用全局 4px `::-webkit-scrollbar` 规格、色同步为 `rgba(150, 192, 250, .15)` |
 | 变量作用域 | EP 2.x 把 `--el-table-*` 变量定义在 `.el-table` 类上，写在 `:root` 的赋值不生效；须在 `.dash-panel .el-table` 上重新赋值，并在 th/td 上显式 `border-bottom: none` 去横线 |
 | 排序图标 | 12px `#5C6B82` |
 | 操作列 | 表头「操作」；文字按钮带下划线、无矩形底座（无背景/描边），`#8CBCFF` 100%（`.dash-link`） |
