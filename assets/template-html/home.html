@@ -288,9 +288,9 @@
      容器沿用 .dash-panel__body 的 overflow: hidden 裁剪与内边距——表格距卡片右缘 20px、下缘 16px */
   .dash-panel__body--scroll .el-scrollbar { height: 100%; }
   /* 表格滚动条（el-scrollbar 自绘）：粗细 6px、距表格边缘 4px（bar 自右/下缘内缩 4px、叠于内容之上）；
-     默认显现 #96C0FA 15%，悬浮/点击滑块 25%；视觉仅做样式覆盖，交互全由 EP 组件内建；
+     仅鼠标悬浮于滚动容器时显现（不加 always）：滑块 #96C0FA 15%，悬浮/点击滑块 25%；视觉仅做样式覆盖，交互全由 EP 组件内建；
      作用域为整个 .dash-panel，同时覆盖 el-table 内建横向滚动条 */
-  .dash-panel .el-scrollbar__bar { opacity: 1; border-radius: 3px; }  /* 常显（覆盖 EP 默认 opacity 0） */
+  .dash-panel .el-scrollbar__bar { border-radius: 3px; }  /* 显隐沿用 EP 默认：仅悬浮于滚动容器时显现 */
   .dash-panel .el-scrollbar__bar.is-horizontal { height: 6px; left: 0; right: 0; bottom: 4px; }
   .dash-panel .el-scrollbar__bar.is-vertical { width: 6px; top: 0; bottom: 0; right: 4px; }
   .dash-panel .el-scrollbar__thumb { background-color: rgba(150, 192, 250, .15); }  /* #96C0FA 15% */
@@ -635,7 +635,7 @@
             <span class="dash-panel__title">告警列表样例</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-scrollbar always>
+            <el-scrollbar>
             <el-table :data="leftRows" size="small" stripe>
               <el-table-column prop="item" label="对象" min-width="132"></el-table-column>
               <el-table-column prop="status" label="状态" min-width="108" align="center" class-name="col-status">
@@ -696,7 +696,7 @@
             <span class="dash-panel__title">运行日志样例</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-scrollbar always>
+            <el-scrollbar>
             <el-table :data="logRows" size="small" stripe>
               <el-table-column prop="time" label="时间" min-width="192" class-name="col-time"></el-table-column>
               <el-table-column prop="content" label="内容" min-width="240" :show-overflow-tooltip="true"></el-table-column>
@@ -755,7 +755,7 @@
             <span class="dash-panel__title">待办样例</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-scrollbar always>
+            <el-scrollbar>
             <el-table :data="rightRows" size="small" stripe>
               <el-table-column prop="item" label="事项" min-width="132"></el-table-column>
               <el-table-column prop="status" label="状态" min-width="108" align="center">

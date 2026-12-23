@@ -349,9 +349,9 @@
      容器沿用 .dash-panel__body 的 overflow: hidden 裁剪与内边距——表格距卡片右缘 20px、下缘 16px */
   .dash-panel__body--scroll .el-scrollbar { height: 100%; }
   /* 表格滚动条（el-scrollbar 自绘）：粗细 6px、距表格边缘 4px（bar 自右/下缘内缩 4px、叠于内容之上）；
-     默认显现 #96C0FA 15%，悬浮/点击滑块 25%；视觉仅做样式覆盖，交互全由 EP 组件内建；
+     仅鼠标悬浮于滚动容器时显现（不加 always）：滑块 #96C0FA 15%，悬浮/点击滑块 25%；视觉仅做样式覆盖，交互全由 EP 组件内建；
      作用域为整个 .dash-panel，同时覆盖 el-table 内建横向滚动条 */
-  .dash-panel .el-scrollbar__bar { opacity: 1; border-radius: 3px; }  /* 常显（覆盖 EP 默认 opacity 0） */
+  .dash-panel .el-scrollbar__bar { border-radius: 3px; }  /* 显隐沿用 EP 默认：仅悬浮于滚动容器时显现 */
   .dash-panel .el-scrollbar__bar.is-horizontal { height: 6px; left: 0; right: 0; bottom: 4px; }
   .dash-panel .el-scrollbar__bar.is-vertical { width: 6px; top: 0; bottom: 0; right: 4px; }
   .dash-panel .el-scrollbar__thumb { background-color: rgba(150, 192, 250, .15); }  /* #96C0FA 15% */
@@ -365,8 +365,9 @@
   }
   .dash-panel.dash-panel--list .el-select { width: 300px; }          /* 选择器宽 300px：第 5 节默认 200px 的特例；提高特异性盖过 .dash-panel .el-select */
   .dash-panel--list .el-select__popper.el-popper { width: 300px; }   /* 下拉面板与文本框同宽 */
+  .dash-panel--list .el-select__popper .el-select-dropdown__item { width: 292px; }  /* 下拉选项与弹窗左右间距各 4px；提高特异性盖过 192px */
   /* 选择卡片：宽 300px；悬浮主色 6% 底，选中主色 12% 底（不加左侧主色条、不加描边）；
-     列表套 <el-scrollbar always>，滚动条沿用上方 .dash-panel .el-scrollbar__* 规则 */
+     列表套 <el-scrollbar>（仅悬浮时显现），滚动条沿用上方 .dash-panel .el-scrollbar__* 规则 */
   .dash-select-card { width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
   .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
   .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
@@ -629,7 +630,7 @@
             <span class="dash-panel__title">资源列表</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-scrollbar always>
+            <el-scrollbar>
             <el-table :data="resources" size="small" stripe :show-overflow-tooltip="true">
               <el-table-column prop="name" label="种类" min-width="100" />
               <el-table-column prop="count" label="数量" min-width="90" align="right" />
@@ -645,7 +646,7 @@
             <span class="dash-panel__title">调控策略</span>
           </div>
           <div class="dash-panel__body dash-panel__body--scroll">
-            <el-scrollbar always>
+            <el-scrollbar>
             <el-table :data="strategies" size="small" stripe :show-overflow-tooltip="true">
               <el-table-column prop="time" label="执行时间" min-width="192" class-name="col-time" />
               <el-table-column prop="content" label="策略内容" min-width="200" />
