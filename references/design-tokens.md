@@ -275,6 +275,7 @@ body {
 | `--el-fill-color` | `rgba(74, 122, 184, .08)` | `--el-fill-color-light` | `rgba(74, 122, 184, .05)` |
 | `--el-disabled-bg-color` | `rgba(74, 122, 184, .10)` | `--dash-shadow-panel` | `4px 4px 40px rgba(31, 55, 90, .06)` |
 | `--dash-shadow-float` | `0 6px 24px rgba(31, 55, 90, .14)` | `--dash-tab-fill` / hover | `rgba(255,255,255,.85)` / `rgba(235,243,253,.95)` |
+| 选择器默认态填充 | `rgba(74, 122, 184, .05)`（同 `--el-fill-color-light`） | 选择器默认态描边 | `rgba(74, 122, 184, .20)`（同 `--el-border-color`，线宽 1.5px；选中新选项、下拉关闭后恢复此值） |
 
 ### 12.4 导航光带与标题（本次新增要点）
 
@@ -284,7 +285,7 @@ body {
 | `--dash-menu-color` | `#4B71A6` | 一级菜单字体颜色 |
 | `--dash-wave-opacity` | `.65` | 系统导航光带 `nav-wave.svg` 不透明度 |
 | `--dash-band-opacity` | `.65` | 一级菜单光带（选中/悬浮）不透明度，默认隐藏态仍为 0 |
-| `--dash-tab-icon-color` | `#9DA1A6` | 页面标签内图标默认色 |
+| `--dash-tab-icon-color` | `#C2C6CC` | 页面标签内图标默认色 |
 | `--dash-tab-icon-color-hover` | `#2F7DE1` | 页面标签内图标悬浮色（沿用白色变体标签悬浮文字色） |
 | `--dash-tab-icon-color-active` | `#69A5FA` | 页面标签内图标选中色 |
 
