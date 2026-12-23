@@ -144,7 +144,7 @@
 | 选择卡片 | 列表内可点选的卡片，宽 **300px**（= 340px − 左右内边距各 20px），圆角 8px，高度随内容自适应 |
 | 选择卡片 default | 透明，无底色、无描边 |
 | 选择卡片 hover | 主色 6% 底（`rgba(104,160,248,.06)`） |
-| 选择卡片 selected | 主色 12% 底（`rgba(104,160,248,.12)`）；**不加左侧主色条、不加描边**（区别于第 9 节树/导航列表的选中态） |
+| 选择卡片 selected | 主色 12% 底（`rgba(104,160,248,.12)`）；**不加左侧主色条、不加描边**（区别于第 9 节树/导航列表的选中态）。**卡片内除标签内字体外均采用主题色**（主题色两档见 `design-tokens.md` §3）：文字（时间、名称、描述等）取**字体主题色 `#8CBCFF`**，图标等非文字元素取**界面主题色 `#69A5FA`**；标签（`dash-tag`）内的字体不随选中态变色，沿用标签自身配色。白色变体两者均为 `#2F7DE1`（见第 13 节） |
 | 选择器 | 位于列表上方，宽 **300px**（与选择卡片等宽），是第 5 节「默认宽 200px」的**特例**；下拉面板与文本框同宽，下拉选项宽 **292px**（与弹窗左右间距各 **4px**，同第 5 节菜单几何规格）；高度、描边、字号等其余规格不变 |
 | 列表滚动 | 列表套 `<el-scrollbar>` 接管滚动（交互由组件内建，不自建；不加 `always`）；滚动条遵循第 4 节规范：**仅鼠标悬浮于列表时显现**，粗 6px、圆角 3px、滑块 `#96C0FA` 15%、悬浮/点击滑块 25%。**位置为特例**：滚动条**置于列表右侧（列表外面），与列表右缘间距 4px**，不叠在列表上——滚动容器比列表宽 10px（4px 间距 + 6px 滚动条），滚动条贴滚动容器右缘 |
 
@@ -179,8 +179,13 @@
 .dash-panel--list .dash-panel__body { padding-right: 10px; }          /* 滚动容器比列表宽 10px（4px 间距 + 6px 滚动条）；卡片与选择器宽度不变 */
 .dash-panel.dash-panel--list .el-scrollbar__bar.is-vertical { right: 0; } /* 滚动条置于列表右侧外面，与列表右缘间距 4px；提高特异性盖过 .dash-panel .el-scrollbar__bar.is-vertical 的 right: 4px */
 .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
+/* 选中态：文字取字体主题色；:where 不计入特异性，整条为 (0,2,0)，可盖过卡片内单类名的文字颜色；标签及其内部元素被排除，保持自身配色 */
 .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
+.dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: #8CBCFF; }
+.dash-select-card.is-selected :where(svg, svg *) { color: #69A5FA; }     /* 图标等非文字元素（含 svg 内部元素）；写在文字规则之后，同特异性后者生效 */
 ```
+
+白色变体下把上两条规则中的 `#8CBCFF`、`#69A5FA` 都改为 `#2F7DE1`。经 CSS `mask` 引入的图标颜色取自 `background-color`，不受 `color` 影响，需在选中态另行设为界面主题色。
 
 选择卡片内部的排版（行数、行内元素、字号、内边距）、卡片之间的间距、选择器与列表之间的间距暂未登记，按页面内容排布，确定后再补充。模板实现见 `assets/template-html/index.html`（`.dash-panel--list` 样式块）。
 
@@ -232,7 +237,7 @@
 
 | 项 | 值 |
 |---|---|
-| 底座 | 引用 `assets/icons/metric-base-shell.svg`（60×60 纯底座：圆角 8px、`#69A5FA` 25% 填充），**禁止 CSS 重绘**；常见尺寸 60×60（指标条 / 模板一）、56×56（玻璃数据卡片） |
+| 底座 | 引用 `assets/icons/metric-base-shell.svg`（60×60 纯底座：圆角 8px、`#69A5FA` 25% 填充），**禁止 CSS 重绘**；常见尺寸 60×60（指标条 / 模板一）、56×56（玻璃数据卡片）；白色变体改用 `metric-base-shell-light.svg`（见第 11 节） |
 | 中心图标 | Heroicons **Solid**（面性）静态 SVG，按指标名称语义选择（告警 `bell`、设备 `cpu-chip`、统计 `chart-bar`、总览 `presentation-chart-line`、预测/功率 `bolt`、互济/网络 `globe-alt`、返回/回归 `home`）；经 CSS `mask` 引入，不用 `el-icon` |
 | 图标—底座比例 | 中心图标视觉尺寸约为底座的 **75%**：60px 底座 → 45px 图标；用百分比（`inset: 12.5%` / `width: 75%; height: 75%`）实现，任意缩放时比例固定 |
 | 图标填充 | 左上→右下线性渐变 `linear-gradient(135deg, #8CECFF 0%, #508EE5 100%)` |
@@ -843,7 +848,8 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 文件 | 内容 | 尺寸 | 位置规则 | 状态 |
 |---|---|---|---|---|
 | `interface-bg.svg` | 界面背景（静态资源，存放于 `assets/bg/`，工作区/模板 `bg/`） | 1920×1080 | 页面根背景：`background: url(...) center / cover no-repeat` 铺满视口，底色兜底 `--dash-bg-deep`。内容为 #1A4480 底 + 中心径向渐变（#002B66@0.5 → #001A40@0.75 → #001026），置于光带、内容层之下 | 无状态变化 |
-| `metric-base-shell.svg` | 指标底座（**仅底座，不含中心图标**） | 60×60 | 指标条 / 玻璃数据卡片 / 模板一左侧的 `.dash-metric__base` 背景，圆角 8px、`#69A5FA` 25% 填充；中心图标另由 `heroicons/*.svg` 经 CSS mask 叠加（见第 2 节通用规格）。**资产约束：SVG 内部禁止 `<mask>` / `<filter>`**——Chromium GPU 光栅化下含 alpha 蒙版/滤镜的 SVG 会整图丢弃（软件渲染正常，表现为浏览器内图标空白、resize 时偶现），渐变与外阴影须在 HTML/CSS 层实现 | 无状态变化 |
+| `metric-base-shell.svg` | 指标底座（**仅底座，不含中心图标**） | 60×60 | 指标条 / 玻璃数据卡片 / 模板一左侧的 `.dash-metric__base` 背景，圆角 8px、`#69A5FA` 25% 填充；中心图标另由 `heroicons/*.svg` 经 CSS mask 叠加（见第 2 节通用规格）。**资产约束：SVG 内部禁止 `<mask>` / `<filter>`**——Chromium GPU 光栅化下含 alpha 蒙版/滤镜的 SVG 会整图丢弃（软件渲染正常，表现为浏览器内图标空白、resize 时偶现），渐变与外阴影须在 HTML/CSS 层实现。白色变体改用 `metric-base-shell-light.svg` | 无状态变化 |
+| `metric-base-shell-light.svg` | 指标底座——**白色变体专用**，启用 `light-white` 时替代 `metric-base-shell.svg` | 60×60 | 与 `metric-base-shell.svg` 几何完全相同，仅填充色改为 `#2F7DE1` 25%（主题色统一规则，见 `design-tokens.md` §12.2）；由白色变体样式 `body.dash-light .dash-metric__base { background-image: url("icons/metric-base-shell-light.svg"); }` 切换，尺寸与位置不变 | 无状态变化（仅白色变体使用） |
 | `metric-base.svg` | 旧版合成底座图标（底座 + 固定中心图标，已不再用于新指标） | 60×60 | 仅为已有页面保留兼容；新指标一律改用 `metric-base-shell.svg` + Heroicons Solid 语义图标的组合 | 无状态变化 |
 | `panel-ring.svg` | 面板标题圆环 | 40×40 | 面板左上角 `(7, 12)`，面板坐标系 | 无状态变化 |
 | `panel-ring-light.svg` | 面板标题圆环——**白色变体专用**，启用 `light-white` 时替代 `panel-ring.svg` | 46.5×46.5 | 圆环图形与 `panel-ring.svg` 同大，在帧内右移 3.25px、下移 2.25px；按原始尺寸显示（不缩放到 40×40），定位在 `panel-ring.svg` 位置基础上左移 3.25px、上移 2.25px（模板 `(7, 10)` → `(3.75, 7.75)`）。渐变 `#2F7DE1 → #61A1F2 → #2F7DE1`，外发光 `#66A9FF` 80%、模糊 5px、向下 1px | 无状态变化（仅白色变体使用） |
@@ -861,8 +867,9 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 3. 需要跟随主题换色的图形才改造为 `currentColor` 内联版本；当前 5 个资源均固定色，直接文件引用。
 4. 新增定制图形时，必须在此表登记文件名、尺寸、位置与状态，并同步补充到两个模板。
 5. 白色变体的面板标题圆环切换：HTML 保持 `<img class="dash-panel__ring" src="icons/panel-ring.svg">` 不变，由白色变体样式 `body.dash-light .dash-panel__ring { content: url("icons/panel-ring-light.svg"); left: 3.75px; top: 7.75px; width: 46.5px; height: 46.5px; }` 整体替换并修正定位（`content: url()` 的相对路径以所在样式表为准，样式写在独立 CSS 文件时按其位置改写路径）。
-6. **头部容器禁止 `overflow: hidden`**：系统导航光带（200px 高）与菜单光带（`top:44 + 68px`）的光晕均向下溢出 96px 头部，必须在工具条与内容区上设 `position: relative; z-index: 1` 保证内容在光晕之上，而光晕在背景之上正常可见。
-7. 已知限制：菜单光带资源帧（189×68）边缘裁掉了部分光晕墨迹（MasterGo 导出帧偏小）。若需完整光晕，需在 MasterGo 加大导出帧后重新导出并更新本表尺寸，同时重新标定 `top` 偏移。
+6. 白色变体的指标底座切换：同样保持 HTML 不变，由 `body.dash-light .dash-metric__base { background-image: url("icons/metric-base-shell-light.svg"); }` 换用白色变体底座资源；其余用到 `#69A5FA` / `#8CBCFF` 的元素按 `design-tokens.md` §12.2「主题色统一规则」在白色变体样式中逐项覆盖为 `#2F7DE1`。
+7. **头部容器禁止 `overflow: hidden`**：系统导航光带（200px 高）与菜单光带（`top:44 + 68px`）的光晕均向下溢出 96px 头部，必须在工具条与内容区上设 `position: relative; z-index: 1` 保证内容在光晕之上，而光晕在背景之上正常可见。
+8. 已知限制：菜单光带资源帧（189×68）边缘裁掉了部分光晕墨迹（MasterGo 导出帧偏小）。若需完整光晕，需在 MasterGo 加大导出帧后重新导出并更新本表尺寸，同时重新标定 `top` 偏移。
 
 ## 12. 页面标签 tab
 
@@ -907,6 +914,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 一级菜单光带（选中/悬浮） | `menu-band-active.svg` / `menu-band-hover.svg` 显示态 opacity **65%**（`--dash-band-opacity`），隐藏态仍为 0；不新增位移或缩放动画 |
 | 面板与卡片 | 半透明白 `rgba(255,255,255,.82)`、描边 `rgba(74,122,184,.18)`、阴影 `4px 4px 40px rgba(31,55,90,.06)` |
 | 主色 / 语义色 | 主色 `#2F7DE1`；成功 `#16A97A`、警告 `#D98A16`、危险 `#DC4659`、告警 TYPE01–04 `#DC4659`/`#D98A16`/`#8B5CF6`/`#0EA5A4` |
+| 主题色统一 | 暗色规范中凡使用界面主题色 `#69A5FA` 或字体主题色 `#8CBCFF` 之处，白色变体**一律改为 `#2F7DE1`**（两者在白色变体下同为 `#2F7DE1`）；`rgba(105, 165, 250, α)` 同理改为 `rgba(47, 125, 225, α)`。例外（沿用 `design-tokens.md` §12.2 的单独登记值）：图表序列色板、图标按钮悬浮色 `#5C9AE8`、指标底座填充与外阴影的透明度 |
 | 文字 | 主 `#1B2A41`、正文 `#3D4C60`、次要 `#6B7A8F`、占位 `#9AA7B8` |
 | 页面标签 | 填充 `rgba(255,255,255,.85)`、悬浮 `rgba(235,243,253,.95)`；内部描边 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#1B2A41`；**图标独立配色**：默认 `#C2C6CC`、悬浮 `#2F7DE1`（沿用现状）、选中 `#2F7DE1`，不继承文字色 |
 | 面板标题圆环 | 改用 `assets/icons/panel-ring-light.svg` 替代 `panel-ring.svg`，圆环位置不变（见第 11 节登记：帧 46.5×46.5，按原始尺寸显示，定位左移 3.25px、上移 2.25px）；禁止继续使用暗色版圆环，也禁止用 CSS 重绘 |

@@ -20,7 +20,7 @@ description: 为配电网监控系统（deep-dash 暗色监控风格及其白色
 | 变体 | 标识 | 取值来源 | 关键差异 |
 |---|---|---|---|
 | 暗色（默认） | `deep-dash` | `design-tokens.md` §1–§11、`components.md` §1–§12 | 深蓝背景、白色文字、光带 100% |
-| 白色 | `light-white` | `design-tokens.md` §12、`components.md` §13、`layout-rules.md` §10 | 浅色背景、文字 `#1B2A41`、系统标题与一级菜单 `#4B71A6`、三条光带 65%；标签图标默认 `#C2C6CC` / 悬浮 `#2F7DE1` / 选中 `#2F7DE1`；面板标题圆环改用 `assets/icons/panel-ring-light.svg`；首页三列 `454 / 884 / 454`、列间距 36px、编组上缘 178px；中列可视化模块卡片（如异常分布）宽 924px、与左右模块卡片净距 16px、卡片完全隐藏，内部浮层阴影不被裁切 |
+| 白色 | `light-white` | `design-tokens.md` §12、`components.md` §13、`layout-rules.md` §10 | 浅色背景、文字 `#1B2A41`、系统标题与一级菜单 `#4B71A6`、三条光带 65%；暗色规范中的界面主题色 `#69A5FA` 与字体主题色 `#8CBCFF` 统一为 `#2F7DE1`（图表序列色板、图标按钮悬浮色除外）；标签图标默认 `#C2C6CC` / 悬浮 `#2F7DE1` / 选中 `#2F7DE1`；面板标题圆环改用 `assets/icons/panel-ring-light.svg`；首页三列 `454 / 884 / 454`、列间距 36px、编组上缘 178px；中列可视化模块卡片（如异常分布）宽 924px、与左右模块卡片净距 16px、卡片完全隐藏，内部浮层阴影不被裁切 |
 
 两种变体整页统一，不混用 Token；未指明时按默认暗色输出。
 

@@ -533,6 +533,16 @@
     --dash-tab-icon-color: #C2C6CC;
     --dash-tab-icon-color-hover: #2F7DE1;
     --dash-tab-icon-color-active: #2F7DE1;
+    /* 主题色统一：暗色规范的界面主题色 #69A5FA 与字体主题色 #8CBCFF 在白色变体下均为 #2F7DE1 */
+    --dash-icon-btn-bg: #2F7DE1;
+    --dash-icon-btn-bg-hover: #5C9AE8;       /* 已单独登记的悬浮色，保留悬浮与默认的区分 */
+    --dash-icon-btn-bg-active: #2264BC;
+    --dash-primary-glow: rgba(47, 125, 225, .14);
+    --chart-1: #3B82F6;                      /* 图表序列色板（白色变体单独登记，不套用主题色统一规则） */
+    --chart-2: #10B981;
+    --chart-3: #6366F1;
+    --chart-4: #06B6D4;
+    --chart-5: #8B5CF6;
   }
   body.dash-light { background: radial-gradient(1200px 700px at 50% 35%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #F4F7FB 0%, #EAF1FA 50%, #F4F7FB 100%); }
   body.dash-light .dash-header__wave { opacity: var(--dash-wave-opacity); }
@@ -546,6 +556,14 @@
   body.dash-light .dash-metric-strip .dash-metric__value { color: #2F7DE1; }
   /* 面板标题圆环换用白色变体资源：帧 46.5×46.5（圆环图形在帧内右移 3.25px、下移 2.25px），定位在 (7, 10) 基础上左移 3.25px、上移 2.25px */
   body.dash-light .dash-panel__ring { content: url("icons/panel-ring-light.svg"); left: 3.75px; top: 7.75px; width: 46.5px; height: 46.5px; }
+  /* 指标底座换用白色变体资源（#2F7DE1 25% 填充），中心图标渐变与外阴影取上方白色变体 Token */
+  body.dash-light .dash-metric__base { background-image: url("icons/metric-base-shell-light.svg"); }
+  body.dash-light .dash-metric__glyph { background: var(--dash-metric-icon-gradient); filter: drop-shadow(0 0 20px rgba(47, 125, 225, .28)); }
+  /* 文字类（原字体主题色 #8CBCFF）与非文字元素（原界面主题色 #69A5FA）统一为 #2F7DE1；半透明底色 rgba(105,165,250,α) 同理改为 rgba(47,125,225,α) */
+  body.dash-light .dash-metric-card__value { color: #2F7DE1; }
+  body.dash-light .dash-metric-card__bullet { background: #2F7DE1; }
+  body.dash-light .dash-tag--primary { color: #2F7DE1; background: rgba(47, 125, 225, .25); }
+  body.dash-light .dash-link { color: #2F7DE1; }
   body.dash-light .dash-tab { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px rgba(74,122,184,.30); color: rgba(27,42,65,.40); }
   body.dash-light .dash-tab:hover { background: rgba(235,243,253,.95); box-shadow: inset 0 0 0 1.5px rgba(47,125,225,.65); color: #2F7DE1; }
   body.dash-light .dash-tab.is-active { background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px rgba(47,125,225,.60); color: #1B2A41; }
@@ -783,6 +801,8 @@
 <script src="https://unpkg.com/element-plus/dist/index.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
 <script>
+  /* 图表序列色取 --chart-*；白色变体的变量定义在 body.dash-light 上，故从 body 读取 */
+  const chartVar = v => getComputedStyle(document.body).getPropertyValue(v).trim();
   /* 曲线图表坐标轴规范：文字 14px 白 70%、距基线 8px；零刻度基线白 70%，其余网格线白 15% */
   const AXIS_TEXT = 'rgba(255, 255, 255, .7)';
   const AXIS_BASELINE = 'rgba(255, 255, 255, .7)';
@@ -906,7 +926,7 @@
             rich: { el: { color: AXIS_TEXT, fontSize: 14, width: 0, align: 'left' }, er: { color: AXIS_TEXT, fontSize: 14, width: 0, align: 'right' } }
           } },
         yAxis: { type: 'value', splitLine: { lineStyle: { color: AXIS_GRID } }, axisLabel: { color: AXIS_TEXT, fontSize: 14, margin: 8 } },
-        series: [mk('今日', '#69A5FA', wave(58, 26, 0)), mk('昨日', '#79F2D4', wave(40, 22, 2))]
+        series: [mk('今日', chartVar('--chart-1'), wave(58, 26, 0)), mk('昨日', chartVar('--chart-2'), wave(40, 22, 2))]  /* 取 --chart-*，随变体色板变化 */
       });
 
       /* 环状图：N 个同心环（每向量一环），内径位置一致；环粗随数值从大到小依次递减 2px（最粗 24px）；
@@ -919,7 +939,7 @@
       ];
       const ringEl = document.getElementById('donut-demo');
       const ringInst = echarts.init(ringEl);
-      const ringPalette = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+      const ringPalette = ['--chart-1', '--chart-2', '--chart-3', '--chart-4'].map(chartVar);
       const ringTotal = ringRows.reduce((s, d) => s + d.value, 0);
       const ringDesc = [...ringRows].sort((a, b) => b.value - a.value);
       const ringThk = d => 24 - 2 * ringDesc.indexOf(d);

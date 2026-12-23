@@ -367,10 +367,14 @@
   .dash-panel--list .el-select__popper.el-popper { width: 300px; }   /* 下拉面板与文本框同宽 */
   .dash-panel--list .el-select__popper .el-select-dropdown__item { width: 292px; }  /* 下拉选项与弹窗左右间距各 4px；提高特异性盖过 192px */
   /* 选择卡片：宽 300px；悬浮主色 6% 底，选中主色 12% 底（不加左侧主色条、不加描边）；
+     选中态卡片内除标签内字体外均采用主题色——文字取字体主题色 #8CBCFF，图标等非文字元素取界面主题色 #69A5FA（白色变体两者均为 #2F7DE1）；
+     :where 不计入特异性，整条为 (0,2,0)，可盖过卡片内单类名的文字颜色；标签及其内部元素被排除，保持自身配色；
      列表套 <el-scrollbar>（仅悬浮时显现），滚动条沿用上方 .dash-panel .el-scrollbar__* 规则 */
   .dash-select-card { width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
   .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
   .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
+  .dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: #8CBCFF; }
+  .dash-select-card.is-selected :where(svg, svg *) { color: #69A5FA; }  /* 图标等非文字元素（含 svg 内部元素）；写在文字规则之后，同特异性后者生效 */
   /* 选择卡片列表的滚动条位置（特例）：置于列表右侧外面，与列表右缘间距 4px——
      滚动容器比列表宽 10px（4px 间距 + 6px 滚动条），滚动条贴滚动容器右缘 */
   .dash-panel--list .dash-panel__body { padding-right: 10px; }
