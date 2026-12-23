@@ -175,17 +175,19 @@
 .dash-panel.dash-panel--list .el-select { width: 300px; }          /* 提高特异性，盖过第 5 节的 .dash-panel .el-select { width: 200px } */
 .dash-panel--list .el-select__popper.el-popper { width: 300px; }   /* 下拉面板与文本框同宽 */
 .dash-panel--list .el-select__popper .el-select-dropdown__item { width: 292px; } /* 下拉选项与弹窗左右间距各 4px；提高特异性盖过 .el-select__popper .el-select-dropdown__item 的 192px */
-.dash-select-card { width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
+.dash-select-card { --dash-select-card-text: #8CBCFF; --dash-select-card-icon: #69A5FA; width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }  /* 选中态主题色：文字 / 非文字元素 */
 .dash-panel--list .dash-panel__body { padding-right: 10px; }          /* 滚动容器比列表宽 10px（4px 间距 + 6px 滚动条）；卡片与选择器宽度不变 */
 .dash-panel.dash-panel--list .el-scrollbar__bar.is-vertical { right: 0; } /* 滚动条置于列表右侧外面，与列表右缘间距 4px；提高特异性盖过 .dash-panel .el-scrollbar__bar.is-vertical 的 right: 4px */
 .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
-/* 选中态：文字取字体主题色；:where 不计入特异性，整条为 (0,2,0)，可盖过卡片内单类名的文字颜色；标签及其内部元素被排除，保持自身配色 */
+/* 选中态：文字取字体主题色，图标等非文字元素取界面主题色；:where 不计入特异性，整条为 (0,2,0)，可盖过卡片内单类名的文字颜色；标签及其内部元素被排除，保持自身配色 */
 .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
-.dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: #8CBCFF; }
-.dash-select-card.is-selected :where(svg, svg *) { color: #69A5FA; }     /* 图标等非文字元素（含 svg 内部元素）；写在文字规则之后，同特异性后者生效 */
+.dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: var(--dash-select-card-text); }
+.dash-select-card.is-selected :where(svg, svg *) { color: var(--dash-select-card-icon); }  /* 含 svg 内部元素；写在文字规则之后，同特异性后者生效 */
+/* 白色变体：两者统一为白色变体主题色，选中态规则无需改写 */
+body.dash-light .dash-select-card { --dash-select-card-text: #2F7DE1; --dash-select-card-icon: #2F7DE1; }
 ```
 
-白色变体下把上两条规则中的 `#8CBCFF`、`#69A5FA` 都改为 `#2F7DE1`。经 CSS `mask` 引入的图标颜色取自 `background-color`，不受 `color` 影响，需在选中态另行设为界面主题色。
+选中态颜色经 `.dash-select-card` 上的两个变量下发，白色变体只需覆盖这两个变量（均为 `#2F7DE1`），页面须实际写出这条覆盖规则。经 CSS `mask` 引入的图标颜色取自 `background-color`，不受 `color` 影响，需在选中态另行设为界面主题色（白色变体为 `#2F7DE1`）。
 
 选择卡片内部的排版（行数、行内元素、字号、内边距）、卡片之间的间距、选择器与列表之间的间距暂未登记，按页面内容排布，确定后再补充。模板实现见 `assets/template-html/index.html`（`.dash-panel--list` 样式块）。
 
@@ -897,11 +899,11 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 |---|---|---|---|---|
 | default | `#050E1A` 15% | `#FFFFFF` 35% | `#FFFFFF` 35% | `#FFFFFF` 35% |
 | hover | `#283D59` 15% | `#FFFFFF` 70% | `#FFFFFF` 100% | `#FFFFFF` 70% |
-| selected | `#050E1A` 15% | `#FFFFFF` 60% | `#FFFFFF` 100% | `#FFFFFF` 35% |
+| selected | `#050E1A` 15% | `#FFFFFF` 60% | 文字 `#FFFFFF` 100%；**图标取主题色 `#69A5FA`**（界面主题色，`--dash-tab-icon-color-active`，不继承文字色） | `#FFFFFF` 35% |
 
 位置：首页标签固定于界面 `(28, 114)`，后续标签与前一个间隔 16px，见 `layout-rules.md` 第 9 节。
 
-图标实现方式：图标作为静态资源经 CSS `mask` 引入，`background-color: currentColor` 使其自动继承标签文字色，无需为每种状态准备多份图标。
+图标实现方式：图标作为静态资源经 CSS `mask` 引入，`background-color: currentColor` 使其自动继承标签文字色，无需为每种状态准备多份图标；**唯一例外是选中态**——图标取主题色（暗色为界面主题色 `#69A5FA`，白色变体为 `#2F7DE1`），须单独写 `.dash-tab.is-active .dash-tab__icon { background-color: #69A5FA; }`（白色变体见第 13 节）。
 
 ## 13. 白色变体（light-white）
 

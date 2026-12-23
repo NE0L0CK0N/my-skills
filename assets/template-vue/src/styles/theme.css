@@ -289,6 +289,8 @@ body {
   -webkit-mask: var(--tab-icon) center / contain no-repeat;
   mask: var(--tab-icon) center / contain no-repeat;
 }
+/* 选中态图标取界面主题色，不继承文字色 */
+.dash-tab.is-active .dash-tab__icon { background-color: #69A5FA; }
 /* 标签文字：思源黑体 ascent/descent 不对称（21/5）实测偏下 1px，另按设计要求再上移 1px */
 .dash-tab__text {
   transform: translateY(-2px);
