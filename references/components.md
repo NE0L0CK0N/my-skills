@@ -685,7 +685,7 @@ app.component('DashCaret', {
 | 分支步骤 | 各步骤组默认排在同一排；某一步骤存在分支时，该步骤的各容器**上下成列**，间距 28px；列中**最上面一个与主线步骤对齐**（顶端对齐） |
 | 连接线对齐 | 起于前一容器的右缘，止于后一容器的左缘；纵向对齐**序号与标题所在的行**，而不是容器的垂直中心，也不是下方的状态标签行 |
 | 发散 / 收拢处 | 分支发散处的公共引出段、收拢处的公共汇入段及其箭头**只绘制一次**，不得由各分支连线各画一遍——同一段线叠加绘制会让 1px 线条的抗锯齿边缘叠加，显得更粗、更深 |
-| 线条清晰度 | 连线必须按**屏幕像素**绘制，粗细处处一致：页面存在整体缩放（如缩放壳体按窗口比例缩放）时，连线图层须**反向缩放**抵消页面缩放，使 1px 线宽恰为 1 个屏幕像素；所有线段的坐标对齐到**像素中心**（`Math.round(v) + 0.5`）。否则线宽不足 1 像素时，横线与竖线会被抗锯齿摊成不同的行数 / 列数，分支处的竖线看起来比直线更粗、更深 |
+| 线条清晰度 | 连线的粗细、深浅必须**处处一致**，须按**屏幕物理像素**绘制：① 页面存在整体缩放（如缩放壳体按窗口比例缩放）时，连线图层须反向缩放抵消页面缩放；② 坐标须对齐到**物理像素中心**——把屏幕上的绝对位置乘以设备像素比（`devicePixelRatio`）后取 `Math.round(v) + 0.5`，再换算回图层坐标；线宽取设备像素比（即 1px）。**只对齐 CSS 像素是不够的**：在 125% / 150% 等系统缩放下，横线与竖线的抗锯齿结果不同，分支处的竖线会显得更粗更深或更细更浅 |
 
 参考实现（白色变体业务页 `fault-diagnosis.html` 的关键样式）：
 
@@ -710,13 +710,16 @@ app.component('DashCaret', {
 .flow-node__status { align-self: flex-start; margin: var(--dash-space-2) 0 0 40px; }       /* dash-tag：与标题左对齐，上间距 8px */
 ```
 
-容器宽度由脚本在渲染后测量：先让容器按内容宽度（`width: max-content`）渲染，取最大值后统一下发；连接线按容器的实际位置绘制，窗口尺寸变化时重算；每条连线拆成独立线段后按坐标去重，保证发散 / 收拢处的公共线段只画一次。连线图层 `.flow-lines` 设 `transform-origin: 0 0`，由脚本按页面缩放比例设置 `transform: scale(1 / k)`（`k` = 画布 `getBoundingClientRect().width / offsetWidth`），坐标取相对画布的屏幕像素值并对齐到像素中心：
+容器宽度由脚本在渲染后测量：先让容器按内容宽度（`width: max-content`）渲染，取最大值后统一下发；连接线按容器的实际位置绘制，窗口尺寸变化时重算；每条连线拆成独立线段后按坐标去重，保证发散 / 收拢处的公共线段只画一次。连线图层 `.flow-lines` 设 `transform-origin: 0 0`，由脚本设置 `transform: scale(1 / (k * dpr))`（`k` = 画布 `getBoundingClientRect().width / offsetWidth`，`dpr` = `devicePixelRatio`），使图层的一个单位对应一个物理像素；线宽 `stroke-width` 取 `dpr`（即 1px，箭头随线宽等比缩放）；坐标先换算为物理像素并对齐到像素中心：
 
 ```js
 const k = canvas.offsetWidth ? base.width / canvas.offsetWidth : 1;
-svg.style.transform = `scale(${1 / k})`;                  // 反向抵消页面缩放，按屏幕像素绘制
-const snap = v => Math.round(v) + 0.5;                     // 对齐像素中心
-const x1 = snap(s.right - base.left), x2 = snap(t.left - base.left);
+const dpr = window.devicePixelRatio || 1;
+svg.style.transform = `scale(${1 / (k * dpr)})`;            // 一个单位 = 一个物理像素
+const snap = v => Math.round(v) + 0.5;                       // 物理像素中心
+const edge = v => snap(v * dpr) - base.left * dpr;           // 屏幕横坐标 → 相对画布的物理像素
+const line = v => snap(v * dpr) - base.top * dpr;
+const x1 = edge(s.right), x2 = edge(t.left), y1 = line(s.y), y2 = line(t.y);
 ```
 
 ## 9. 树 / 导航列表
