@@ -287,7 +287,7 @@ body {
 | `--dash-band-opacity` | `.65` | 一级菜单光带（选中/悬浮）不透明度，默认隐藏态仍为 0 |
 | `--dash-tab-icon-color` | `#C2C6CC` | 页面标签内图标默认色 |
 | `--dash-tab-icon-color-hover` | `#2F7DE1` | 页面标签内图标悬浮色（沿用白色变体标签悬浮文字色） |
-| `--dash-tab-icon-color-active` | `#69A5FA` | 页面标签内图标选中色 |
+| `--dash-tab-icon-color-active` | `#2F7DE1` | 页面标签内图标选中色 |
 
 页面标签内部描边随白色变体改为 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#1B2A41`；关闭按钮 `rgba(27,42,65,.35)`，悬浮 `.70`。**图标不继承标签文字色**，单独取上表三项 Token（实现：`.dash-tab__icon` 用 `background-color: var(...)`，选中规则置于悬浮规则之后）。
 
