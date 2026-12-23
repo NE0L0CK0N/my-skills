@@ -278,7 +278,7 @@ body {
 .dash-tab.is-active {
   background: rgba(5, 14, 26, .15);
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6);
-  color: #fff;
+  color: #8CBCFF; /* 选中态文字取字体主题色（白色变体为 #2F7DE1） */
 }
 /* Heroicons Solid 字形约占 viewBox 81%–88%，盒子 24px → 可视内容约 20px */
 .dash-tab__icon {

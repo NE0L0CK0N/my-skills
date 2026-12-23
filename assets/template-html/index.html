@@ -238,7 +238,7 @@
   .dash-tab.is-active {
     background: rgba(5, 14, 26, .15);
     box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6);
-    color: #fff;
+    color: #8CBCFF;  /* 选中态文字取字体主题色（白色变体为 #2F7DE1） */
   }
   /* Heroicons Solid 字形约占 viewBox 81%–88%，盒子 24px → 可视内容约 20px */
   .dash-tab__icon {
@@ -374,7 +374,8 @@
   .dash-select-card { --dash-select-card-text: #8CBCFF; --dash-select-card-icon: #69A5FA; width: 300px; border-radius: var(--dash-radius-md); cursor: pointer; }
   .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
   .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
-  .dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: var(--dash-select-card-text); }
+  .dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: var(--dash-select-card-text); font-weight: 700; }  /* 文字取字体主题色并加粗 */
+  .dash-select-card.is-selected :where(.dash-tag, .dash-tag *) { font-weight: 400; }  /* 字重会被标签继承，显式还原为常规字重（标签颜色由自身规则决定，不受影响） */
   .dash-select-card.is-selected :where(svg, svg *) { color: var(--dash-select-card-icon); }  /* 图标等非文字元素（含 svg 内部元素）；写在文字规则之后，同特异性后者生效 */
   body.dash-light .dash-select-card { --dash-select-card-text: #2F7DE1; --dash-select-card-icon: #2F7DE1; }  /* 白色变体：两者统一为主题色 */
   /* 选择卡片列表的滚动条位置（特例）：置于列表右侧外面，与列表右缘间距 4px——

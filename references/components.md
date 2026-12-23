@@ -144,7 +144,7 @@
 | 选择卡片 | 列表内可点选的卡片，宽 **300px**（= 340px − 左右内边距各 20px），圆角 8px，高度随内容自适应 |
 | 选择卡片 default | 透明，无底色、无描边 |
 | 选择卡片 hover | 主色 6% 底（`rgba(104,160,248,.06)`） |
-| 选择卡片 selected | 主色 12% 底（`rgba(104,160,248,.12)`）；**不加左侧主色条、不加描边**（区别于第 9 节树/导航列表的选中态）。**卡片内除标签内字体外均采用主题色**（主题色两档见 `design-tokens.md` §3）：文字（时间、名称、描述等）取**字体主题色 `#8CBCFF`**，图标等非文字元素取**界面主题色 `#69A5FA`**；标签（`dash-tag`）内的字体不随选中态变色，沿用标签自身配色。白色变体两者均为 `#2F7DE1`（见第 13 节） |
+| 选择卡片 selected | 主色 12% 底（`rgba(104,160,248,.12)`）；**不加左侧主色条、不加描边**（区别于第 9 节树/导航列表的选中态）。**卡片内除标签内字体外均采用主题色**（主题色两档见 `design-tokens.md` §3）：文字（时间、名称、描述等）取**字体主题色 `#8CBCFF`** 并**加粗**（`font-weight: 700`），图标等非文字元素取**界面主题色 `#69A5FA`**；标签（`dash-tag`）内的字体不随选中态变色、不加粗，沿用标签自身配色。白色变体两者均为 `#2F7DE1`（见第 13 节） |
 | 选择器 | 位于列表上方，宽 **300px**（与选择卡片等宽），是第 5 节「默认宽 200px」的**特例**；下拉面板与文本框同宽，下拉选项宽 **292px**（与弹窗左右间距各 **4px**，同第 5 节菜单几何规格）；高度、描边、字号等其余规格不变 |
 | 列表滚动 | 列表套 `<el-scrollbar>` 接管滚动（交互由组件内建，不自建；不加 `always`）；滚动条遵循第 4 节规范：**仅鼠标悬浮于列表时显现**，粗 6px、圆角 3px、滑块 `#96C0FA` 15%、悬浮/点击滑块 25%。**位置为特例**：滚动条**置于列表右侧（列表外面），与列表右缘间距 4px**，不叠在列表上——滚动容器比列表宽 10px（4px 间距 + 6px 滚动条），滚动条贴滚动容器右缘 |
 
@@ -179,9 +179,10 @@
 .dash-panel--list .dash-panel__body { padding-right: 10px; }          /* 滚动容器比列表宽 10px（4px 间距 + 6px 滚动条）；卡片与选择器宽度不变 */
 .dash-panel.dash-panel--list .el-scrollbar__bar.is-vertical { right: 0; } /* 滚动条置于列表右侧外面，与列表右缘间距 4px；提高特异性盖过 .dash-panel .el-scrollbar__bar.is-vertical 的 right: 4px */
 .dash-select-card:hover { background: rgba(104, 160, 248, .06); }
-/* 选中态：文字取字体主题色，图标等非文字元素取界面主题色；:where 不计入特异性，整条为 (0,2,0)，可盖过卡片内单类名的文字颜色；标签及其内部元素被排除，保持自身配色 */
+/* 选中态：文字取字体主题色并加粗（700），图标等非文字元素取界面主题色；:where 不计入特异性，整条为 (0,2,0)，可盖过卡片内单类名的文字颜色与字重；标签及其内部元素被排除，保持自身配色与字重 */
 .dash-select-card.is-selected { background: rgba(104, 160, 248, .12); }
-.dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: var(--dash-select-card-text); }
+.dash-select-card.is-selected :where(*:not(.dash-tag):not(.dash-tag *)) { color: var(--dash-select-card-text); font-weight: 700; }
+.dash-select-card.is-selected :where(.dash-tag, .dash-tag *) { font-weight: 400; }  /* 字重会被标签继承，须显式还原为常规字重；标签颜色由自身规则决定，不受影响 */
 .dash-select-card.is-selected :where(svg, svg *) { color: var(--dash-select-card-icon); }  /* 含 svg 内部元素；写在文字规则之后，同特异性后者生效 */
 /* 白色变体：两者统一为白色变体主题色，选中态规则无需改写 */
 body.dash-light .dash-select-card { --dash-select-card-text: #2F7DE1; --dash-select-card-icon: #2F7DE1; }
@@ -899,7 +900,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 |---|---|---|---|---|
 | default | `#050E1A` 15% | `#FFFFFF` 35% | `#FFFFFF` 35% | `#FFFFFF` 35% |
 | hover | `#283D59` 15% | `#FFFFFF` 70% | `#FFFFFF` 100% | `#FFFFFF` 70% |
-| selected | `#050E1A` 15% | `#FFFFFF` 60% | 文字 `#FFFFFF` 100%；**图标取主题色 `#69A5FA`**（界面主题色，`--dash-tab-icon-color-active`，不继承文字色） | `#FFFFFF` 35% |
+| selected | `#050E1A` 15% | `#FFFFFF` 60% | 文字 **`#8CBCFF`**（字体主题色，`--dash-tab-text-color-active`）；**图标取主题色 `#69A5FA`**（界面主题色，`--dash-tab-icon-color-active`，不继承文字色） | `#FFFFFF` 35% |
 
 位置：首页标签固定于界面 `(28, 114)`，后续标签与前一个间隔 16px，见 `layout-rules.md` 第 9 节。
 
@@ -918,7 +919,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 主色 / 语义色 | 主色 `#2F7DE1`；成功 `#16A97A`、警告 `#D98A16`、危险 `#DC4659`、告警 TYPE01–04 `#DC4659`/`#D98A16`/`#8B5CF6`/`#0EA5A4` |
 | 主题色统一 | 暗色规范中凡使用界面主题色 `#69A5FA` 或字体主题色 `#8CBCFF` 之处，白色变体**一律改为 `#2F7DE1`**（两者在白色变体下同为 `#2F7DE1`）；`rgba(105, 165, 250, α)` 同理改为 `rgba(47, 125, 225, α)`。例外（沿用 `design-tokens.md` §12.2 的单独登记值）：图表序列色板、图标按钮悬浮色 `#5C9AE8`、指标底座填充与外阴影的透明度 |
 | 文字 | 主 `#1B2A41`、正文 `#3D4C60`、次要 `#6B7A8F`、占位 `#9AA7B8` |
-| 页面标签 | 填充 `rgba(255,255,255,.85)`、悬浮 `rgba(235,243,253,.95)`；内部描边 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#1B2A41`；**图标独立配色**：默认 `#C2C6CC`、悬浮 `#2F7DE1`（沿用现状）、选中 `#2F7DE1`，不继承文字色 |
+| 页面标签 | 填充 `rgba(255,255,255,.85)`、悬浮 `rgba(235,243,253,.95)`；内部描边 `rgba(74,122,184,.30/.65/.60)`（默认/悬浮/选中），文字 `rgba(27,42,65,.40)` / `#2F7DE1` / `#2F7DE1`（选中态文字取主题色）；**图标独立配色**：默认 `#C2C6CC`、悬浮 `#2F7DE1`（沿用现状）、选中 `#2F7DE1`，不继承文字色 |
 | 面板标题圆环 | 改用 `assets/icons/panel-ring-light.svg` 替代 `panel-ring.svg`，圆环位置不变（见第 11 节登记：帧 46.5×46.5，按原始尺寸显示，定位左移 3.25px、上移 2.25px）；禁止继续使用暗色版圆环，也禁止用 CSS 重绘 |
 | 选择器（默认态） | 填充 `rgba(74,122,184,.05)`、描边 `rgba(74,122,184,.20)`（线宽 1.5px；选中新选项、下拉关闭后恢复此值）；悬浮 / 聚焦 / 下拉展开、禁用等其余状态及尺寸沿用第 5 节 |
 | 玻璃数据卡片 | 中列顶部，宽 **884px**、高 80px；渐变填充 `rgba(255,255,255,.92) → rgba(235,243,253,.92)`，描边取 `rgba(74,122,184,.22/.14/0/.14/.30)`，分隔线 `rgba(74,122,184,.18)` |
