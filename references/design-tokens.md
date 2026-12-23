@@ -289,7 +289,7 @@ body {
 | `--el-disabled-bg-color` | `rgba(74, 122, 184, .10)` | `--dash-shadow-panel` | `4px 4px 40px rgba(31, 55, 90, .06)` |
 | `--dash-shadow-float` | `0 6px 24px rgba(31, 55, 90, .14)` | `--dash-tab-fill` / hover | `rgba(255,255,255,.85)` / `rgba(235,243,253,.95)` |
 | 选择器默认态填充 | `rgba(74, 122, 184, .05)`（同 `--el-fill-color-light`） | 选择器默认态描边 | `rgba(74, 122, 184, .20)`（同 `--el-border-color`，线宽 1.5px；选中新选项、下拉关闭后恢复此值） |
-| 数据统计标签底色 | `rgba(74, 122, 184, .08)`（`.dash-stat-tag`，单独取值，不取 `--el-fill-color`） | | |
+| 数据统计标签底色 | `rgba(74, 122, 184, .08)`（`.dash-stat-tag`，单独取值，不取 `--el-fill-color`） | 步骤条状态色（`components.md` 第 8 节） | 已完成 / 进行中 `--el-color-success` `#16A97A`；未解锁 `#9AA7B8`（`--dash-text-4`，取自界面内占位 / 禁用灰） |
 
 ### 12.4 导航光带与标题（本次新增要点）
 

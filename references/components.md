@@ -662,20 +662,53 @@ app.component('DashCaret', {
 
 ## 8. 步骤条 steps
 
-| 状态 | 表现 |
-|---|---|
-| 已完成 | 序号圆点主色实心 + 文字 `#FFFFFF` + 底部标签「已执行」成功色 |
-| 进行中 | 圆点主色描边 2px + 呼吸动画（1.6s，仅透明度） |
-| 未解锁 | 圆点灰色描边 + 文字 `#5C6B82` + 标签「未解锁」 |
+| 状态 | 数字步骤框 / 数字 | 步骤标题 | 状态标签 |
+|---|---|---|---|
+| 已完成 | 绿色（取值见下表「状态色」） | 文字 `#FFFFFF` | 「已执行」成功色 |
+| 进行中 | 绿色，另加呼吸动画（1.6s，仅透明度，作用于数字步骤框） | 沿用默认文字色 | 成功色 |
+| 未解锁 | 灰白色（取值见下表「状态色」） | 文字 `#5C6B82` | 「未解锁」中性色 |
 
 连接线：1px，已完成段用主色，未完成段 `rgba(104,160,248,.16)`。
 
-分支步骤（一个步骤分出两支、之后再汇合）的排布规则：
+步骤条由「步骤容器」组成，每个容器框住数字步骤框、步骤标题、状态标签和下拉箭头：
 
 | 要点 | 规则 |
 |---|---|
-| 上下分支分列 | 同一序号的上下两个分支分别排在**上行**和**下行**，与前后步骤的中行错开，**不得重叠**；节点按坐标绝对定位时，纵向偏移须写入 `top`（`y` 不是有效的 CSS 属性，写错会让所有节点叠在同一高度） |
-| 箭头对齐 | 连接箭头的纵向位置对齐**序号与标题所在的行**，而不是节点盒子的垂直中心，也不是下方的状态文字行 |
+| 数字步骤框 | 28×28px 方形，圆角 8px（`--dash-radius-md`）；底色为状态色 15% 不透明度；边框为状态色 100% 不透明度、1.5px 粗，**绘制在 28×28px 之内**（内部描边，不占用外部空间） |
+| 数字 | 数字字体（`--dash-font-numeric`），16px，加粗（700），在数字步骤框内水平、垂直居中；颜色与数字步骤框同取状态色 |
+| 状态色 | 已完成、进行中取规范内成功色 `--el-color-success`（暗色 `#4ED9A5`；白色变体见第 13 节）；未解锁取规范内灰白色——暗色 `#5C6B82`，白色变体取界面内占位 / 禁用灰 `#9AA7B8`（`--dash-text-4`） |
+| 步骤标题 | 16px（`--dash-font-md`）；与数字步骤框**上下居中**对齐，左右间距 12px（`--dash-space-3`）；颜色按上方状态表 |
+| 状态标签 | 采用第 3 节状态徽标（`dash-tag`）的规格与配色，色系与数字步骤框一致（成功色 / 中性色）；与步骤标题**左对齐**（距容器左缘 28px + 12px = 40px），与标题行上下间距 8px（`--dash-space-2`） |
+| 下拉箭头 | 与步骤标题间距 8px（`--dash-space-2`） |
+| 步骤容器 | 高 80px；左内边距 16px（`--dash-space-4`），右内边距 20px；内容整体在容器内垂直居中；**宽度自适应**——同一组件内所有容器统一取其中**最长一个容器**的宽度（渲染后测量，不写死数值） |
+| 容器排列 | 各步骤组容器左右排列，间距自适应均分（两端对齐）；与模块卡片左右边距各 20px |
+| 分支步骤 | 各步骤组默认排在同一排；某一步骤存在分支时，该步骤的各容器**上下成列**，间距 28px；列中**最上面一个与主线步骤对齐**（顶端对齐） |
+| 连接线对齐 | 起于前一容器的右缘，止于后一容器的左缘；纵向对齐**序号与标题所在的行**，而不是容器的垂直中心，也不是下方的状态标签行 |
+
+参考实现（白色变体业务页 `fault-diagnosis.html` 的关键样式）：
+
+```css
+.flow-track { display: flex; align-items: flex-start; justify-content: space-between; }  /* 容器两端对齐均分 */
+.flow-group { display: flex; flex-direction: column; gap: 28px; }                        /* 分支步骤上下成列 */
+.flow-node {
+  --flow-tone: var(--el-color-success);                                                   /* 状态色；未解锁改为灰白色 */
+  box-sizing: border-box; height: 80px; padding: 0 20px 0 16px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.flow-node__head { display: flex; align-items: center; }                                  /* 标题与数字步骤框上下居中 */
+.flow-node__num {
+  flex: 0 0 28px; width: 28px; height: 28px; box-sizing: border-box; border-radius: var(--dash-radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(22, 169, 122, .15);                                                    /* 状态色 15% */
+  box-shadow: inset 0 0 0 1.5px var(--flow-tone);                                         /* 状态色 100%，1.5px，处于内部 */
+  color: var(--flow-tone); font-size: var(--dash-font-md); font-weight: 700; font-family: var(--dash-font-numeric);
+}
+.flow-node__name { margin-left: var(--dash-space-3); font-size: var(--dash-font-md); }
+.flow-node__caret { width: 12px; height: 12px; flex: 0 0 12px; margin-left: var(--dash-space-2); }
+.flow-node__status { align-self: flex-start; margin: var(--dash-space-2) 0 0 40px; }       /* dash-tag：与标题左对齐，上间距 8px */
+```
+
+容器宽度由脚本在渲染后测量：先让容器按内容宽度（`width: max-content`）渲染，取最大值后统一下发；连接线按容器的实际位置绘制，窗口尺寸变化时重算。
 
 ## 9. 树 / 导航列表
 
@@ -930,6 +963,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 面板标题圆环 | 改用 `assets/icons/panel-ring-light.svg` 替代 `panel-ring.svg`，圆环位置不变（见第 11 节登记：帧 46.5×46.5，按原始尺寸显示，定位左移 3.25px、上移 2.25px）；禁止继续使用暗色版圆环，也禁止用 CSS 重绘 |
 | 选择器（默认态） | 填充 `rgba(74,122,184,.05)`、描边 `rgba(74,122,184,.20)`（线宽 1.5px；选中新选项、下拉关闭后恢复此值）；悬浮 / 聚焦 / 下拉展开、禁用等其余状态及尺寸沿用第 5 节 |
 | 数据统计标签（`dash-stat-tag`） | 底色 **`rgba(74, 122, 184, .08)`**——统计标签单独取值，不取 `--el-fill-color`；高度、圆角、内边距、字号沿用第 1 节 |
+| 步骤条 | 尺寸、间距、排布沿用第 8 节，仅取色不同：数字步骤框与数字——已完成、进行中取成功色 `#16A97A`（底色 `rgba(22, 169, 122, .15)`、边框 `#16A97A`），未解锁取界面内占位 / 禁用灰 `#9AA7B8`（`--dash-text-4`，底色 `rgba(154, 167, 184, .15)`）；步骤标题沿用主文字色 `#1B2A41`（未解锁 `#6B7A8F`）；状态标签——成功色沿用 `dash-tag--success`，中性态 `dash-tag--info` 文字 `#6B7A8F`（`--dash-text-3`）、底色 `rgba(107, 122, 143, .12)`；连接线已完成段 `#2F7DE1`，未完成段 `rgba(47, 125, 225, .16)` |
 | 玻璃数据卡片 | 中列顶部，宽 **884px**、高 80px；渐变填充 `rgba(255,255,255,.92) → rgba(235,243,253,.92)`，描边取 `rgba(74,122,184,.22/.14/0/.14/.30)`，分隔线 `rgba(74,122,184,.18)` |
 | 首页三列 | `454px / 884px / 454px`，列间距 **36px**；模块卡片编组上缘 **178px**，底部通栏卡片 `grid-column: 1 / -1` |
 | 中列可视化模块卡片（如异常分布） | 加 `dash-panel--map`：宽 **924px**（中列 884px 左右各外扩 20px）、居中，与左右模块卡片净距 **16px**；卡片**完全隐藏**（`background: transparent`、`backdrop-filter: none`、`box-shadow: none`、`border: 0`）；内部浮层卡片（设备规模 / 临时保电设备 / 图例）阴影需完整显示，模块 body 用 `overflow: visible`；玻璃数据卡片仍为 884px / 36px |
