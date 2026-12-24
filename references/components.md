@@ -938,7 +938,7 @@ window.addEventListener('resize', () => { inst.resize(); fitRing(); });
 | 描边 | **内部描边**，线宽 1.5px（`box-shadow: inset 0 0 0 1.5px …`，不占布局）；未选中 25%（`rgba(255,255,255,.25)`）、悬浮 60%、选中 70% |
 | 图标 | **Heroicons Solid（面性风格）**，图标盒子 24px，字形实占 viewBox 的 81%–88%，**可视内容约 20px**；首页固定 `home`，其余按页面含义取样（`bell` 告警、`cpu-chip` 设备、`chart-bar` 统计、`presentation-chart-line` 总览、`bolt` 预测）；无对应含义时统一回退 `globe-alt` |
 | 图标与文字间距 | 8px |
-| 字号 | 18px |
+| 字号 / 字重 | 18px，**加粗**（`font-weight: 700`；暗色与白色变体均适用） |
 | 文字垂直校正 | 标签文字包裹于 `.dash-tab__text` 并施加 `translateY(-2px)`（思源黑体实测墨迹偏下 1px，另按设计要求再上移 1px）。**更换默认字体后需重新实测** |
 | 关闭按钮 | Heroicons **Outline** `x-mark`（描边式，便于控制线宽），图标盒 17.6px（**可视内容约 10px**），**屏幕实际线宽 1.5px**，与文字间距 4px |
 
